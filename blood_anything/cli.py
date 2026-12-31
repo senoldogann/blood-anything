@@ -9,9 +9,7 @@ import os
 from pathlib import Path
 import re
 import shutil
-import signal
 import stat
-import subprocess
 import sys
 import tempfile
 import tokenize
@@ -23,6 +21,7 @@ from .python_source import MAX_SOURCE_CHARS, IntProgram, UnsupportedSource, pars
 from .frontend import FrontendUnavailable
 from .output_publication import OutputPublication
 from .process_environment import blood_compiler_environment, runtime_environment
+from .process_capture import run_captured
 from .typescript_source import PARSER_PIN, decode_parser_response, node_environment
 from .rust_source import (FRONTEND_VERSION as RUST_FRONTEND_VERSION, PARSER_VERSION as RUST_PARSER_VERSION,
                           PROFILE as RUST_PROFILE, RUSTC_COMMIT, RustNativeSource, decode_rust_response,
@@ -87,34 +86,7 @@ def _read_source(path: Path, *, python_encoding: bool = True,
 
 def _run(argv: list[str], cwd: Path, stdin: bytes = b"", timeout: int = 15,
          *, environment: dict[str, str] | None = None) -> Observation:
-    # Tools are trusted; these output/timeout bounds are NOT a security sandbox.
-    # Files prevent an unexpected compiler diagnostic from exhausting RAM.
-    with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
-        try:
-            proc = subprocess.Popen(
-                argv, cwd=cwd, stdin=subprocess.PIPE, stdout=output, stderr=errors,
-                start_new_session=(os.name == "posix"), env=environment,
-            )
-        except OSError as error:
-            return Observation(b"", b"", None, f"process start failed: {error.strerror}")
-        try:
-            proc.communicate(input=stdin, timeout=timeout)
-        except subprocess.TimeoutExpired:
-            if os.name == "posix":
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-            else:
-                proc.kill()
-            proc.wait()
-            return Observation(b"", b"", None, f"timeout after {timeout} seconds")
-        output.seek(0)
-        errors.seek(0)
-        out, err = output.read(CAPTURE_LIMIT + 1), errors.read(CAPTURE_LIMIT + 1)
-        if len(out) > CAPTURE_LIMIT or len(err) > CAPTURE_LIMIT:
-            return Observation(b"", b"", None, "captured output exceeds limit")
-        return Observation(out, err, proc.returncode)
+    return run_captured(argv, cwd, stdin, timeout, environment, CAPTURE_LIMIT)
 
 
 def _diagnostic(obs: Observation) -> str:

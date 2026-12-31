@@ -168,6 +168,27 @@ jobs:
               "test_admitted_argv.AdmittedArgvTests.test_even_last_case_must_pass_transport_before_any_execution",
               "test_admitted_argv.AdmittedArgvTests.test_graph_proofs_do_not_scale_with_case_count",
               "test_admitted_argv.AdmittedArgvTests.test_private_callback_requires_full_profile_proof_and_owns_its_domain",
+              # Bounded subprocess capture fault-injection contract.
+              "test_runner_capture.RunnerCaptureTests.test_both_channels_overflow_fail_without_partial_observation",
+              "test_runner_capture.RunnerCaptureTests.test_closed_output_pipes_do_not_bypass_exit_deadline",
+              "test_runner_capture.RunnerCaptureTests.test_deadline_is_not_reset_by_trickling_output",
+              "test_runner_capture.RunnerCaptureTests.test_descendant_holding_pipe_cannot_be_a_completed_observation",
+              "test_runner_capture.RunnerCaptureTests.test_direct_process_exit_status_is_not_rewritten",
+              "test_runner_capture.RunnerCaptureTests.test_early_stdin_close_keeps_real_output_and_nonzero_exit",
+              "test_runner_capture.RunnerCaptureTests.test_exact_independent_channel_caps_preserve_binary_bytes_and_exit",
+              "test_runner_capture.RunnerCaptureTests.test_group_kill_failure_falls_back_to_direct_child_and_reports_uncertainty",
+              "test_runner_capture.RunnerCaptureTests.test_large_stdin_and_dual_output_drained_concurrently",
+              "test_runner_capture.RunnerCaptureTests.test_nonblocking_setup_failure_aborts_and_closes_owned_pipes",
+              "test_runner_capture.RunnerCaptureTests.test_output_is_not_spooled_to_temporary_disk_files",
+              "test_runner_capture.RunnerCaptureTests.test_overflow_reaps_direct_child_and_closes_all_pipe_ends",
+              "test_runner_capture.RunnerCaptureTests.test_pipe_read_failure_cannot_return_partial_output",
+              "test_runner_capture.RunnerCaptureTests.test_selector_close_after_reap_never_signals_reaped_group",
+              "test_runner_capture.RunnerCaptureTests.test_selector_close_failure_preserves_primary_overflow_reason",
+              "test_runner_capture.RunnerCaptureTests.test_selector_unregister_failure_still_attempts_close_and_preserves_timeout",
+              "test_runner_capture.RunnerCaptureTests.test_signalled_direct_process_preserves_negative_exit",
+              "test_runner_capture.RunnerCaptureTests.test_start_failure_preserves_unavailable_contract",
+              "test_runner_capture.RunnerCaptureTests.test_stderr_overflow_aborts_before_sleeping_child_deadline",
+              "test_runner_capture.RunnerCaptureTests.test_stdout_overflow_aborts_before_sleeping_child_deadline",
               "test_admitted_argv.AdmittedArgvTests.test_public_transport_still_checks_forged_ir_and_domains",
               # Binary and receipt publication fault-injection contract.
               "test_output_publication.OutputPublicationTests.test_binary_chmod_failure_is_not_published",
@@ -495,6 +516,27 @@ jobs:
               "test_admitted_argv.AdmittedArgvTests.test_even_last_case_must_pass_transport_before_any_execution",
               "test_admitted_argv.AdmittedArgvTests.test_graph_proofs_do_not_scale_with_case_count",
               "test_admitted_argv.AdmittedArgvTests.test_private_callback_requires_full_profile_proof_and_owns_its_domain",
+              # Bounded subprocess capture fault-injection contract.
+              "test_runner_capture.RunnerCaptureTests.test_both_channels_overflow_fail_without_partial_observation",
+              "test_runner_capture.RunnerCaptureTests.test_closed_output_pipes_do_not_bypass_exit_deadline",
+              "test_runner_capture.RunnerCaptureTests.test_deadline_is_not_reset_by_trickling_output",
+              "test_runner_capture.RunnerCaptureTests.test_descendant_holding_pipe_cannot_be_a_completed_observation",
+              "test_runner_capture.RunnerCaptureTests.test_direct_process_exit_status_is_not_rewritten",
+              "test_runner_capture.RunnerCaptureTests.test_early_stdin_close_keeps_real_output_and_nonzero_exit",
+              "test_runner_capture.RunnerCaptureTests.test_exact_independent_channel_caps_preserve_binary_bytes_and_exit",
+              "test_runner_capture.RunnerCaptureTests.test_group_kill_failure_falls_back_to_direct_child_and_reports_uncertainty",
+              "test_runner_capture.RunnerCaptureTests.test_large_stdin_and_dual_output_drained_concurrently",
+              "test_runner_capture.RunnerCaptureTests.test_nonblocking_setup_failure_aborts_and_closes_owned_pipes",
+              "test_runner_capture.RunnerCaptureTests.test_output_is_not_spooled_to_temporary_disk_files",
+              "test_runner_capture.RunnerCaptureTests.test_overflow_reaps_direct_child_and_closes_all_pipe_ends",
+              "test_runner_capture.RunnerCaptureTests.test_pipe_read_failure_cannot_return_partial_output",
+              "test_runner_capture.RunnerCaptureTests.test_selector_close_after_reap_never_signals_reaped_group",
+              "test_runner_capture.RunnerCaptureTests.test_selector_close_failure_preserves_primary_overflow_reason",
+              "test_runner_capture.RunnerCaptureTests.test_selector_unregister_failure_still_attempts_close_and_preserves_timeout",
+              "test_runner_capture.RunnerCaptureTests.test_signalled_direct_process_preserves_negative_exit",
+              "test_runner_capture.RunnerCaptureTests.test_start_failure_preserves_unavailable_contract",
+              "test_runner_capture.RunnerCaptureTests.test_stderr_overflow_aborts_before_sleeping_child_deadline",
+              "test_runner_capture.RunnerCaptureTests.test_stdout_overflow_aborts_before_sleeping_child_deadline",
               "test_admitted_argv.AdmittedArgvTests.test_public_transport_still_checks_forged_ir_and_domains",
               # Binary and receipt publication fault-injection contract.
               "test_output_publication.OutputPublicationTests.test_binary_chmod_failure_is_not_published",
@@ -536,3 +578,82 @@ jobs:
               print("Native CI must execute all tests; unexpected skips.", file=sys.stderr)
           sys.exit(0 if result.wasSuccessful() and not result.skipped else 1)
           PY
+
+
+  capture-windows:
+    name: Windows bounded capture (Python 3.12)
+    runs-on: windows-2025
+    timeout-minutes: 6
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Run bounded capture tests on Windows (no compiler)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import os
+          import sys
+          import unittest
+
+          if os.name != "nt" or sys.version_info[:2] != (3, 12):
+              raise SystemExit("Expected Windows and Python 3.12 for bounded capture.")
+
+          expected = {
+              "test_runner_capture.RunnerCaptureTests.test_both_channels_overflow_fail_without_partial_observation",
+              "test_runner_capture.RunnerCaptureTests.test_closed_output_pipes_do_not_bypass_exit_deadline",
+              "test_runner_capture.RunnerCaptureTests.test_deadline_is_not_reset_by_trickling_output",
+              "test_runner_capture.RunnerCaptureTests.test_descendant_holding_pipe_cannot_be_a_completed_observation",
+              "test_runner_capture.RunnerCaptureTests.test_direct_process_exit_status_is_not_rewritten",
+              "test_runner_capture.RunnerCaptureTests.test_early_stdin_close_keeps_real_output_and_nonzero_exit",
+              "test_runner_capture.RunnerCaptureTests.test_exact_independent_channel_caps_preserve_binary_bytes_and_exit",
+              "test_runner_capture.RunnerCaptureTests.test_group_kill_failure_falls_back_to_direct_child_and_reports_uncertainty",
+              "test_runner_capture.RunnerCaptureTests.test_large_stdin_and_dual_output_drained_concurrently",
+              "test_runner_capture.RunnerCaptureTests.test_nonblocking_setup_failure_aborts_and_closes_owned_pipes",
+              "test_runner_capture.RunnerCaptureTests.test_output_is_not_spooled_to_temporary_disk_files",
+              "test_runner_capture.RunnerCaptureTests.test_overflow_reaps_direct_child_and_closes_all_pipe_ends",
+              "test_runner_capture.RunnerCaptureTests.test_pipe_read_failure_cannot_return_partial_output",
+              "test_runner_capture.RunnerCaptureTests.test_selector_close_after_reap_never_signals_reaped_group",
+              "test_runner_capture.RunnerCaptureTests.test_selector_close_failure_preserves_primary_overflow_reason",
+              "test_runner_capture.RunnerCaptureTests.test_selector_unregister_failure_still_attempts_close_and_preserves_timeout",
+              "test_runner_capture.RunnerCaptureTests.test_signalled_direct_process_preserves_negative_exit",
+              "test_runner_capture.RunnerCaptureTests.test_start_failure_preserves_unavailable_contract",
+              "test_runner_capture.RunnerCaptureTests.test_stderr_overflow_aborts_before_sleeping_child_deadline",
+              "test_runner_capture.RunnerCaptureTests.test_stdout_overflow_aborts_before_sleeping_child_deadline",
+          }
+          expected_skips = {
+              "test_runner_capture.RunnerCaptureTests.test_descendant_holding_pipe_cannot_be_a_completed_observation": "requires an owned POSIX process group",
+              "test_runner_capture.RunnerCaptureTests.test_group_kill_failure_falls_back_to_direct_child_and_reports_uncertainty": "requires a POSIX group signal",
+              "test_runner_capture.RunnerCaptureTests.test_selector_close_after_reap_never_signals_reaped_group": "requires selector and owned POSIX process group",
+              "test_runner_capture.RunnerCaptureTests.test_selector_close_failure_preserves_primary_overflow_reason": "requires POSIX selector backend",
+              "test_runner_capture.RunnerCaptureTests.test_selector_unregister_failure_still_attempts_close_and_preserves_timeout": "requires POSIX selector backend",
+              "test_runner_capture.RunnerCaptureTests.test_signalled_direct_process_preserves_negative_exit": "requires POSIX signal exit semantics",
+          }
+
+          def test_ids(suite):
+              for member in suite:
+                  if isinstance(member, unittest.TestSuite):
+                      yield from test_ids(member)
+                  else:
+                      yield member.id()
+
+          suite = unittest.defaultTestLoader.discover("tests", pattern="test_runner_capture.py")
+          discovered = list(test_ids(suite))
+          if len(discovered) != len(expected) or set(discovered) != expected or unittest.defaultTestLoader.errors:
+              raise SystemExit("Windows capture discovery differs: " + repr(discovered))
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          skipped = {test.id(): reason for test, reason in result.skipped}
+          if (result.testsRun != len(expected) or not result.wasSuccessful()
+                  or result.expectedFailures or result.unexpectedSuccesses
+                  or len(result.skipped) != len(expected_skips) or skipped != expected_skips):
+              raise SystemExit("Windows capture must pass 14 tests and skip exactly six POSIX-only tests: " + repr(skipped))
+          print("Windows capture: 14 passed; six known POSIX-only skips.")
+          '@ | python -B -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

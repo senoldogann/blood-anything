@@ -2,6 +2,16 @@
 
 **The prototype is not a sandbox.** A temporary directory, a subprocess timeout, Python isolated mode, a successful type check and a green test are not isolation. Use only a reviewed local fixture and trusted, explicitly selected source and Blood toolchains. Do not run downloaded repositories or pull-request code on a personal computer with access to credentials. A missing toolchain must not trigger an automatic installer or be reported as a successful run.
 
+The process observer captures at most 64 KiB of stdout and 64 KiB of stderr,
+independently, as the child runs. Output overflow, timeouts, incomplete pipe
+closure or process-runner failures cannot become verified observations. The
+observer attempts to terminate its newly created POSIX process group and reap
+the direct child on failure; it cannot guarantee termination of descendants
+that leave that group. Windows requires Python 3.12 nonblocking pipe support
+and uses direct-child termination only; Windows behavior is not yet validated
+by the Linux tests. These are capture and cleanup bounds, not a sandbox or
+limits on files that a trusted compiler creates.
+
 ## Why this matters
 
 Source trees may contain untrusted code, symlinks, package lifecycle hooks, build scripts, configuration, test plugins and sensitive data. The compiler, generated executable and its dependencies are separate trust decisions. Success on one test case concerns outputs for that case, not action safety, universal equivalence or production readiness.
