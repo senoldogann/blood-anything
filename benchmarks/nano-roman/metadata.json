@@ -1,0 +1,114 @@
+{
+  "source_commit": "eb9d9e51d3e53e709e2da712752a31df3e74676b",
+  "source_blob": "4a1e59e13dba23935e71fb9f6d3eee42c17e295f",
+  "license_blob": "82cd950d09dc11346e4f9643be1e13a8e507bd8d",
+  "license": "MIT; Copyright (c) 2025 OZGUN UNLU",
+  "manual": true,
+  "case_count": 96,
+  "source_matches": 96,
+  "target_matches": 96,
+  "pair_matches": 96,
+  "mismatches": [],
+  "expected_gold_sha256": "46808e2aae204fb8f6247a24fb0e9ae0fa5cd6e3c82c0bbde26578520b21f3bd",
+  "observed_jsonl_sha256": "bde092e2e17fb5ecd5a134700703740c54e6246facf085962a5e22d6514976e6",
+  "source_sha256": "da906268fffe4ba021989168d87895c9b09b7418f1983e30449bd43ae7e146cf",
+  "license_sha256": "26d6023aa29464b9dd2d6915d5413c0040e622620422bf5c783f9bbbd15b846e",
+  "blood_source_sha256": "8c7173daaeb13038eeaa08a6e1f78ce4740434840aa63eaba23fd0013a9ca73f",
+  "blood_manifest_sha256": "b192f3ef621cb1b66c28ca37585eb5fb5e13320cb6366f103e230f800c4c9b08",
+  "binary_sha256": "37043630003842a44cbff0dbcf810480c442021d1d110a563dee099b1f142857",
+  "runtime": {
+    "kernel": "Linux 6.18.64 x86_64",
+    "glibc": "2.41",
+    "python": "3.13.5",
+    "bubblewrap": "0.12.0",
+    "unshare": "2.41.5",
+    "blood": "0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+    "clang": "Debian clang 19.1.7",
+    "python_binary_sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+    "env_binary_sha256": "eb1c64bbc9908afcdf8cb48524f17112d8dd76a249f80dee2f01da14747b3b6e",
+    "loader_sha256": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+    "libc_sha256": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde",
+    "libm_sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+    "libz_sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd",
+    "libexpat_sha256": "36e7e50d21edcabed383bfddc594bb261c1c7cce456afdf23c5f53e849cda67c"
+  },
+  "domain": {
+    "max_args": 4,
+    "max_arg_ascii_chars": 64,
+    "max_joined_chars": 128,
+    "max_decimal": 999999
+  },
+  "limits": {
+    "wall_seconds": 3,
+    "harness_seconds": 4,
+    "cpu_seconds": 2,
+    "address_space_bytes": 268435456,
+    "file_bytes": 1048576,
+    "file_descriptors": 64,
+    "tmpfs_bytes": 8388608,
+    "capture_bytes_each": 4096
+  },
+  "target_only_observed": true,
+  "arbitrary_code_sandbox_verified": false,
+  "aggregate_cgroup_limits_verified": false,
+  "performance_measured": true,
+  "fresh_rebuild_receipt": {
+    "binary_sha256": "37043630003842a44cbff0dbcf810480c442021d1d110a563dee099b1f142857",
+    "frozen_observed_binary_sha256": "37043630003842a44cbff0dbcf810480c442021d1d110a563dee099b1f142857",
+    "matched": 96,
+    "matches_frozen_binary": true,
+    "observations_sha256": "bde092e2e17fb5ecd5a134700703740c54e6246facf085962a5e22d6514976e6",
+    "replay_mode": "fresh-reviewed-build",
+    "total": 96
+  },
+  "timing": {
+    "manual_only": true,
+    "timed_pairs": 1080,
+    "timed_invocations": 2160,
+    "warmup_pairs": 15,
+    "measurement": "Full CLI response, process launch through wait and capture; worker setup excluded.",
+    "independent_recalc": {
+      "all_hashes_and_correctness_verified": true,
+      "conditional_ci_independent": [
+        9.162115462814652,
+        9.395972281773219
+      ],
+      "independent_bootstrap_seed": 811247,
+      "independent_point_stats": {
+        "median_paired_ratio": 9.285112763870405,
+        "source_median_ms": 7.788443,
+        "source_p95_ms": 14.660931,
+        "target_median_ms": 0.853515,
+        "target_p95_ms": 1.689795
+      },
+      "pairs": 1080,
+      "reported_conditional_ci": [
+        9.162115462814652,
+        9.395972281773219
+      ],
+      "session_medians": [
+        9.08937182669268,
+        9.22196660590138,
+        9.494758195715804
+      ],
+      "target_slower_pair_count": 2,
+      "warmup_pairs": 15
+    },
+    "summary_sha256": "cd8faf3b352277a5dda5cd7ab8c8d20217db0b23a97688449cc3a599467e6b78",
+    "archived_driver_sha256": "0d4ed6ba7c6b76750068631ef7ffc1e774213543dc93d2a3936c024beda6c909",
+    "archived_launcher_sha256": "ebc198befa9d571b94f51ddebd072028844e37c513fd2dfe2d1075a0d15fe69a",
+    "archived_summary_verifier_sha256": "407fcf5f708e64a871b0b289eff9215369fbc85684122843a4be05cf358f89b2",
+    "published_driver_sha256": "f5a24b8765eede06c94e3c17c7d443ee39b60fc239b9843fd7faf1b8429a2a82",
+    "published_launcher_sha256": "1c82437ea1c3cb5c477f47fb4548234960c6c1fa5d1b74513bf0e65d05255f95",
+    "published_summary_verifier_sha256": "0bdb4f74d7464de9e1a5c1e208641487136019f4b50d1cf326debb9cc28191b6",
+    "published_replay_path_gate": "fixed sealed paths; read-only non-symlink regular files",
+    "published_replay_validation": {
+      "status": "verified",
+      "fresh_session_pairs": 360,
+      "included_in_archived_timing": false,
+      "raw_sha256": "46072256a2f4b3d6218cdb15c9001e50ecd91d4fa898abcecba0a8525d1259fc",
+      "nonsealed_path_negative_control_rejected": true
+    }
+  },
+  "published_license_single_copy": true
+}

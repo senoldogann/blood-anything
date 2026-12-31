@@ -1,0 +1,5 @@
+/target/nano-roman
+/rebuild-observations.jsonl
+/replay-observations.jsonl
+/__pycache__/
+/checked-summary.json

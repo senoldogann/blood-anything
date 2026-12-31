@@ -30,3 +30,10 @@ See [execution policy](SECURITY.md) before running downloaded projects. Port and
 - Report paired speedup as original latency divided by target latency, with a paired bootstrap 95% interval and its method/seed. Publish slower and inconclusive cases. Don't claim a speedup if correctness failed, runs were dropped, the interval includes 1, or results don't repeat. Shared CI smoke runs check correctness, not regression-free performance. [Hyperfine](https://github.com/sharkdp/hyperfine) documents warmup, raw JSON and platform measurement limitations.
 
 The goal is not to beat the source on every workload. The goal is to make it possible for anyone to reproduce a correct result, a slowdown or a blocker.
+
+## Recorded evidence
+
+The [nano-roman manual feasibility baseline](../benchmarks/nano-roman/README.md)
+records fixed correctness and paired CLI timing observations for a manually
+authored Blood port. It is not an automatic migration result or a general
+language-performance claim.

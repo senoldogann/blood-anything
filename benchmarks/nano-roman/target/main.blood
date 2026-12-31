@@ -1,0 +1,107 @@
+// Manual Blood port of nano-roman app_min.py (MIT).
+// Original Copyright (c) 2025 OZGUN UNLU. See the accompanying LICENSE.
+// Upstream pin: eb9d9e51d3e53e709e2da712752a31df3e74676b.
+// This is a bounded ASCII baseline, not an automated migration.
+namespace nano_roman
+
+priv fn table() -> [(str, u64); 13] {
+    [("M", 1000u64), ("CM", 900u64), ("D", 500u64), ("CD", 400u64),
+     ("C", 100u64), ("XC", 90u64), ("L", 50u64), ("XL", 40u64),
+     ("X", 10u64), ("IX", 9u64), ("V", 5u64), ("IV", 4u64), ("I", 1u64)]
+}
+
+priv fn join_checked(argv: Vec<str>) -> Option<str> {
+    if argv.len() > 4 {
+        return .None
+    }
+    let joined = ""
+    for i in 0..argv.len() {
+        let arg = argv[i]
+        if arg.len() > 64 { return .None }
+        for j in 0..arg.len() {
+            let byte = std.text.byte(arg, j)
+            if byte < 32u8 || byte > 126u8 { return .None }
+        }
+        if i > 0 { joined.push(" ") }
+        joined.push(arg)
+        if joined.len() > 128 { return .None }
+    }
+    .Some(joined)
+}
+
+priv fn all_digits(s: str) -> bool {
+    for i in 0..s.len() {
+        let byte = std.text.byte(s, i)
+        if byte < '0' || byte > '9' { return false }
+    }
+    s.len() > 0
+}
+
+priv fn decimal_bounded(s: str) -> Option<u64> {
+    let n: u64 = 0
+    for i in 0..s.len() {
+        let byte = std.text.byte(s, i)
+        if byte < '0' || byte > '9' { return .None }
+        n = n * 10 + (byte - '0').to_u64()
+        if n > 999999 { return .None }
+    }
+    .Some(n)
+}
+
+priv fn i2r(n: u64) -> str {
+    let remaining = n
+    let out = ""
+    for pair in table() {
+        let value = pair.1
+        let quotient = remaining / value
+        remaining = remaining % value
+        for _ in 0..quotient { out.push(pair.0) }
+    }
+    out
+}
+
+priv fn matches_at(s: str, position: u64, token: str) -> bool {
+    if position > s.len() || token.len() > s.len() - position { return false }
+    for i in 0..token.len() {
+        if std.text.byte(s, position + i) != std.text.byte(token, i) { return false }
+    }
+    true
+}
+
+// Preserve nano-roman's permissive ordered prefix consumption: do not switch
+// to a canonical validator or restart the token table after a mismatch.
+priv fn r2i(raw: str) -> u64 {
+    let s = std.text.ascii_upper_str(raw)
+    let position: u64 = 0
+    let n: u64 = 0
+    for pair in table() {
+        let token = pair.0
+        while matches_at(s, position, token) {
+            n += pair.1
+            position += token.len()
+            if position >= s.len() { break }
+        }
+        if position >= s.len() { break }
+    }
+    n
+}
+
+priv fn unsupported() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_err_bytes("outside supported ASCII input domain\n")?
+    64
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio } fails { std.sys.IoError } {
+    let .Some(s) = join_checked(std.os.args()) else { return unsupported()? }
+    if s.len() == 0 {
+        std.sys.Stdio.write_out("usage: nano-roman <number|ROMAN>\n")?
+    } else if all_digits(s) {
+        let .Some(n) = decimal_bounded(s) else { return unsupported()? }
+        let roman = i2r(n)
+        std.sys.Stdio.write_out("$roman\n")?
+    } else {
+        let n = r2i(s)
+        std.sys.Stdio.write_out("$n\n")?
+    }
+    0
+}
