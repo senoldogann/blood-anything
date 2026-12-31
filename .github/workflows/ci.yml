@@ -160,6 +160,10 @@ jobs:
               "test_pylint_exit_cli_static.PylintExitCliStaticTests.test_exact_pinned_initializer_reachable_cli_and_frozen_gold",
               "test_pylint_exit_cli_native.PylintExitCliNativeTests.test_production_preflight_exact_original_projection_and_inventory",
               "test_pylint_exit_cli_archive.PylintExitCliArchiveTests.test_archived_whole_cli_evidence_exact_and_complete",
+              # Integrity of normal and optimized timing-summary verification.
+              "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_domain_and_historical_verifier_identity",
+              "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_frozen_metadata_scripts_and_raw_evidence_unchanged",
+              "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_public_summary_refuses_tampered_fresh_observations_even_under_optimization",
               "test_rust_semantics.RustProtocolSemanticsTests.test_exact_admitted_record_and_signed_i32_extrema",
               "test_rust_semantics.RustProtocolSemanticsTests.test_independent_integer_validation_rejects_lies_and_illegal_intermediates",
               "test_rust_semantics.RustProtocolSemanticsTests.test_malformed_or_ambiguous_protocol_cannot_establish_admission",
@@ -454,6 +458,10 @@ jobs:
               "test_pylint_exit_cli_static.PylintExitCliStaticTests.test_exact_pinned_initializer_reachable_cli_and_frozen_gold",
               "test_pylint_exit_cli_native.PylintExitCliNativeTests.test_production_preflight_exact_original_projection_and_inventory",
               "test_pylint_exit_cli_archive.PylintExitCliArchiveTests.test_archived_whole_cli_evidence_exact_and_complete",
+              # Integrity of normal and optimized timing-summary verification.
+              "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_domain_and_historical_verifier_identity",
+              "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_frozen_metadata_scripts_and_raw_evidence_unchanged",
+              "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_public_summary_refuses_tampered_fresh_observations_even_under_optimization",
               "test_rust_semantics.RustProtocolSemanticsTests.test_exact_admitted_record_and_signed_i32_extrema",
               "test_rust_semantics.RustProtocolSemanticsTests.test_independent_integer_validation_rejects_lies_and_illegal_intermediates",
               "test_rust_semantics.RustProtocolSemanticsTests.test_malformed_or_ambiguous_protocol_cannot_establish_admission",

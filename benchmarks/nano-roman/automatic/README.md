@@ -47,11 +47,13 @@ Observed environment: Linux x86-64 kernel 6.18.64, glibc 2.41, CPython 3.13.5 fo
 Data-only summary replay:
 
 ```sh
-python3.13 -I -S -B summarize_roman_timing.py 0 1 2 > checked-summary.json
+python3.13 -I -S -B ../verify_timing_summary.py automatic 0 1 2 > checked-summary.json
 sha256sum checked-summary.json
 ```
 
 The measured original timing driver, launcher and summary verifier SHA-256 values are retained in `metadata.json`; the public driver now requires exact read-only sealed paths and source/target/gold pins, the public launcher takes a fresh verified automatic output directory rather than an internal path, and the published summary verifier takes an optional new results directory without assigning archived machine data to a new run.
+
+Use the supported data-only verification entry `../verify_timing_summary.py automatic` for archived or new results. It refuses Python optimization (`-O` or `-OO`) before verification and runs only the exact hash-pinned historical summary verifier bytes, with the original validation checks enabled. The earlier `summarize_roman_timing.py` remains unchanged solely for published provenance; direct invocation is historical and unsupported for new data, especially with optimization enabled. The original driver, launcher, metadata and measurement archives are unchanged. This entry preserves the historical consistency checks; it is not a complete strict JSON schema or attestation that supplied fresh measurements really occurred. Historical numeric checks can accept JSON booleans as integers. Use reviewed output produced by the pinned timing runner; a stricter fresh-record validator requires a separate change.
 
 To obtain a new **automatically generated** candidate, follow the parent directory's [automatic migration reproduction command](../AUTOMATIC.md) using the reviewed pinned toolchain and canonical input/manifest. The timing launcher rejects mismatched source, manifest, emitted source, package, receipt or native artifact identity; it executes only the exact frozen ELF digest above from a sealed memfd in the isolated worker. A locally rebuilt binary with a different digest requires a new separately reviewed correctness and timing experiment, never a rewrite of these pins. No binary is redistributed.
 
@@ -61,7 +63,7 @@ From this directory, with a matching fresh verified migration output and a compa
 python3.13 -I -S -B run_sealed_timing.py \
   --native-output /path/to/fresh/nano-roman-native \
   --output-dir /path/to/new-auto-timing
-python3.13 -I -S -B summarize_roman_timing.py \
+python3.13 -I -S -B ../verify_timing_summary.py automatic \
   --results-dir /path/to/new-auto-timing 0 1 2
 ```
 
