@@ -70,7 +70,7 @@ setup and the frontend tests from the repository root:
 node --version
 npm ci --ignore-scripts --no-audit --no-fund
 node -p 'require("typescript").version'
-node --test tests/test_typescript_frontend.mjs
+node --test tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs
 ```
 
 This explicit setup may fetch the pinned parser from the public npm registry.

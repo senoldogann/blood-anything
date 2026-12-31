@@ -52,6 +52,23 @@ wire record. Tuple/list and bool/int identity remain explicit; neither source
 result nor case oracle participates in emission. This is a new function result
 protocol, not equivalence to the source file's original CLI or whole project.
 
+## Cross-language typed values and finite fold
+
+The [TypeScript data-function profile](TYPESCRIPT_DATA_PROFILE.md) uses a
+separate pinned syntax frontend, source-SHA-bound neutral declaration tree
+and independent Python binding/lowering gate over the existing typed value
+IR. The root domain explicitly selects scalar integer arguments or one
+bounded dense readonly integer vector. A proved finite fold preserves
+ordered accumulator updates and helper calls. Because JavaScript Number
+and Blood i32 have different semantics, the new proof policy bounds every
+evaluated intermediate (including loop prefixes) to nonnegative i32;
+negative zero and inexact arithmetic are not admitted. Other profiles'
+signed proofs remain unchanged. The trusted private ESM function observer
+imports exact original admitted bytes and validates the real returned
+integer before canonical wire serialization. Neither neutral syntax alone
+nor a finite set of matching cases establishes general JavaScript
+equivalence.
+
 ## Byte-exact declaration closure
 
 The [declared closure profile](CLOSURE_PROFILE.md) adds a separate extraction

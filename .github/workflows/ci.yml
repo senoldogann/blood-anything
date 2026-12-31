@@ -127,9 +127,9 @@ jobs:
         run: |
           set -euo pipefail
           report="$(mktemp)"
-          node --test --test-reporter=tap tests/test_typescript_frontend.mjs | tee "$report"
-          if ! grep -Eq '^# tests [1-9][0-9]*$' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
-            echo "TypeScript frontend tests must execute without skips or cancellations." >&2
+          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs | tee "$report"
+          if ! grep -Fxq '# tests 17' "$report" || ! grep -Fxq '# pass 17' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
+            echo "Both TypeScript frontend suites must pass all 17 tests without skips or cancellations." >&2
             exit 1
           fi
       - name: Run portable and Rust source conformance
@@ -151,6 +151,37 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              # TypeScript data profile, proof and independent observation gates.
+              "test_blood_ts_data_emit.BloodTsDataEmitterTests.test_direct_invalid_domain_or_ir_is_rejected_before_rendering",
+              "test_blood_ts_data_emit.BloodTsDataEmitterTests.test_empty_vector_and_scalar_transport_are_distinct",
+              "test_blood_ts_data_emit.BloodTsDataEmitterTests.test_generic_fold_and_helper_emission_is_deterministic_and_value_sensitive",
+              "test_es_toolkit_sum_independent.EsToolkitSumIndependentTests.test_archived_source_only_evidence_exact_and_complete",
+              "test_es_toolkit_sum_independent.EsToolkitSumIndependentTests.test_exact_original_static_admission_and_emission",
+              "test_es_toolkit_sum_independent.EsToolkitSumIndependentTests.test_private_copy_uses_captured_bytes_without_clobber",
+              "test_es_toolkit_sum_independent.EsToolkitSumIndependentTests.test_private_snapshot_preexecution_rejects_replaced_or_changed_file",
+              "test_ts_data_ir.TsDataProofTests.test_direct_ir_cannot_invent_vector_aliases_or_vector_accumulator",
+              "test_ts_data_ir.TsDataProofTests.test_exact_int_domain_and_flat_transport",
+              "test_ts_data_ir.TsDataProofTests.test_explicit_vector_domain_and_every_prefix",
+              "test_ts_data_ir.TsDataProofTests.test_full_proof_nonnegative_intermediate_not_just_result",
+              "test_ts_data_ir.TsDataProofTests.test_private_case_callback_captures_only_the_proved_domain",
+              "test_ts_data_ir.TsDataProofTests.test_profile_shape_and_old_transport_caps_not_broadened",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_conflicting_domain_flags_and_other_profile_cannot_ignore_vector_option",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_exact_esm_scalar_helper_and_mutated_gold",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_exact_esm_vector_observations_before_missing_compiler",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_exact_private_snapshot_and_harness_postcheck",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_late_invalid_vector_transport_precedes_observation_and_emission",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_thenable_export_is_rejected_before_observation",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_trusted_encoder_rejects_negative_zero_and_noninteger_runtime_shapes",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_unadmitted_module_and_negative_zero_never_execute",
+              "test_typescript_data.NeutralProofTests.test_authored_independent_vector_neutral",
+              "test_typescript_data.NeutralProofTests.test_lexical_shape_and_raw_identity_refusals",
+              "test_typescript_data.NeutralProofTests.test_neutral_cannot_hide_case_insensitive_directive",
+              "test_typescript_data.NeutralProofTests.test_neutral_cannot_hide_missing_statement_boundary",
+              "test_typescript_data.NeutralProofTests.test_protocol_exact_framing_and_pinned_unavailable_status",
+              "test_typescript_data.NeutralProofTests.test_strict_module_bindings_self_and_forward_refs",
+              "test_typescript_data_independent.IndependentTypeScriptDataTests.test_actual_node_gold_and_semantic_mutants",
+              "test_typescript_data_independent.IndependentTypeScriptDataTests.test_frozen_gold_and_independent_formula",
+              "test_typescript_data_independent.IndependentTypeScriptDataTests.test_unsupported_full_domain_bounds_remain_unsupported",
               "test_rust_independent.RustIndependentContract.test_no_blood_never_certifies_an_emitted_candidate",
               "test_rust_independent.RustIndependentContract.test_actual_rustc_closed_gold_and_overflow_modes",
               "test_rust_independent.RustIndependentContract.test_outside_frozen_grammar_is_rejected_without_rustc_compilation",
@@ -351,9 +382,9 @@ jobs:
         run: |
           set -euo pipefail
           report="$(mktemp)"
-          node --test --test-reporter=tap tests/test_typescript_frontend.mjs | tee "$report"
-          if ! grep -Eq '^# tests [1-9][0-9]*$' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
-            echo "TypeScript frontend tests must execute without skips or cancellations." >&2
+          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs | tee "$report"
+          if ! grep -Fxq '# tests 17' "$report" || ! grep -Fxq '# pass 17' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
+            echo "Both TypeScript frontend suites must pass all 17 tests without skips or cancellations." >&2
             exit 1
           fi
       - name: Fetch and verify the pinned Blood release
@@ -438,6 +469,39 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              # TypeScript data profile, proof and independent observation gates.
+              "test_blood_ts_data_emit.BloodTsDataEmitterTests.test_direct_invalid_domain_or_ir_is_rejected_before_rendering",
+              "test_blood_ts_data_emit.BloodTsDataEmitterTests.test_empty_vector_and_scalar_transport_are_distinct",
+              "test_blood_ts_data_emit.BloodTsDataEmitterTests.test_generic_fold_and_helper_emission_is_deterministic_and_value_sensitive",
+              "test_es_toolkit_sum_independent.EsToolkitSumIndependentTests.test_archived_source_only_evidence_exact_and_complete",
+              "test_es_toolkit_sum_independent.EsToolkitSumIndependentTests.test_exact_original_static_admission_and_emission",
+              "test_es_toolkit_sum_independent.EsToolkitSumIndependentTests.test_native_exact_sum_seed_and_holdouts",
+              "test_es_toolkit_sum_independent.EsToolkitSumIndependentTests.test_private_copy_uses_captured_bytes_without_clobber",
+              "test_es_toolkit_sum_independent.EsToolkitSumIndependentTests.test_private_snapshot_preexecution_rejects_replaced_or_changed_file",
+              "test_ts_data_ir.TsDataProofTests.test_direct_ir_cannot_invent_vector_aliases_or_vector_accumulator",
+              "test_ts_data_ir.TsDataProofTests.test_exact_int_domain_and_flat_transport",
+              "test_ts_data_ir.TsDataProofTests.test_explicit_vector_domain_and_every_prefix",
+              "test_ts_data_ir.TsDataProofTests.test_full_proof_nonnegative_intermediate_not_just_result",
+              "test_ts_data_ir.TsDataProofTests.test_private_case_callback_captures_only_the_proved_domain",
+              "test_ts_data_ir.TsDataProofTests.test_profile_shape_and_old_transport_caps_not_broadened",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_conflicting_domain_flags_and_other_profile_cannot_ignore_vector_option",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_exact_esm_scalar_helper_and_mutated_gold",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_exact_esm_vector_observations_before_missing_compiler",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_exact_private_snapshot_and_harness_postcheck",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_late_invalid_vector_transport_precedes_observation_and_emission",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_thenable_export_is_rejected_before_observation",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_trusted_encoder_rejects_negative_zero_and_noninteger_runtime_shapes",
+              "test_ts_data_orchestration.TsDataOrchestrationTests.test_unadmitted_module_and_negative_zero_never_execute",
+              "test_typescript_data.NeutralProofTests.test_authored_independent_vector_neutral",
+              "test_typescript_data.NeutralProofTests.test_lexical_shape_and_raw_identity_refusals",
+              "test_typescript_data.NeutralProofTests.test_neutral_cannot_hide_case_insensitive_directive",
+              "test_typescript_data.NeutralProofTests.test_neutral_cannot_hide_missing_statement_boundary",
+              "test_typescript_data.NeutralProofTests.test_protocol_exact_framing_and_pinned_unavailable_status",
+              "test_typescript_data.NeutralProofTests.test_strict_module_bindings_self_and_forward_refs",
+              "test_typescript_data_independent.IndependentTypeScriptDataTests.test_actual_node_gold_and_semantic_mutants",
+              "test_typescript_data_independent.IndependentTypeScriptDataTests.test_frozen_gold_and_independent_formula",
+              "test_typescript_data_independent.IndependentTypeScriptDataTests.test_native_precommitted_gold_and_unseen_inputs",
+              "test_typescript_data_independent.IndependentTypeScriptDataTests.test_unsupported_full_domain_bounds_remain_unsupported",
               "test_cli.MigrationCLITests.test_build_uses_private_source_snapshot_and_detects_changed_publication",
               "test_independent_contract.IndependentMigrationContract.test_native_migration_matches_independent_process_gold",
               "test_blood_argv_emit.BloodArgvEmitterTests.test_native_argv_bytes_branches_extrema_and_escapes",
