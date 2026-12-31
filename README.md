@@ -120,6 +120,15 @@ receipt distinguishes an emitted file from a tested executable:
 | `unsupported` | 2 | The source is outside the profile |
 | `not_run` | 3 | Adequate execution evidence is unavailable |
 
+A successful verified export requires exit 0, a complete `receipt.json` and
+a matching binary SHA-256. The executable and receipt are staged in the new
+output directory and published without replacing existing names; the
+filesystem must support same-directory hard links. A publication failure
+returns exit 1 and may leave no receipt. If rollback itself fails, the
+command reports the error and may leave files from the unsuccessful run.
+Two separate final names are not a crash-atomic or power-loss-durable
+transaction. Do not edit the output directory concurrently with migration.
+
 Matching finite cases is not proof of equivalence for every input. Nor does
 a local CLI receipt certify runtime isolation. For the archived nano-roman
 binary specifically, a separate reviewer ran it in a target-only worker with
