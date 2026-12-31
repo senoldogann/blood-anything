@@ -11,7 +11,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -43,6 +43,85 @@ jobs:
           npm --version
           npm ci --ignore-scripts --no-audit --no-fund
           node -e 'const version = require("typescript").version; if (version !== "6.0.3") throw Error("Expected TypeScript parser 6.0.3, got " + version); console.log("TypeScript parser", version)'
+      - name: Set up and check the pinned Rust frontend
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(uname -m)" != x86_64 ]] || ! rustup_path="$(command -v rustup)"; then
+            echo "Rust CI requires the runner's installed rustup and Linux x86-64." >&2
+            exit 1
+          fi
+          test -x "$rustup_path"
+          rust_work="$(mktemp -d "$RUNNER_TEMP/blood-anything-rust.XXXXXX")"
+          mkdir -p "$rust_work/home" "$rust_work/rustup" "$rust_work/cargo" "$rust_work/sidecar"
+          # The runner supplies rustup; do not install/update rustup, alter
+          # system packages, inherit Cargo credentials or run input projects.
+          rust_env=(env -i "HOME=$rust_work/home" "RUSTUP_HOME=$rust_work/rustup"
+                    "CARGO_HOME=$rust_work/cargo" PATH=/usr/bin:/bin LC_ALL=C.UTF-8
+                    RUSTUP_DIST_SERVER=https://static.rust-lang.org)
+          toolchain=1.85.1-x86_64-unknown-linux-gnu
+          "${rust_env[@]}" "$rustup_path" toolchain install "$toolchain" \
+            --profile minimal --component rustfmt --component clippy --no-self-update
+          rustc_path="$("${rust_env[@]}" "$rustup_path" which --toolchain "$toolchain" rustc)"
+          cargo_path="$("${rust_env[@]}" "$rustup_path" which --toolchain "$toolchain" cargo)"
+          test -x "$rustc_path"
+          test -x "$cargo_path"
+          rustc_info="$("${rust_env[@]}" "$rustc_path" --version --verbose)"
+          cargo_info="$("${rust_env[@]}" "$cargo_path" --version)"
+          printf '%s\n%s\n' "$rustc_info" "$cargo_info"
+          if ! grep -Fxq 'rustc 1.85.1 (4eb161250 2025-03-15)' <<< "$rustc_info" ||
+             ! grep -Fxq 'commit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181' <<< "$rustc_info" ||
+             ! grep -Fxq 'host: x86_64-unknown-linux-gnu' <<< "$rustc_info" ||
+             ! grep -Fxq 'release: 1.85.1' <<< "$rustc_info" ||
+             [[ "$cargo_info" != 'cargo 1.85.1 (d73d2caf9 2024-12-31)' ]]; then
+            echo "Rust or Cargo does not match the reviewed 1.85.1 toolchain." >&2
+            exit 1
+          fi
+          # Build only our reviewed sidecar from a fresh scratch copy, not an
+          # input repository, and do not inherit checkout-local Cargo config.
+          cp -- rust_frontend/Cargo.toml rust_frontend/Cargo.lock "$rust_work/sidecar/"
+          cp -R -- rust_frontend/src rust_frontend/tests "$rust_work/sidecar/"
+          cd "$rust_work/sidecar"
+          cargo_env=(env -i "HOME=$rust_work/home" "RUSTUP_HOME=$rust_work/rustup"
+                     "CARGO_HOME=$rust_work/cargo" "CARGO_TARGET_DIR=$rust_work/target"
+                     "PATH=$(dirname "$rustc_path"):/usr/bin:/bin" "RUSTC=$rustc_path"
+                     LC_ALL=C.UTF-8 CARGO_TERM_COLOR=never CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse)
+          # Explicit setup is the only dependency-fetching Cargo command.
+          # The reviewed lock pins the exact public registry packages/checksums.
+          "${cargo_env[@]}" "$cargo_path" fetch --locked
+          cargo_env+=(CARGO_NET_OFFLINE=true)
+          "${cargo_env[@]}" "$cargo_path" fmt --all -- --check
+          "${cargo_env[@]}" "$cargo_path" clippy --locked --offline --all-targets -- -D warnings
+          report="$rust_work/cargo-test.log"
+          "${cargo_env[@]}" "$cargo_path" test --locked --offline 2>&1 | tee "$report"
+          for test_name in admitted_arithmetic_and_signed_extrema \
+            comments_trailing_comma_and_protocol_are_deterministic \
+            reject_unsupported_operators_literals_overflow_and_nested_effects \
+            reject_everything_outside_the_single_entry_and_macro_shape \
+            reject_excessive_source_complexity_before_or_during_ast_lowering \
+            signed_minimum_lowering_respects_normalized_depth_bound \
+            exact_version_and_protocol_output rejections_and_bad_invocation_have_no_protocol_output \
+            oversized_stdin_is_bounded_and_rejected; do
+            if ! grep -Fxq "test $test_name ... ok" "$report"; then
+              echo "Required Rust sidecar test did not pass: $test_name" >&2
+              exit 1
+            fi
+          done
+          if grep -Eq '^test result:.*; [1-9][0-9]* ignored;' "$report"; then
+            echo "Rust sidecar tests must run without ignored tests." >&2
+            exit 1
+          fi
+          "${cargo_env[@]}" "$cargo_path" build --release --locked --offline
+          frontend="$rust_work/target/release/blood-anything-rust-frontend"
+          test -x "$frontend"
+          if [[ "$("${cargo_env[@]}" "$frontend" --version)" != 'blood-anything-rust-frontend 0.1.0 (syn 2.0.98)' ]]; then
+            echo "Rust parser sidecar version does not match the reviewed profile." >&2
+            exit 1
+          fi
+          {
+            printf 'BLOOD_ANYTHING_RUSTC=%s\n' "$rustc_path"
+            printf 'BLOOD_ANYTHING_RUST_FRONTEND=%s\n' "$frontend"
+          } >> "$GITHUB_ENV"
       - name: Run TypeScript frontend conformance
         shell: bash
         run: |
@@ -53,8 +132,47 @@ jobs:
             echo "TypeScript frontend tests must execute without skips or cancellations." >&2
             exit 1
           fi
-      - name: Run standard-library tests
-        run: python3 -m unittest discover -s tests -v
+      - name: Run portable and Rust source conformance
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -x "${BLOOD_ANYTHING_RUSTC:?Missing verified rustc}"
+          test -x "${BLOOD_ANYTHING_RUST_FRONTEND:?Missing verified Rust frontend}"
+          python3 - <<'PYTHON'
+          import sys
+          import unittest
+
+          def test_ids(suite):
+              for member in suite:
+                  if isinstance(member, unittest.TestSuite):
+                      yield from test_ids(member)
+                  else:
+                      yield member.id()
+
+          suite = unittest.defaultTestLoader.discover("tests")
+          required = {
+              "test_rust_independent.RustIndependentContract.test_no_blood_never_certifies_an_emitted_candidate",
+              "test_rust_independent.RustIndependentContract.test_actual_rustc_closed_gold_and_overflow_modes",
+              "test_rust_independent.RustIndependentContract.test_outside_frozen_grammar_is_rejected_without_rustc_compilation",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_compiler_identity_rejects_malformed_duplicate_and_missing_pin_fields",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_compiler_loader_path_may_not_include_relative_or_empty_directories",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_exact_admitted_record_and_signed_i32_extrema",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_independent_integer_validation_rejects_lies_and_illegal_intermediates",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_malformed_or_ambiguous_protocol_cannot_establish_admission",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_process_failure_cannot_be_overwritten_by_valid_admitted_record",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_rust_environment_removes_inherited_code_loading_and_credentials",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_unsupported_requires_exact_exit_and_clean_bounded_diagnostic",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_wrong_schema_profile_parser_pin_and_extra_fields_are_not_run",
+          }
+          missing = sorted(required - set(test_ids(suite)))
+          if missing:
+              raise SystemExit("Required Rust source tests not discovered: " + ", ".join(missing))
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          skipped = sorted(test.id() for test, _ in result.skipped if test.id() in required)
+          if skipped:
+              print("Required Rust source tests skipped: " + ", ".join(skipped), file=sys.stderr)
+          sys.exit(0 if result.wasSuccessful() and not skipped else 1)
+          PYTHON
 
   native:
     name: Native Blood 0.0.28
@@ -91,6 +209,85 @@ jobs:
           npm --version
           npm ci --ignore-scripts --no-audit --no-fund
           node -e 'const version = require("typescript").version; if (version !== "6.0.3") throw Error("Expected TypeScript parser 6.0.3, got " + version); console.log("TypeScript parser", version)'
+      - name: Set up and check the pinned Rust frontend
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(uname -m)" != x86_64 ]] || ! rustup_path="$(command -v rustup)"; then
+            echo "Rust CI requires the runner's installed rustup and Linux x86-64." >&2
+            exit 1
+          fi
+          test -x "$rustup_path"
+          rust_work="$(mktemp -d "$RUNNER_TEMP/blood-anything-rust.XXXXXX")"
+          mkdir -p "$rust_work/home" "$rust_work/rustup" "$rust_work/cargo" "$rust_work/sidecar"
+          # The runner supplies rustup; do not install/update rustup, alter
+          # system packages, inherit Cargo credentials or run input projects.
+          rust_env=(env -i "HOME=$rust_work/home" "RUSTUP_HOME=$rust_work/rustup"
+                    "CARGO_HOME=$rust_work/cargo" PATH=/usr/bin:/bin LC_ALL=C.UTF-8
+                    RUSTUP_DIST_SERVER=https://static.rust-lang.org)
+          toolchain=1.85.1-x86_64-unknown-linux-gnu
+          "${rust_env[@]}" "$rustup_path" toolchain install "$toolchain" \
+            --profile minimal --component rustfmt --component clippy --no-self-update
+          rustc_path="$("${rust_env[@]}" "$rustup_path" which --toolchain "$toolchain" rustc)"
+          cargo_path="$("${rust_env[@]}" "$rustup_path" which --toolchain "$toolchain" cargo)"
+          test -x "$rustc_path"
+          test -x "$cargo_path"
+          rustc_info="$("${rust_env[@]}" "$rustc_path" --version --verbose)"
+          cargo_info="$("${rust_env[@]}" "$cargo_path" --version)"
+          printf '%s\n%s\n' "$rustc_info" "$cargo_info"
+          if ! grep -Fxq 'rustc 1.85.1 (4eb161250 2025-03-15)' <<< "$rustc_info" ||
+             ! grep -Fxq 'commit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181' <<< "$rustc_info" ||
+             ! grep -Fxq 'host: x86_64-unknown-linux-gnu' <<< "$rustc_info" ||
+             ! grep -Fxq 'release: 1.85.1' <<< "$rustc_info" ||
+             [[ "$cargo_info" != 'cargo 1.85.1 (d73d2caf9 2024-12-31)' ]]; then
+            echo "Rust or Cargo does not match the reviewed 1.85.1 toolchain." >&2
+            exit 1
+          fi
+          # Build only our reviewed sidecar from a fresh scratch copy, not an
+          # input repository, and do not inherit checkout-local Cargo config.
+          cp -- rust_frontend/Cargo.toml rust_frontend/Cargo.lock "$rust_work/sidecar/"
+          cp -R -- rust_frontend/src rust_frontend/tests "$rust_work/sidecar/"
+          cd "$rust_work/sidecar"
+          cargo_env=(env -i "HOME=$rust_work/home" "RUSTUP_HOME=$rust_work/rustup"
+                     "CARGO_HOME=$rust_work/cargo" "CARGO_TARGET_DIR=$rust_work/target"
+                     "PATH=$(dirname "$rustc_path"):/usr/bin:/bin" "RUSTC=$rustc_path"
+                     LC_ALL=C.UTF-8 CARGO_TERM_COLOR=never CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse)
+          # Explicit setup is the only dependency-fetching Cargo command.
+          # The reviewed lock pins the exact public registry packages/checksums.
+          "${cargo_env[@]}" "$cargo_path" fetch --locked
+          cargo_env+=(CARGO_NET_OFFLINE=true)
+          "${cargo_env[@]}" "$cargo_path" fmt --all -- --check
+          "${cargo_env[@]}" "$cargo_path" clippy --locked --offline --all-targets -- -D warnings
+          report="$rust_work/cargo-test.log"
+          "${cargo_env[@]}" "$cargo_path" test --locked --offline 2>&1 | tee "$report"
+          for test_name in admitted_arithmetic_and_signed_extrema \
+            comments_trailing_comma_and_protocol_are_deterministic \
+            reject_unsupported_operators_literals_overflow_and_nested_effects \
+            reject_everything_outside_the_single_entry_and_macro_shape \
+            reject_excessive_source_complexity_before_or_during_ast_lowering \
+            signed_minimum_lowering_respects_normalized_depth_bound \
+            exact_version_and_protocol_output rejections_and_bad_invocation_have_no_protocol_output \
+            oversized_stdin_is_bounded_and_rejected; do
+            if ! grep -Fxq "test $test_name ... ok" "$report"; then
+              echo "Required Rust sidecar test did not pass: $test_name" >&2
+              exit 1
+            fi
+          done
+          if grep -Eq '^test result:.*; [1-9][0-9]* ignored;' "$report"; then
+            echo "Rust sidecar tests must run without ignored tests." >&2
+            exit 1
+          fi
+          "${cargo_env[@]}" "$cargo_path" build --release --locked --offline
+          frontend="$rust_work/target/release/blood-anything-rust-frontend"
+          test -x "$frontend"
+          if [[ "$("${cargo_env[@]}" "$frontend" --version)" != 'blood-anything-rust-frontend 0.1.0 (syn 2.0.98)' ]]; then
+            echo "Rust parser sidecar version does not match the reviewed profile." >&2
+            exit 1
+          fi
+          {
+            printf 'BLOOD_ANYTHING_RUSTC=%s\n' "$rustc_path"
+            printf 'BLOOD_ANYTHING_RUST_FRONTEND=%s\n' "$frontend"
+          } >> "$GITHUB_ENV"
       - name: Run TypeScript frontend conformance
         shell: bash
         run: |
@@ -168,6 +365,8 @@ jobs:
         run: |
           set -euo pipefail
           test -x "${BLOOD_ANYTHING_REAL_COMPILER:?Missing verified Blood compiler}"
+          test -x "${BLOOD_ANYTHING_RUSTC:?Missing verified rustc}"
+          test -x "${BLOOD_ANYTHING_RUST_FRONTEND:?Missing verified Rust frontend}"
           python3 - <<'PY'
           import sys
           import unittest
@@ -191,6 +390,20 @@ jobs:
               "test_text_independent.TextIndependentContract.test_native_independent_weighted_table",
               "test_text_independent.TextIndependentContract.test_native_table_data_drives_behavior",
               "test_nano_roman_integration.NanoRomanAutomaticContract.test_native_pinned_nano_roman_automatic_migration",
+              "test_rust_independent.RustIndependentContract.test_native_independent_rust_observations",
+              "test_process_environment.ProcessEnvironmentTests.test_native_runtime_and_compiler_do_not_inherit_preload",
+              "test_rust_independent.RustIndependentContract.test_no_blood_never_certifies_an_emitted_candidate",
+              "test_rust_independent.RustIndependentContract.test_actual_rustc_closed_gold_and_overflow_modes",
+              "test_rust_independent.RustIndependentContract.test_outside_frozen_grammar_is_rejected_without_rustc_compilation",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_compiler_identity_rejects_malformed_duplicate_and_missing_pin_fields",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_compiler_loader_path_may_not_include_relative_or_empty_directories",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_exact_admitted_record_and_signed_i32_extrema",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_independent_integer_validation_rejects_lies_and_illegal_intermediates",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_malformed_or_ambiguous_protocol_cannot_establish_admission",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_process_failure_cannot_be_overwritten_by_valid_admitted_record",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_rust_environment_removes_inherited_code_loading_and_credentials",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_unsupported_requires_exact_exit_and_clean_bounded_diagnostic",
+              "test_rust_semantics.RustProtocolSemanticsTests.test_wrong_schema_profile_parser_pin_and_extra_fields_are_not_run",
           }
           missing = sorted(required - set(test_ids(suite)))
           if missing:

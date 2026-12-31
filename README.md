@@ -26,14 +26,18 @@ before using the same Blood backend. The optional [ordered ASCII table CLI
 profile](docs/TEXT_PROFILE.md) recognizes bounded greedy encoding and
 ordered prefix scanning; it automatically migrated the independently reviewed
 real [nano-roman](benchmarks/nano-roman/AUTOMATIC.md) command under its declared
-input domain and matched all 96 frozen source/native observations. Arbitrary
-Python or TypeScript, Rust, frameworks, package dependencies, databases,
-network APIs and graphical applications remain outside these profiles.
+input domain and matched all 96 frozen source/native observations. The optional
+[Rust profile](docs/RUST_PROFILE.md) admits one whole Rust `main` with a closed
+i32 `println!` expression, recognizes its source-language signed-min semantics,
+and builds both actual original Rust and generated Blood native programs.
+Arbitrary Python, TypeScript or Rust, frameworks, package dependencies,
+databases, network APIs and graphical applications remain outside these profiles.
 
 The tool generates readable Blood source and records what was verified. The
-core is Python 3.12 and needs no third-party Python packages. Only the optional
+core is Python 3.12 and needs no third-party Python packages. The optional
 TypeScript profile needs a trusted Node 24 installation and the explicitly
-installed parser dependency. A trusted Blood 0.0.28 compiler is needed to attempt native execution; see the
+installed parser dependency. The optional Rust profile needs trusted pinned
+rustc 1.85.1 and the explicitly built parser sidecar. A trusted Blood 0.0.28 compiler is needed to attempt native execution; see the
 [pinned toolchain guide](docs/TOOLCHAIN.md). Blood is evolving rapidly, so a
 new compiler version is not presumed compatible.
 
@@ -83,6 +87,17 @@ python3 -m blood_anything migrate benchmarks/nano-roman/app_min.py \
   --out nano-roman-native --blood /path/to/blood
 ```
 
+For the closed Rust example, explicitly build the [trusted Rust parser
+sidecar](rust_frontend/README.md), then use the pinned actual compiler:
+
+```sh
+python3 -m blood_anything migrate examples/rust/calculation.rs \
+  --profile rust/closed-i32-print/v1 \
+  --rustc /path/to/actual/rustc \
+  --rust-frontend /path/to/blood-anything-rust-frontend \
+  --out rust-native --blood /path/to/blood
+```
+
 Choose a new, nonexisting output directory under an existing parent. A
 successful translation writes `main.blood` and `package.blood`; inspection of
 `receipt.json`
@@ -110,7 +125,9 @@ python3 -m unittest discover -s tests -v
 The Python test suite exercises the transformations and evidence contracts;
 TypeScript integration cases need the locked local Node/parser setup. Run the
 separate parser conformance suite with `node --test tests/test_typescript_frontend.mjs`.
-Native tests require the trusted compiler. CI's native lane requires **all**
+Rust cases need the reviewed [sidecar build](rust_frontend/README.md) and pinned
+actual rustc; use the sidecar's locked offline Cargo tests as well. Native tests
+require the trusted compiler. CI's native lane requires **all**
 conformance tests to run; a local green run with skipped tests is not evidence
 of a native Blood build or a performance improvement.
 
@@ -130,6 +147,7 @@ The intended release standard is conservative:
 - [Architecture](docs/ARCHITECTURE.md)
 - [Input-dependent CLI profile and case manifests](docs/ARGV_PROFILE.md)
 - [Closed TypeScript profile and its numeric boundaries](docs/TYPESCRIPT_PROFILE.md)
+- [Closed Rust profile and its native source build](docs/RUST_PROFILE.md)
 - [Ordered ASCII table CLI profile](docs/TEXT_PROFILE.md)
 - [First automatic real-entry evidence](benchmarks/nano-roman/AUTOMATIC.md)
 - [Pinned toolchain and native test command](docs/TOOLCHAIN.md)

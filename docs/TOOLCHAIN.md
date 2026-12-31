@@ -77,6 +77,30 @@ This explicit setup may fetch the pinned parser from the public npm registry.
 The migration CLI does not install it or any other dependencies implicitly.
 Do not commit `node_modules/`.
 
+Both CI lanes also build the repository's [Rust frontend](../rust_frontend/README.md)
+with the official [Rust 1.85.1 release](https://blog.rust-lang.org/2025/03/18/Rust-1.85.1.html)
+and pinned Cargo.lock. The runner's preinstalled rustup installs that exact
+x86-64 Linux toolchain (minimal profile plus release-matched rustfmt and
+Clippy), with self-updating disabled. The job checks the compiler release,
+full commit, platform and Cargo version using the actual toolchain binaries,
+not rustup's dispatch shim. The fresh scratch sidecar build uses explicit
+Cargo/Rustup directories and a clean environment: no inherited compiler
+wrappers or Cargo credentials from a home directory. Only the reviewed
+sidecar's manifest, lock, source and tests are copied, not a migration input
+project. Setup explicitly fetches locked registry packages, then formatting,
+offline Clippy, tests and a release build must pass. The sidecar's exact version
+and required test execution are checked; the portable job rejects missing or
+skipped required actual Rust source tests, and the native job also requires
+Rust-to-Blood conformance with no skips.
+
+For reproducible local Rust setup and the corresponding no-implicit-install
+commands, see the [sidecar instructions](../rust_frontend/README.md) and
+[dependency/compiler provenance](../rust_frontend/PROVENANCE.md). Keep all
+compiler bundles, crate archives/cache and compiled artifacts out of Git.
+This setup is a build of reviewed locked dependencies; a successful CI
+lane is not evidence that arbitrary Cargo build scripts or untrusted Rust
+projects can be safely executed.
+
 The native job downloads the exact pinned release archive over HTTPS, checks both
 size and SHA-256 before extraction into runner scratch, and uses a fresh
 compiler cache in the runner's home directory. The native test step sets

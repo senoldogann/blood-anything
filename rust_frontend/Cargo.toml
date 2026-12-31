@@ -1,0 +1,16 @@
+[package]
+name = "blood-anything-rust-frontend"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85.1"
+license = "MIT"
+publish = false
+build = false
+
+[dependencies]
+syn = { version = "=2.0.98", default-features = false, features = ["full", "parsing"] }
+
+[profile.release]
+opt-level = 2
+strip = "symbols"
+overflow-checks = true
