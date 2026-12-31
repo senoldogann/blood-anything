@@ -617,6 +617,21 @@ def check(program,domains):
 def validate_argv(program,domains,argv):
     checked_shape(program)
     init_args(program,domains)
+    return _validate_admitted_argv(domains,argv)
+
+def _admit_case_argv(program,domains,*,state_cli):
+    """Prove this migration's immutable domain once before reading its cases.
+
+    The returned transport callback captures only the checked tuple of integer
+    intervals. Standalone public validators still check their supplied IR and
+    domains; there is no cross-transaction cache or change to the case grammar.
+    """
+    certificate=(check_state_cli if state_cli else check)(program,domains)
+    def validate(argv):
+        return _validate_admitted_argv(domains,argv)
+    return certificate,validate
+
+def _validate_admitted_argv(domains,argv):
     require(type(argv) is tuple and len(argv)==len(domains),"wrong argument count")
     result=[]
     for arg,(lo,hi) in zip(argv,domains,strict=True):

@@ -164,6 +164,11 @@ jobs:
               "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_domain_and_historical_verifier_identity",
               "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_frozen_metadata_scripts_and_raw_evidence_unchanged",
               "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_public_summary_refuses_tampered_fresh_observations_even_under_optimization",
+              # Reused admission proof must preserve all transport checks.
+              "test_admitted_argv.AdmittedArgvTests.test_even_last_case_must_pass_transport_before_any_execution",
+              "test_admitted_argv.AdmittedArgvTests.test_graph_proofs_do_not_scale_with_case_count",
+              "test_admitted_argv.AdmittedArgvTests.test_private_callback_requires_full_profile_proof_and_owns_its_domain",
+              "test_admitted_argv.AdmittedArgvTests.test_public_transport_still_checks_forged_ir_and_domains",
               # Binary and receipt publication fault-injection contract.
               "test_output_publication.OutputPublicationTests.test_binary_chmod_failure_is_not_published",
               "test_output_publication.OutputPublicationTests.test_binary_close_failure_is_not_published",
@@ -486,6 +491,11 @@ jobs:
               "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_domain_and_historical_verifier_identity",
               "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_frozen_metadata_scripts_and_raw_evidence_unchanged",
               "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_public_summary_refuses_tampered_fresh_observations_even_under_optimization",
+              # Reused admission proof must preserve all transport checks.
+              "test_admitted_argv.AdmittedArgvTests.test_even_last_case_must_pass_transport_before_any_execution",
+              "test_admitted_argv.AdmittedArgvTests.test_graph_proofs_do_not_scale_with_case_count",
+              "test_admitted_argv.AdmittedArgvTests.test_private_callback_requires_full_profile_proof_and_owns_its_domain",
+              "test_admitted_argv.AdmittedArgvTests.test_public_transport_still_checks_forged_ir_and_domains",
               # Binary and receipt publication fault-injection contract.
               "test_output_publication.OutputPublicationTests.test_binary_chmod_failure_is_not_published",
               "test_output_publication.OutputPublicationTests.test_binary_close_failure_is_not_published",
