@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "case-0",
+      "argv": [
+        "0"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":{\"tuple\":[{\"vector\":{\"tuple\":[\"ascii\",\"i32\"]}},{\"vector\":\"ascii\"},\"i32\"]},\"value\":[[],[],0]}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case-1",
+      "argv": [
+        "4"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":{\"tuple\":[{\"vector\":{\"tuple\":[\"ascii\",\"i32\"]}},{\"vector\":\"ascii\"},\"i32\"]},\"value\":[[[\"same \\\"quoted\\\"\",-23]],[\"same \\\"quoted\\\"\"],-23]}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case-2",
+      "argv": [
+        "15"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":{\"tuple\":[{\"vector\":{\"tuple\":[\"ascii\",\"i32\"]}},{\"vector\":\"ascii\"},\"i32\"]},\"value\":[[[\"north\",-9],[\"same \\\"quoted\\\"\",18],[\"same \\\"quoted\\\"\",-23],[\"path\\\\end\",7]],[\"north\",\"same \\\"quoted\\\"\",\"same \\\"quoted\\\"\",\"path\\\\end\"],18]}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case-3",
+      "argv": [
+        "255"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":{\"tuple\":[{\"vector\":{\"tuple\":[\"ascii\",\"i32\"]}},{\"vector\":\"ascii\"},\"i32\"]},\"value\":[[[\"north\",-9],[\"same \\\"quoted\\\"\",18],[\"same \\\"quoted\\\"\",-23],[\"path\\\\end\",7]],[\"north\",\"same \\\"quoted\\\"\",\"same \\\"quoted\\\"\",\"path\\\\end\"],18]}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case-4",
+      "argv": [
+        "0004"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":{\"tuple\":[{\"vector\":{\"tuple\":[\"ascii\",\"i32\"]}},{\"vector\":\"ascii\"},\"i32\"]},\"value\":[[[\"same \\\"quoted\\\"\",-23]],[\"same \\\"quoted\\\"\"],-23]}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    }
+  ]
+}

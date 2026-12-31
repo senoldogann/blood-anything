@@ -38,7 +38,11 @@ ARGV_PROFILE = "python/argv-small-int/v1"
 TYPESCRIPT_PROFILE = "typescript/closed-i32-log/v1"
 TEXT_PROFILE = "python/ordered-ascii-table-cli/v1"
 BLOCK_PROFILE = "python/bounded-cli/v1"
-CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE, BLOCK_PROFILE)
+DATA_PROFILE = "python/bounded-data-function/v1"
+CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE, BLOCK_PROFILE, DATA_PROFILE)
+DOMAIN_PROFILES = (BLOCK_PROFILE, DATA_PROFILE)
+PROFILES = (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE,
+            BLOCK_PROFILE, DATA_PROFILE)
 
 
 @dataclass(frozen=True, slots=True)
@@ -260,6 +264,7 @@ def _collect_mismatches(records: list[dict]) -> list[str]:
 
 def _compile_and_compare_cases(
     raw: bytes, cases: tuple[Case, ...], emitted: bytes, outdir: Path, executable: str | None, receipt: dict,
+    source_plan: InterpretedSource,
 ) -> None:
     with tempfile.TemporaryDirectory(prefix="blood-anything-") as scratch:
         root = Path(scratch)
@@ -269,8 +274,8 @@ def _compile_and_compare_cases(
         for index, case in enumerate(cases):
             directory = root / f"source-{index}"
             directory.mkdir()
-            source = _run([sys.executable, "-I", "-S", "-B", "-", *case.argv], directory, raw,
-                          environment=runtime_environment())
+            source = _run([*source_plan.argv, *case.argv], directory, raw,
+                          environment=source_plan.environment)
             sources.append(source)
             verdict = compare_source(source, case.expected)
             source_verdicts.append(verdict)
@@ -367,7 +372,8 @@ def _rust_program(raw: bytes, rustc: str | None, frontend: str | None, receipt: 
 def migrate(source: Path, output: Path, compiler: str | None, *,
             profile: str = CLOSED_PROFILE, cases_path: Path | None = None,
             rustc: str | None = None, rust_frontend: str | None = None,
-            arg_count: int | None = None, max_arg_value: int | None = None) -> int:
+            arg_count: int | None = None, max_arg_value: int | None = None,
+            function: str | None = None) -> int:
     try:
         output.mkdir(mode=0o700, parents=False, exist_ok=False)
     except OSError as error:
@@ -385,12 +391,16 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
         del receipt["case"]
         receipt["cases"] = []
     try:
-        if profile not in (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE, BLOCK_PROFILE):
+        if profile not in PROFILES:
             raise UnsupportedSource("unsupported migration profile")
-        if profile != BLOCK_PROFILE and (arg_count is not None or max_arg_value is not None):
-            raise UnsupportedSource("explicit argument domain options require the bounded block profile")
-        if profile == BLOCK_PROFILE and (arg_count is None or max_arg_value is None):
-            raise UnsupportedSource("bounded block profile requires an explicit argument domain")
+        if profile not in DOMAIN_PROFILES and (arg_count is not None or max_arg_value is not None):
+            raise UnsupportedSource("explicit argument domain options require a bounded-domain profile")
+        if profile in DOMAIN_PROFILES and (arg_count is None or max_arg_value is None):
+            raise UnsupportedSource("selected profile requires an explicit argument domain")
+        if profile != DATA_PROFILE and function is not None:
+            raise UnsupportedSource("function selector requires the bounded function profile")
+        if profile == DATA_PROFILE and function is None:
+            raise UnsupportedSource("bounded function profile requires a function selector")
         if profile != RUST_PROFILE and (rustc is not None or rust_frontend is not None):
             raise UnsupportedSource("Rust compiler/frontend options require the Rust profile")
         if profile not in CASE_PROFILES and cases_path is not None:
@@ -459,6 +469,42 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
                 "max_output_bytes": certificate.max_output_bytes,
             }
             emitted = emit_blood_block(block_program).encode("utf-8")
+        elif profile == DATA_PROFILE:
+            from .blood_data_emit import emit_blood_data
+            from .data_ir import MAX_OUTPUT_BYTES, check, result_schema, validate_argv
+            from .function_observation import observer_command
+            from .python_data import parse_python_data
+
+            if not raw.isascii():
+                raise UnsupportedSource("bounded function profile requires ASCII source bytes")
+            if (type(arg_count) is not int or not 0 <= arg_count <= 4 or
+                    type(max_arg_value) is not int or not 0 <= max_arg_value <= 9999):
+                raise UnsupportedSource("invalid bounded function argument domain")
+            assert cases_path is not None and function is not None
+            domains = ((0, max_arg_value),) * arg_count
+            data_program = parse_python_data(text, function, domains)
+            certificate = check(data_program, domains)
+            schema = result_schema(data_program)
+            manifest_bytes, cases = read_case_manifest(
+                cases_path, validate_argv=partial(validate_argv, data_program, domains),
+                max_expected_bytes=MAX_OUTPUT_BYTES,
+            )
+            if any(case.expected.exit_code != 0 or case.expected.stderr for case in cases):
+                raise UnsupportedSource("pure function cases must expect successful return and empty stderr")
+            receipt["function"] = function
+            receipt["result_schema"] = schema
+            receipt["observation"] = "typed-function-result/v1"
+            receipt["cases_manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
+            receipt["case_count"] = len(cases)
+            receipt["static_bounds"] = {
+                "arg_count": arg_count, "max_arg_value": max_arg_value,
+                "max_work": certificate.max_work, "max_result_cells": certificate.max_result_cells,
+                "max_output_bytes": certificate.max_output_bytes,
+            }
+            source_plan = InterpretedSource(
+                observer_command(function, schema, certificate.max_output_bytes), runtime_environment(),
+            )
+            emitted = emit_blood_data(data_program, domains).encode("utf-8")
         elif profile == TYPESCRIPT_PROFILE:
             program, source_command, source_environment = _typescript_program(raw, text, receipt)
             source_plan = InterpretedSource(source_command, source_environment)
@@ -479,7 +525,9 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
             receipt["target_manifest_sha256"] = hashlib.sha256(MANIFEST.encode("utf-8")).hexdigest()
         located = shutil.which("blood") if compiler is None else str(Path(compiler).resolve())
         if profile in CASE_PROFILES:
-            _compile_and_compare_cases(raw, cases, emitted, output.resolve(), located, receipt)
+            if profile != DATA_PROFILE:
+                source_plan = InterpretedSource([sys.executable, "-I", "-S", "-B", "-"], runtime_environment())
+            _compile_and_compare_cases(raw, cases, emitted, output.resolve(), located, receipt, source_plan)
         else:
             _compile_and_compare(raw, program.value, emitted, output.resolve(), located, receipt, source_plan)
     except FrontendUnavailable as error:
@@ -506,13 +554,14 @@ def main(argv: list[str] | None = None) -> int:
     migrate_cmd.add_argument("source", type=Path)
     migrate_cmd.add_argument("--out", type=Path, required=True, help="new, nonexisting directory")
     migrate_cmd.add_argument("--blood", metavar="PATH", help=f"trusted Blood {PIN} executable; defaults to PATH")
-    migrate_cmd.add_argument("--profile", choices=(CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE, BLOCK_PROFILE), default=CLOSED_PROFILE)
-    migrate_cmd.add_argument("--cases", type=Path, help="independent JSON case manifest (argv profiles only)")
+    migrate_cmd.add_argument("--profile", choices=PROFILES, default=CLOSED_PROFILE)
+    migrate_cmd.add_argument("--function", help="selected pure function (bounded function profile only)")
+    migrate_cmd.add_argument("--cases", type=Path, help="independent JSON case manifest (multi-case profiles only)")
     migrate_cmd.add_argument("--rustc", metavar="PATH", help="trusted pinned actual rustc executable (Rust profile only)")
     migrate_cmd.add_argument("--rust-frontend", metavar="PATH", help="trusted pinned Rust parser sidecar (Rust profile only)")
-    migrate_cmd.add_argument("--arg-count", type=int, help="exact decimal argument count, 0–4 (bounded block profile only)")
-    migrate_cmd.add_argument("--max-arg-value", type=int, help="declared maximum decimal value, 0–9999 (bounded block profile only)")
+    migrate_cmd.add_argument("--arg-count", type=int, help="exact decimal argument count, 0–4 (bounded-domain profiles only)")
+    migrate_cmd.add_argument("--max-arg-value", type=int, help="declared maximum decimal value, 0–9999 (bounded-domain profiles only)")
     args = parser.parse_args(argv)
     return migrate(args.source, args.out, args.blood, profile=args.profile, cases_path=args.cases,
                    rustc=args.rustc, rust_frontend=args.rust_frontend,
-                   arg_count=args.arg_count, max_arg_value=args.max_arg_value)
+                   arg_count=args.arg_count, max_arg_value=args.max_arg_value, function=args.function)
