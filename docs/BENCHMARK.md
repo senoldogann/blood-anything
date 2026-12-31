@@ -42,3 +42,9 @@ The [nano-roman automatic profile evidence](../benchmarks/nano-roman/AUTOMATIC.m
 is a separate bounded migration of the same reviewed real CLI entry point. Its
 96 frozen source/native observations match; no automatic-candidate performance
 claim is included in that correctness report.
+
+The [automatic artifact evidence](../benchmarks/nano-roman/automatic/README.md)
+separately records 124 fixed correctness observations and 1,080 paired
+full CLI process-response measurements for that exact generated artifact.
+These finite, workload-specific measurements are not general language speed
+claims or a direct comparison with the manual port.

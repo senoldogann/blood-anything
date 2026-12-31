@@ -1,0 +1,27 @@
+{
+  "all_hashes_and_correctness_verified": true,
+  "conditional_ci_independent": [
+    9.036974190565017,
+    9.271824004813514
+  ],
+  "independent_bootstrap_seed": 811247,
+  "independent_point_stats": {
+    "median_paired_ratio": 9.171853557300969,
+    "source_median_ms": 8.4962995,
+    "source_p95_ms": 12.580186,
+    "target_median_ms": 0.9301755,
+    "target_p95_ms": 1.629563
+  },
+  "pairs": 1080,
+  "reported_conditional_ci": [
+    9.042501087789606,
+    9.271824004813514
+  ],
+  "session_medians": [
+    9.103797527467616,
+    9.19416842360948,
+    9.324501901109699
+  ],
+  "target_slower_pair_count": 0,
+  "warmup_pairs": 15
+}

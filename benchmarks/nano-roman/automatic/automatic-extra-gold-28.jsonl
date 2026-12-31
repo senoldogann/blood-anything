@@ -1,0 +1,28 @@
+{"argv":["0000000000000000000000000000000000000000000000000000000000000000"],"exit_code":0,"id":"auto-extra-zero-filled-64","stderr":"","stdout":"\n"}
+{"argv":["0000000000000000000000000000000000000000000000000000000000000042"],"exit_code":0,"id":"auto-extra-leading-zero-64","stderr":"","stdout":"XLII\n"}
+{"argv":["999999"],"exit_code":0,"id":"auto-extra-largest-six-digit","stderr":"","stdout":"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMCMXCIX\n"}
+{"argv":["0000000000000000000000000000000000000000000000000000000000999999"],"exit_code":0,"id":"auto-extra-largest-leading-zero","stderr":"","stdout":"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMCMXCIX\n"}
+{"argv":["100000"],"exit_code":0,"id":"auto-extra-large-hundred-thousand","stderr":"","stdout":"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM\n"}
+{"argv":["4999"],"exit_code":0,"id":"auto-extra-extended-4999","stderr":"","stdout":"MMMMCMXCIX\n"}
+{"argv":["MMMM"],"exit_code":0,"id":"auto-extra-extended-reverse","stderr":"","stdout":"4000\n"}
+{"argv":["MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM"],"exit_code":0,"id":"auto-extra-reverse-max-bytes","stderr":"","stdout":"64000\n"}
+{"argv":["iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii"],"exit_code":0,"id":"auto-extra-reverse-small-max-bytes","stderr":"","stdout":"64\n"}
+{"argv":["mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmx"],"exit_code":0,"id":"auto-extra-reverse-large-with-tail","stderr":"","stdout":"63010\n"}
+{"argv":["MCMCM"],"exit_code":0,"id":"auto-extra-repeated-subtractive-hundreds","stderr":"","stdout":"2800\n"}
+{"argv":["IVIV"],"exit_code":0,"id":"auto-extra-repeated-subtractive-ones","stderr":"","stdout":"8\n"}
+{"argv":["IXIX"],"exit_code":0,"id":"auto-extra-repeated-subtractive-nines","stderr":"","stdout":"18\n"}
+{"argv":["VIV"],"exit_code":0,"id":"auto-extra-noncanonical-viv","stderr":"","stdout":"9\n"}
+{"argv":["VIX"],"exit_code":0,"id":"auto-extra-previous-token-ignored","stderr":"","stdout":"6\n"}
+{"argv":["XXL"],"exit_code":0,"id":"auto-extra-previous-l-ignored","stderr":"","stdout":"20\n"}
+{"argv":["DCD"],"exit_code":0,"id":"auto-extra-noncanonical-dcd","stderr":"","stdout":"900\n"}
+{"argv":["CCM"],"exit_code":0,"id":"auto-extra-unconsumed-m","stderr":"","stdout":"200\n"}
+{"argv":["IX?IV"],"exit_code":0,"id":"auto-extra-punctuation-terminates","stderr":"","stdout":"9\n"}
+{"argv":["$"],"exit_code":0,"id":"auto-extra-unknown-dollar","stderr":"","stdout":"0\n"}
+{"argv":[" IV"],"exit_code":0,"id":"auto-extra-leading-whitespace","stderr":"","stdout":"0\n"}
+{"argv":["IV "],"exit_code":0,"id":"auto-extra-trailing-whitespace","stderr":"","stdout":"4\n"}
+{"argv":["",""],"exit_code":0,"id":"auto-extra-two-empty-args","stderr":"","stdout":"0\n"}
+{"argv":["IV","","IX",""],"exit_code":0,"id":"auto-extra-four-args","stderr":"","stdout":"4\n"}
+{"argv":["000","42"],"exit_code":0,"id":"auto-extra-split-digits","stderr":"","stdout":"0\n"}
+{"argv":["iv",""],"exit_code":0,"id":"auto-extra-lowercase-empty-second","stderr":"","stdout":"4\n"}
+{"argv":["1",""],"exit_code":0,"id":"auto-extra-digit-empty-second","stderr":"","stdout":"0\n"}
+{"argv":["","0"],"exit_code":0,"id":"auto-extra-empty-digit-second","stderr":"","stdout":"0\n"}

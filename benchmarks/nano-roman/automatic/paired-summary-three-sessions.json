@@ -1,0 +1,314 @@
+{
+  "all_expected_bytes_and_exit_matched": true,
+  "available_affinity_cpus": 9,
+  "case_stats": {
+    "decimal-1587": {
+      "bootstrap_95_percent": [
+        8.710185736108178,
+        9.380088686490069
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_scope": "stratified within fixed case/session groups",
+      "median_paired_ratio": 9.04118067371364,
+      "pairs": 90,
+      "source_median_ms": 8.3256465,
+      "source_p95_ms": 13.921754,
+      "target_median_ms": 0.9154535,
+      "target_p95_ms": 1.394597
+    },
+    "decimal-2": {
+      "bootstrap_95_percent": [
+        8.68655621460624,
+        9.404781843496338
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_scope": "stratified within fixed case/session groups",
+      "median_paired_ratio": 9.047534854890515,
+      "pairs": 90,
+      "source_median_ms": 8.377726,
+      "source_p95_ms": 12.396316,
+      "target_median_ms": 0.939287,
+      "target_p95_ms": 1.485525
+    },
+    "decimal-3999": {
+      "bootstrap_95_percent": [
+        8.79671731741888,
+        9.71199702654905
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_scope": "stratified within fixed case/session groups",
+      "median_paired_ratio": 9.351556848260975,
+      "pairs": 90,
+      "source_median_ms": 8.560601,
+      "source_p95_ms": 13.524277,
+      "target_median_ms": 0.9434755,
+      "target_p95_ms": 1.682543
+    },
+    "edge-above-classic": {
+      "bootstrap_95_percent": [
+        8.712411074397371,
+        9.56964675668089
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_scope": "stratified within fixed case/session groups",
+      "median_paired_ratio": 9.283176825883022,
+      "pairs": 90,
+      "source_median_ms": 8.4979815,
+      "source_p95_ms": 13.147914,
+      "target_median_ms": 0.9181475,
+      "target_p95_ms": 1.394057
+    },
+    "edge-decimal-forty-two": {
+      "bootstrap_95_percent": [
+        8.49298317430182,
+        9.365301413576343
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_scope": "stratified within fixed case/session groups",
+      "median_paired_ratio": 8.884716525941322,
+      "pairs": 90,
+      "source_median_ms": 8.6975255,
+      "source_p95_ms": 12.717528,
+      "target_median_ms": 0.954132,
+      "target_p95_ms": 2.004148
+    },
+    "edge-ignored-trailing": {
+      "bootstrap_95_percent": [
+        9.158598853175905,
+        9.773547506661803
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_scope": "stratified within fixed case/session groups",
+      "median_paired_ratio": 9.492532640255446,
+      "pairs": 90,
+      "source_median_ms": 8.4195185,
+      "source_p95_ms": 11.406438,
+      "target_median_ms": 0.900456,
+      "target_p95_ms": 1.249809
+    },
+    "edge-multi-argv": {
+      "bootstrap_95_percent": [
+        8.53709234594066,
+        9.421580475545884
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_scope": "stratified within fixed case/session groups",
+      "median_paired_ratio": 8.854986215286834,
+      "pairs": 90,
+      "source_median_ms": 8.6217265,
+      "source_p95_ms": 13.153516,
+      "target_median_ms": 0.9658175,
+      "target_p95_ms": 1.412224
+    },
+    "edge-no-args": {
+      "bootstrap_95_percent": [
+        9.25734588463394,
+        10.454883732564657
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_scope": "stratified within fixed case/session groups",
+      "median_paired_ratio": 9.89510536609481,
+      "pairs": 90,
+      "source_median_ms": 8.6489345,
+      "source_p95_ms": 17.460256,
+      "target_median_ms": 0.884446,
+      "target_p95_ms": 2.297432
+    },
+    "reverse-lower-2025": {
+      "bootstrap_95_percent": [
+        8.499944260529317,
+        9.541102708339956
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_scope": "stratified within fixed case/session groups",
+      "median_paired_ratio": 8.964214653216892,
+      "pairs": 90,
+      "source_median_ms": 8.442142,
+      "source_p95_ms": 12.965066,
+      "target_median_ms": 0.953263,
+      "target_p95_ms": 1.799459
+    },
+    "reverse-mixed-2911": {
+      "bootstrap_95_percent": [
+        9.020805303973347,
+        9.56633910795761
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_scope": "stratified within fixed case/session groups",
+      "median_paired_ratio": 9.345522445541805,
+      "pairs": 90,
+      "source_median_ms": 8.4167415,
+      "source_p95_ms": 12.000558,
+      "target_median_ms": 0.907231,
+      "target_p95_ms": 1.964644
+    },
+    "reverse-upper-499": {
+      "bootstrap_95_percent": [
+        8.653366119466185,
+        9.241215463477854
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_scope": "stratified within fixed case/session groups",
+      "median_paired_ratio": 8.823171799351842,
+      "pairs": 90,
+      "source_median_ms": 8.7397795,
+      "source_p95_ms": 11.469432,
+      "target_median_ms": 0.9520235,
+      "target_p95_ms": 1.640264
+    },
+    "reverse-upper-9": {
+      "bootstrap_95_percent": [
+        8.649259996965048,
+        9.445950381503582
+      ],
+      "bootstrap_resamples": 10000,
+      "bootstrap_scope": "stratified within fixed case/session groups",
+      "median_paired_ratio": 9.115446376548755,
+      "pairs": 90,
+      "source_median_ms": 8.3788865,
+      "source_p95_ms": 12.783267,
+      "target_median_ms": 0.9274465,
+      "target_p95_ms": 1.423451
+    }
+  },
+  "cpu_model_observed": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_quota": null,
+  "peak_rss": null,
+  "per_case_order": "15 AB / 15 BA per session, pseudorandom order",
+  "pooled": {
+    "bootstrap_95_percent": [
+      9.042501087789606,
+      9.271824004813514
+    ],
+    "bootstrap_resamples": 10000,
+    "bootstrap_scope": "stratified within fixed case/session groups",
+    "median_paired_ratio": 9.171853557300969,
+    "pairs": 1080,
+    "source_median_ms": 8.4962995,
+    "source_p95_ms": 12.580186,
+    "target_median_ms": 0.9301755,
+    "target_p95_ms": 1.629563
+  },
+  "profile": "automatically migrated bounded nano-roman CLI process-launch comparison",
+  "schema_version": 1,
+  "scope": "automatically generated native artifact for this admitted nano-roman profile; fixed 12 inputs; one shared-cloud hardware class; not compute-only speed or general language speed",
+  "sessions": [
+    {
+      "metadata": {
+        "case_count": 12,
+        "cpu_affinity_count": 9,
+        "gold_sha256": "46808e2aae204fb8f6247a24fb0e9ae0fa5cd6e3c82c0bbde26578520b21f3bd",
+        "kernel_release": "6.18.64",
+        "kind": "session",
+        "machine": "x86_64",
+        "repeats_per_case": 30,
+        "schema_version": 1,
+        "seed": 20261231,
+        "session": 0,
+        "source_executable_sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+        "source_sha256": "da906268fffe4ba021989168d87895c9b09b7418f1983e30449bd43ae7e146cf",
+        "source_version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+        "sysname": "Linux",
+        "target_sha256": "808feb06fb85e88b08727f4005795c8afff3a7e99ac7b39e459bf7103406ebc3",
+        "timer": "perf_counter_ns before process launch through wait+capture"
+      },
+      "raw_sha256": "547d282d3411e8db1e12ee4f9ad15454447cf01fa23b823330cd636658a66fce",
+      "session": 0,
+      "stats": {
+        "bootstrap_95_percent": [
+          8.8172886321456,
+          9.21102305758259
+        ],
+        "bootstrap_resamples": 10000,
+        "bootstrap_scope": "stratified within fixed case/session groups",
+        "median_paired_ratio": 9.103797527467616,
+        "pairs": 360,
+        "source_median_ms": 8.6176885,
+        "source_p95_ms": 13.544719,
+        "target_median_ms": 0.947745,
+        "target_p95_ms": 1.761692
+      },
+      "timed_pairs": 360,
+      "warmup_pairs": 5
+    },
+    {
+      "metadata": {
+        "case_count": 12,
+        "cpu_affinity_count": 9,
+        "gold_sha256": "46808e2aae204fb8f6247a24fb0e9ae0fa5cd6e3c82c0bbde26578520b21f3bd",
+        "kernel_release": "6.18.64",
+        "kind": "session",
+        "machine": "x86_64",
+        "repeats_per_case": 30,
+        "schema_version": 1,
+        "seed": 20261232,
+        "session": 1,
+        "source_executable_sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+        "source_sha256": "da906268fffe4ba021989168d87895c9b09b7418f1983e30449bd43ae7e146cf",
+        "source_version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+        "sysname": "Linux",
+        "target_sha256": "808feb06fb85e88b08727f4005795c8afff3a7e99ac7b39e459bf7103406ebc3",
+        "timer": "perf_counter_ns before process launch through wait+capture"
+      },
+      "raw_sha256": "3774b9ff02dc6c479de87775a4e0a4e89ab5376eefcbb709613717bac7dc99e4",
+      "session": 1,
+      "stats": {
+        "bootstrap_95_percent": [
+          8.957734749395842,
+          9.380245308866163
+        ],
+        "bootstrap_resamples": 10000,
+        "bootstrap_scope": "stratified within fixed case/session groups",
+        "median_paired_ratio": 9.19416842360948,
+        "pairs": 360,
+        "source_median_ms": 8.5059305,
+        "source_p95_ms": 12.965066,
+        "target_median_ms": 0.924537,
+        "target_p95_ms": 1.626698
+      },
+      "timed_pairs": 360,
+      "warmup_pairs": 5
+    },
+    {
+      "metadata": {
+        "case_count": 12,
+        "cpu_affinity_count": 9,
+        "gold_sha256": "46808e2aae204fb8f6247a24fb0e9ae0fa5cd6e3c82c0bbde26578520b21f3bd",
+        "kernel_release": "6.18.64",
+        "kind": "session",
+        "machine": "x86_64",
+        "repeats_per_case": 30,
+        "schema_version": 1,
+        "seed": 20261233,
+        "session": 2,
+        "source_executable_sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+        "source_sha256": "da906268fffe4ba021989168d87895c9b09b7418f1983e30449bd43ae7e146cf",
+        "source_version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+        "sysname": "Linux",
+        "target_sha256": "808feb06fb85e88b08727f4005795c8afff3a7e99ac7b39e459bf7103406ebc3",
+        "timer": "perf_counter_ns before process launch through wait+capture"
+      },
+      "raw_sha256": "63f9b6f44f2e537b7d53b7f3b89a273a05726535a36f87494ed733f6c291d7dc",
+      "session": 2,
+      "stats": {
+        "bootstrap_95_percent": [
+          8.98943866682058,
+          9.550997457040703
+        ],
+        "bootstrap_resamples": 10000,
+        "bootstrap_scope": "stratified within fixed case/session groups",
+        "median_paired_ratio": 9.324501901109699,
+        "pairs": 360,
+        "source_median_ms": 8.418389,
+        "source_p95_ms": 11.608213,
+        "target_median_ms": 0.91654,
+        "target_p95_ms": 1.509456
+      },
+      "timed_pairs": 360,
+      "warmup_pairs": 5
+    }
+  ],
+  "status": "verified paired observations",
+  "timing": "monotonic ns from immediately before process launch through wait and both channel captures, inside already-started common sealed worker; worker setup excluded",
+  "visible_memory_kib": 10206448
+}

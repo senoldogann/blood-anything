@@ -1,0 +1,14 @@
+{
+  "additional_independent_cases": 28,
+  "binary_sha256": "808feb06fb85e88b08727f4005795c8afff3a7e99ac7b39e459bf7103406ebc3",
+  "declaration_cases": 96,
+  "exact_source_matches": 124,
+  "exact_target_matches": 124,
+  "manifest_sha256": "c7a4ab68a33b95b87db74cbef5c5d74623b9eb2c7329d3e57958bb94956af387",
+  "migration_receipt_sha256": "c5c95ad548167be7a90606a7490c4cd2e66a763bd079e493b253c808469890b8",
+  "observations_sha256": "de6209fd8ab7b2619835630437aff0a650dec320df7b92e366a3866fdf2f8405",
+  "scope": "automatic native target matches tested finite cases; runtime isolation requires separately verified worker proof",
+  "source_sha256": "da906268fffe4ba021989168d87895c9b09b7418f1983e30449bd43ae7e146cf",
+  "status": "verified",
+  "target_source_sha256": "6cf51e5ea158c1003f297b85acf5750d3ca04ac574e73d007ef6e3f01068a8b4"
+}
