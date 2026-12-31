@@ -1,6 +1,6 @@
 # Input-dependent Python CLI profile
 
-The optional `python/argv-small-int/v1` profile translates a complete, deliberately small Python 3.12 script. It does not interpret arbitrary Python or translate a surrounding package. The default `python/closed-i32-print/v1` profile and its single-case receipt remain unchanged.
+The optional `python/argv-small-int/v1` profile translates a complete, deliberately small Python 3.12 script. It does not interpret arbitrary Python or translate a surrounding package. The default `python/closed-i32-print/v1` profile and its single-case receipt schema remain available.
 
 ## Run the authored example
 

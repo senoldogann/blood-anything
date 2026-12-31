@@ -12,3 +12,7 @@ dist/
 /example.py
 /example-blood/
 /example-native/
+
+/node_modules/
+/quantity-native/
+/typescript-native/

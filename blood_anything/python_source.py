@@ -96,3 +96,19 @@ def parse_python(source: str) -> IntProgram:
         raise UnsupportedSource("expected print with exactly one positional argument")
 
     return _lower(call.args[0], depth=1)
+
+
+def parse_normalized_expression(expression: str) -> IntProgram:
+    """Check a frontend's neutral integer expression without executing source.
+
+    This is not a TypeScript parser. Other frontends establish their own source
+    semantics first, then share this narrow range-checked arithmetic boundary.
+    Normalization may introduce more parentheses than the original source.
+    """
+    if len(expression) > MAX_SOURCE_CHARS * 4:
+        raise UnsupportedSource("normalized expression exceeds supported limit")
+    try:
+        node = ast.parse(expression.strip(), mode="eval", feature_version=(3, 12))
+    except (SyntaxError, UnicodeEncodeError, RecursionError) as error:
+        raise UnsupportedSource("invalid normalized integer expression") from error
+    return _lower(node.body, depth=1)

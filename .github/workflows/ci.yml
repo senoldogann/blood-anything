@@ -21,6 +21,38 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          architecture: x64
+          package-manager-cache: false
+      - name: Install the pinned TypeScript parser
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v node >/dev/null || ! command -v npm >/dev/null; then
+            echo "Both Node.js and npm are required for TypeScript conformance tests." >&2
+            exit 1
+          fi
+          if [[ "$(node --version)" != v24.24.0 ]]; then
+            echo "Expected the reviewed Node.js 24.24.0 toolchain." >&2
+            exit 1
+          fi
+          node --version
+          npm --version
+          npm ci --ignore-scripts --no-audit --no-fund
+          node -e 'const version = require("typescript").version; if (version !== "6.0.3") throw Error("Expected TypeScript parser 6.0.3, got " + version); console.log("TypeScript parser", version)'
+      - name: Run TypeScript frontend conformance
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$(mktemp)"
+          node --test --test-reporter=tap tests/test_typescript_frontend.mjs | tee "$report"
+          if ! grep -Eq '^# tests [1-9][0-9]*$' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
+            echo "TypeScript frontend tests must execute without skips or cancellations." >&2
+            exit 1
+          fi
       - name: Run standard-library tests
         run: python3 -m unittest discover -s tests -v
 
@@ -37,6 +69,38 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          architecture: x64
+          package-manager-cache: false
+      - name: Install the pinned TypeScript parser
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v node >/dev/null || ! command -v npm >/dev/null; then
+            echo "Both Node.js and npm are required for TypeScript conformance tests." >&2
+            exit 1
+          fi
+          if [[ "$(node --version)" != v24.24.0 ]]; then
+            echo "Expected the reviewed Node.js 24.24.0 toolchain." >&2
+            exit 1
+          fi
+          node --version
+          npm --version
+          npm ci --ignore-scripts --no-audit --no-fund
+          node -e 'const version = require("typescript").version; if (version !== "6.0.3") throw Error("Expected TypeScript parser 6.0.3, got " + version); console.log("TypeScript parser", version)'
+      - name: Run TypeScript frontend conformance
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$(mktemp)"
+          node --test --test-reporter=tap tests/test_typescript_frontend.mjs | tee "$report"
+          if ! grep -Eq '^# tests [1-9][0-9]*$' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
+            echo "TypeScript frontend tests must execute without skips or cancellations." >&2
+            exit 1
+          fi
       - name: Fetch and verify the pinned Blood release
         shell: bash
         run: |
@@ -122,6 +186,7 @@ jobs:
               "test_blood_argv_emit.BloodArgvEmitterTests.test_native_argv_bytes_branches_extrema_and_escapes",
               "test_argv_independent.ArgvIndependentContract.test_native_all_declared_and_additional_cases",
               "test_argv_independent.ArgvIndependentContract.test_independent_wrong_gold_cannot_be_overruled_by_matching_programs",
+              "test_typescript_independent.TypeScriptIndependentContract.test_native_independent_typescript_observations",
           }
           missing = sorted(required - set(test_ids(suite)))
           if missing:
