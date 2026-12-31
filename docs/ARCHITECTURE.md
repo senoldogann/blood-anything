@@ -40,6 +40,18 @@ The emitter rechecks the IR, then emits real functions, intermediate values and
 control flow. Bounds govern admission across the declared domain; separate
 per-case source/native observations govern the receipt. Neither replaces the other.
 
+## Typed pure function closure
+
+The [data function profile](DATA_PROFILE.md) separates pure typed values from
+CLI effects. An entirely admitted declaration file lowers a selected function
+and all of its helpers to immutable ordinal lexical bindings and structural
+types. Bounded shape, work, value and serialized-result proofs cover the
+integer transport domain. One independently observed real CPython function
+return and one native Blood result are compared against each expected typed
+wire record. Tuple/list and bool/int identity remain explicit; neither source
+result nor case oracle participates in emission. This is a new function result
+protocol, not equivalence to the source file's original CLI or whole project.
+
 ## Stages
 
 1. **Admit, without executing.** Read bounded source and parse it with the source-language adapter. Identify the whole program's entry point, literals, operators and effects. Return typed, source-located blockers rather than skipping unknown nodes.

@@ -59,12 +59,13 @@ python3.13 -I -S -B benchmarks/nano-roman/automatic/verify_automatic_evidence.py
 
 ## What can I migrate?
 
-| Source profile | Admitted whole-program shape |
+| Source profile | Admitted scope |
 | --- | --- |
 | Python (default) | One `print` of a closed signed i32 arithmetic expression |
 | [Python argv](docs/ARGV_PROFILE.md) | Guarded, bounded integer-input CLI with terminal branches |
 | [Python table CLI](docs/TEXT_PROFILE.md) | Bounded greedy encoding and ordered ASCII prefix scanning |
 | [Python bounded integer CLI](docs/BLOCK_PROFILE.md) | Pure functions, integer locals, branches and provably bounded loops over explicitly declared decimal inputs; includes a [team-authored runnable example](examples/block/weighted_flags.py) |
+| [Python pure typed function](docs/DATA_PROFILE.md) | Selected pure function closure in a fully admitted declaration file; bounded typed tuples, strings and vectors; new typed JSON result transport (not original CLI equivalence) |
 | [TypeScript](docs/TYPESCRIPT_PROFILE.md) | One `console.log` of a closed signed i32 arithmetic expression; signed-zero cases outside the profile are rejected |
 | [Rust](docs/RUST_PROFILE.md) | One `fn main()` with a `println!("{}", expr);` for a closed i32 expression; both the original and the generated program are compiled and run |
 
