@@ -75,6 +75,18 @@ original source runs as a normal complete CLI. Reject aliasing or unknown
 effects before either process. This supports completed-process observations,
 not original mutable object identity or exact interactive timing.
 
+## Finite argument schema and state-threaded helpers
+
+The [argparse-state CLI profile](ARGPARSE_PROFILE.md) derives a declarative
+valid-domain argument schema from source rather than expected cases. An
+exact bounded parser maps positional decimals and known idempotent flags to
+typed root slots. State-threaded helper calls explicitly return updated
+owner and ordered trace (plus a value where appropriate); no implicit
+mutable alias is silently copied. The same checked native trace renderer
+compares completed stdout and exit behavior with actual admitted source
+execution. Invalid-domain parser diagnostics, arbitrary argparse behavior,
+mutable object identity and unknown effects remain outside the contract.
+
 ## Stages
 
 1. **Admit, without executing.** Read bounded source and parse it with the source-language adapter. Identify the whole program's entry point, literals, operators and effects. Return typed, source-located blockers rather than skipping unknown nodes.

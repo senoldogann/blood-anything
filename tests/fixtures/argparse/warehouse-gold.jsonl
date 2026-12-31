@@ -1,0 +1,1042 @@
+{"argv":["0"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--inspect"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--release","--inspect"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--review"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--review","--inspect"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--review","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--review","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--review","--release","--inspect"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0","--review","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["1"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["1","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["1","--inspect"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["1","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["1","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["1","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["1","--release","--inspect"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["1","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["1","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nAttention\n"}
+{"argv":["1","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nAttention\n"}
+{"argv":["1","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nAttention\n"}
+{"argv":["1","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nAttention\n"}
+{"argv":["1","--review","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["1","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["1","--review","--release","--inspect"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["1","--review","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["2"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--review"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--review","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["2","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["3","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n\nAttention\n"}
+{"argv":["4"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["4","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["4","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["4","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["4","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["4","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["4","--release","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["4","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["4","--review"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["4","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["4","--review","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["4","--review","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["4","--review","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["4","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["4","--review","--release","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["4","--review","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["5"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["5","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["5","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["5","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["5","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["5","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["5","--release","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["5","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["5","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["5","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["5","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["5","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["5","--review","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["5","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nClear\n"}
+{"argv":["5","--review","--release","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["5","--review","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--review"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--review","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["6","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["7","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["8"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nAttention\n"}
+{"argv":["8","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nClear\n"}
+{"argv":["8","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nAttention\n"}
+{"argv":["8","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nClear\n"}
+{"argv":["8","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nAttention\n"}
+{"argv":["8","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nClear\n"}
+{"argv":["8","--release","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nAttention\n"}
+{"argv":["8","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nClear\n"}
+{"argv":["8","--review"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nAttention\n"}
+{"argv":["8","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nClear\n"}
+{"argv":["8","--review","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nAttention\n"}
+{"argv":["8","--review","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nClear\n"}
+{"argv":["8","--review","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nAttention\n"}
+{"argv":["8","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nClear\n"}
+{"argv":["8","--review","--release","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nAttention\n"}
+{"argv":["8","--review","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n\nClear\n"}
+{"argv":["9"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nAttention\n"}
+{"argv":["9","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nClear\n"}
+{"argv":["9","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nAttention\n"}
+{"argv":["9","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nClear\n"}
+{"argv":["9","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nAttention\n"}
+{"argv":["9","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nClear\n"}
+{"argv":["9","--release","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nAttention\n"}
+{"argv":["9","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nClear\n"}
+{"argv":["9","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nAttention\n"}
+{"argv":["9","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nAttention\n"}
+{"argv":["9","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nAttention\n"}
+{"argv":["9","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nAttention\n"}
+{"argv":["9","--review","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nAttention\n"}
+{"argv":["9","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nClear\n"}
+{"argv":["9","--review","--release","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nAttention\n"}
+{"argv":["9","--review","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n\nClear\n"}
+{"argv":["10"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--review"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--review","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["10","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["11","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n\nAttention\n"}
+{"argv":["12"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["12","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nClear\n"}
+{"argv":["12","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["12","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["12","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["12","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nClear\n"}
+{"argv":["12","--release","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["12","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["12","--review"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["12","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nClear\n"}
+{"argv":["12","--review","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["12","--review","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["12","--review","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["12","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nClear\n"}
+{"argv":["12","--review","--release","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["12","--review","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nClear\n"}
+{"argv":["13","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nClear\n"}
+{"argv":["13","--release","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13","--review","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nClear\n"}
+{"argv":["13","--review","--release","--inspect"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["13","--review","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--review"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--review","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["14","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["15","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n"}
+{"argv":["16"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nClear\n"}
+{"argv":["16","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nClear\n"}
+{"argv":["16","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nAttention\n"}
+{"argv":["16","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nAttention\n"}
+{"argv":["16","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nClear\n"}
+{"argv":["16","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nClear\n"}
+{"argv":["16","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nAttention\n"}
+{"argv":["16","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nAttention\n"}
+{"argv":["16","--review"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nClear\n"}
+{"argv":["16","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nClear\n"}
+{"argv":["16","--review","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nAttention\n"}
+{"argv":["16","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nAttention\n"}
+{"argv":["16","--review","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nClear\n"}
+{"argv":["16","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nClear\n"}
+{"argv":["16","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nAttention\n"}
+{"argv":["16","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n\nAttention\n"}
+{"argv":["17"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nClear\n"}
+{"argv":["17","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nClear\n"}
+{"argv":["17","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nAttention\n"}
+{"argv":["17","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nAttention\n"}
+{"argv":["17","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nClear\n"}
+{"argv":["17","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nClear\n"}
+{"argv":["17","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nAttention\n"}
+{"argv":["17","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nAttention\n"}
+{"argv":["17","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nAttention\n"}
+{"argv":["17","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nAttention\n"}
+{"argv":["17","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nAttention\n"}
+{"argv":["17","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nAttention\n"}
+{"argv":["17","--review","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nClear\n"}
+{"argv":["17","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nClear\n"}
+{"argv":["17","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nAttention\n"}
+{"argv":["17","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n\nAttention\n"}
+{"argv":["18"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--review"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--review","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["18","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["19","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n\nAttention\n"}
+{"argv":["20"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["20","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["20","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["20","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["20","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["20","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["20","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["20","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["20","--review"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["20","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["20","--review","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["20","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["20","--review","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["20","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["20","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["20","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["21"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["21","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["21","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["21","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["21","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["21","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["21","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["21","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["21","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["21","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["21","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["21","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["21","--review","--release"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["21","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nClear\n"}
+{"argv":["21","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["21","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--review"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--review","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["22","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["23","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["24"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["24","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["24","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["24","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["24","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["24","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["24","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["24","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["24","--review"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["24","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["24","--review","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["24","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["24","--review","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["24","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["24","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["24","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["25","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["25","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25","--review","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["25","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["25","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--review"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--review","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["26","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["27","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["28"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["28","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["28","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["28","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["28","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["28","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["28","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["28","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["28","--review"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["28","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["28","--review","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["28","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["28","--review","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["28","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["28","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["28","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["29","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["29","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29","--review","--release"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nClear\n"}
+{"argv":["29","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["29","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--review"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--review","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["30","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--review"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--review","--inspect"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--review","--release"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--review","--release","--inspect"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["31","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n\nAttention\n"}
+{"argv":["32"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nAttention\n"}
+{"argv":["32","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nClear\n"}
+{"argv":["32","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nAttention\n"}
+{"argv":["32","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nClear\n"}
+{"argv":["32","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nAttention\n"}
+{"argv":["32","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nClear\n"}
+{"argv":["32","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nAttention\n"}
+{"argv":["32","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nClear\n"}
+{"argv":["32","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nAttention\n"}
+{"argv":["32","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nClear\n"}
+{"argv":["32","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nAttention\n"}
+{"argv":["32","--review","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nClear\n"}
+{"argv":["32","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nAttention\n"}
+{"argv":["32","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nClear\n"}
+{"argv":["32","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nAttention\n"}
+{"argv":["32","--review","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nClear\n"}
+{"argv":["33"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nAttention\n"}
+{"argv":["33","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nClear\n"}
+{"argv":["33","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nAttention\n"}
+{"argv":["33","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nClear\n"}
+{"argv":["33","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nAttention\n"}
+{"argv":["33","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nClear\n"}
+{"argv":["33","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nAttention\n"}
+{"argv":["33","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nClear\n"}
+{"argv":["33","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nAttention\n"}
+{"argv":["33","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nAttention\n"}
+{"argv":["33","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nAttention\n"}
+{"argv":["33","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nAttention\n"}
+{"argv":["33","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nAttention\n"}
+{"argv":["33","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nClear\n"}
+{"argv":["33","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nAttention\n"}
+{"argv":["33","--review","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! return\n\nClear\n"}
+{"argv":["34"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["34","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["35","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! return\n\nAttention\n"}
+{"argv":["36"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["36","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nClear\n"}
+{"argv":["36","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["36","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["36","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["36","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nClear\n"}
+{"argv":["36","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["36","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["36","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["36","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nClear\n"}
+{"argv":["36","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["36","--review","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["36","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["36","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nClear\n"}
+{"argv":["36","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["36","--review","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nClear\n"}
+{"argv":["37","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nClear\n"}
+{"argv":["37","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nClear\n"}
+{"argv":["37","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["37","--review","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["38","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["39","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! return\n\nAttention\n"}
+{"argv":["40"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["40","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nClear\n"}
+{"argv":["40","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["40","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nClear\n"}
+{"argv":["40","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["40","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nClear\n"}
+{"argv":["40","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["40","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nClear\n"}
+{"argv":["40","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["40","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nClear\n"}
+{"argv":["40","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["40","--review","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nClear\n"}
+{"argv":["40","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["40","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nClear\n"}
+{"argv":["40","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["40","--review","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nClear\n"}
+{"argv":["41"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["41","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nClear\n"}
+{"argv":["41","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["41","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nClear\n"}
+{"argv":["41","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["41","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nClear\n"}
+{"argv":["41","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["41","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nClear\n"}
+{"argv":["41","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["41","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["41","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["41","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["41","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["41","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nClear\n"}
+{"argv":["41","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["41","--review","--release","--inspect","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! return\n\nClear\n"}
+{"argv":["42"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["42","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["43","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["44"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["44","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nClear\n"}
+{"argv":["44","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["44","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["44","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["44","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nClear\n"}
+{"argv":["44","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["44","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["44","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["44","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nClear\n"}
+{"argv":["44","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["44","--review","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["44","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["44","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nClear\n"}
+{"argv":["44","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["44","--review","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nClear\n"}
+{"argv":["45","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nClear\n"}
+{"argv":["45","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nClear\n"}
+{"argv":["45","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["45","--review","--release","--inspect","--clear"],"exit_code":1,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["46","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["47","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! return\n\nAttention\n"}
+{"argv":["48"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["48","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["48","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["48","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["48","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["48","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["48","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["48","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["48","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["48","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["48","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["48","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["48","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["48","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["48","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["48","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["49","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["49","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["49","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["49","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["50","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["51","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["52"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["52","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["52","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["52","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["52","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["52","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["52","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["52","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["52","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["52","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["52","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["52","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["52","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["52","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["52","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["52","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["53","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["53","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["53","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["53","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["54","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["55","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["56"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["56","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["56","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["56","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["56","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["56","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["56","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["56","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["56","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["56","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["56","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["56","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["56","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["56","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["56","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["56","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["57","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["57","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["57","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["57","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["58","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["59","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["60"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["60","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["60","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["60","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["60","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["60","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["60","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["60","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["60","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["60","--review","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["60","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["60","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["60","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["60","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["60","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["60","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["61","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["61","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61","--review","--release","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nClear\n"}
+{"argv":["61","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["61","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--review","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--review","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["62","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--review","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--review","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--review","--inspect","--clear"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--review","--release"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--review","--release","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--review","--release","--inspect"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["63","--review","--release","--inspect","--clear"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["--review","--release","1"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["--release","--review","1"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["-r","1","-p"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["1","-p","-r"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["-r","--review","1"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nAttention\n"}
+{"argv":["-p","--release","1","--review"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["21","-i","-i","--inspect","-r"],"exit_code":3,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! both '\" and \\\n  ! outer bay \n\nAttention\n"}
+{"argv":["-c","63","--clear","-c"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["-r","-p","-i","-c","63"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["--clear","--inspect","--release","--review","63"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["-r","0000"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["0063","--review"],"exit_code":4,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}
+{"argv":["0001","--release","--review"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n"}
+{"argv":["0032","--clear"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! return\n\nClear\n"}
+{"argv":["0007"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n\nAttention\n"}
+{"argv":["-c","0040","-c","-p","-r"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! \n  ! return\n\nClear\n"}
+{"argv":["--release","-r","--release","0"],"exit_code":0,"stderr":"","stdout":"Inventory scan\nClear\n"}
+{"argv":["63","--review","-p","--inspect","--clear","--review"],"exit_code":2,"stderr":"","stdout":"Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n"}

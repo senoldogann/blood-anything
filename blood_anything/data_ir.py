@@ -139,6 +139,12 @@ class Concat:
     right: object
 
 @dataclass(frozen=True,slots=True)
+class I32Binary:
+    op: str
+    left: object
+    right: object
+
+@dataclass(frozen=True,slots=True)
 class Decimal:
     value: object
 
@@ -280,6 +286,8 @@ class Shape:
                 take(element,kind.item)
             case Concat(left,right) if type(expr) is Concat:
                 take(left,ASCII);take(right,ASCII);kind=ASCII
+            case I32Binary(op,left,right) if type(expr) is I32Binary and type(op) is str and op in ("+","-","*"):
+                take(left,I32);take(right,I32);kind=I32
             case Decimal(value) if type(expr) is Decimal:
                 take(value,I32);kind=ASCII
             case Lookup(entries,key) if type(expr) is Lookup:
@@ -368,8 +376,8 @@ def vector(kind,low,high,element):
     require(high==0 or (element is not None and element.kind==kind.item),"invalid vector element fact")
     return Fact(kind,low,high,element=element if high else None)
 
-def init_args(program,domains):
-    require(type(domains) is tuple and len(domains)<=4 and len(domains)==len(program.functions[program.root].parameters),
+def _init_args(program,domains,max_args):
+    require(type(domains) is tuple and len(domains)<=max_args and len(domains)==len(program.functions[program.root].parameters),
             "root domain arity mismatch")
     state=[]
     for kind,domain in zip(program.functions[program.root].parameters,domains,strict=True):
@@ -378,6 +386,9 @@ def init_args(program,domains):
                 "root requires bounded nonnegative integer domain")
         state.append(Fact(I32,*domain))
     return tuple(state)
+
+def init_args(program,domains):
+    return _init_args(program,domains,4)
 
 def refine_empty(test,truth,state):
     """Recognize only pure boolean identity/negation of a proven empty guard."""
@@ -518,6 +529,15 @@ class Analysis:
                     choices=finite_choices(x+y for x in a.choices for y in b.choices)
                 fact=Fact(ASCII,lo,hi,a.chars|b.chars,choices=choices)
                 extra=ca+cb+hi
+            case I32Binary(op,left,right):
+                a,ca=take(left);b,cb=take(right)
+                if op=="+":lo,hi=a.low+b.low,a.high+b.high
+                elif op=="-":lo,hi=a.low-b.high,a.high-b.low
+                else:
+                    bounds=[a.low*b.low,a.low*b.high,a.high*b.low,a.high*b.high]
+                    lo,hi=min(bounds),max(bounds)
+                require(MIN_I32<=lo<=hi<=MAX_I32,"integer arithmetic outside i32")
+                fact=Fact(I32,lo,hi);extra=ca+cb
             case Decimal(value):
                 a,extra=take(value)
                 hi=max(len(str(a.low)),len(str(a.high)))
@@ -638,6 +658,9 @@ class Runtime:
                 return result
             case VecAppend(value,element): return run(value)+[run(element)]
             case Concat(left,right): return run(left)+run(right)
+            case I32Binary(op,left,right):
+                a,b=run(left),run(right)
+                return a+b if op=="+" else a-b if op=="-" else a*b
             case Decimal(value): return str(run(value))
             case Lookup(entries,key):
                 table={name:run(expression) for name,expression in entries}
@@ -660,9 +683,9 @@ def validate_inputs(args,domains):
             "argument outside proof domain")
 
 
-def check_state_cli(program,domains):
+def _check_cli(program,domains,max_args):
     shape=checked_shape(program)
-    state=init_args(program,domains)
+    state=_init_args(program,domains,max_args)
     fact,work=Analysis(shape).expression(program.functions[program.root].body,state)
     require(fact.kind==TupleT((VectorT(ASCII),I32)),"CLI result requires ordered printable trace and integer status")
     trace,status=fact.fields
@@ -671,13 +694,26 @@ def check_state_cli(program,domains):
     require(stdout<=MAX_OUTPUT_BYTES,"CLI stdout exceeds proof bound")
     return Certificate(work,cells(fact),stdout)
 
-def predict_state_cli(program,domains,args):
-    cert=check_state_cli(program,domains)
+def check_state_cli(program,domains):
+    return _check_cli(program,domains,4)
+
+def check_schema_cli(program,internal_domains):
+    # Four public positional slots plus up to four internal schema flags.
+    # This never broadens the public bounded-positional or pure profiles.
+    return _check_cli(program,internal_domains,8)
+
+def _predict_cli(program,domains,args,certificate):
     validate_inputs(args,domains)
     trace,status=Runtime(program).expression(program.functions[program.root].body,args)
     stdout="".join(line+"\n" for line in trace).encode("ascii")
-    assert len(stdout)<=cert.max_output_bytes
+    assert len(stdout)<=certificate.max_output_bytes
     return stdout,b"",status
+
+def predict_state_cli(program,domains,args):
+    return _predict_cli(program,domains,args,check_state_cli(program,domains))
+
+def predict_schema_cli(program,internal_domains,args):
+    return _predict_cli(program,internal_domains,args,check_schema_cli(program,internal_domains))
 
 
 def validate_state_argv(program,domains,argv):

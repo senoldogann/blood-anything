@@ -8,7 +8,7 @@ Python aliases or globals.
 from .blood_data_emit import _Generator, _HELPERS, _Type, _quote_ascii, _target_type
 from .data_ir import (
     ASCII, MAX_ASCII, MAX_VECTOR, Concat, Decimal, Fold, Lookup, Program,
-    TupleT, VecAppend, VecIndex, VecReplace, VectorT, check_state_cli, checked_shape,
+    Shape, TupleT, VecAppend, VecIndex, VecReplace, VectorT, check_state_cli, checked_shape,
 )
 
 
@@ -90,6 +90,40 @@ class _StateGenerator(_Generator):
         return super().expr(node, env, types, indent)
 
 
+
+def _state_functions(program: Program, shape: Shape,
+                     generator_type: type[_StateGenerator] = _StateGenerator) -> list[str]:
+    """Shared proof-directed value/owned-state definitions, no argv effects."""
+    lines: list[str] = []
+    for i, fn in enumerate(program.functions):
+        params = tuple(f"p{j}" for j in range(len(fn.parameters)))
+        args = ", ".join(f"{name}: {_target_type(kind)}"
+                         for name, kind in zip(params, fn.parameters, strict=True))
+        lines.append(f"priv fn f{i}({args}) -> {_target_type(fn.result)} fails {{std.NotFound}} {{")
+        generator = generator_type(shape)
+        result = generator.expr(fn.body, params, fn.parameters, "    ")
+        lines.extend(generator.lines)
+        lines.extend(("    " + result, "}", ""))
+    return lines
+
+
+def _trace_result(call: str) -> tuple[str, ...]:
+    """Serialize a completed proved trace, with invariant failure before stdout."""
+    return (f"        let (trace, status) = {call}?",
+            "        if status < 0i32 || status > 125i32 { fail std.NotFound {} }",
+            '        let output = ""',
+            "        for line in trace { append_line(mut output, line)? }",
+            "        std.sys.Stdio.write_out(output)?",
+            "        status.to_u8()",
+            "    } catch {",
+            "        std.NotFound {} => {",
+            '            std.sys.Stdio.write_err_bytes("verified IR invariant violated\\n")?',
+            "            127",
+            "        },",
+            "        _ => ?,",
+            "    }",
+            "}")
+
 def emit_blood_state(program: Program, domains: tuple[tuple[int, int], ...]) -> str:
     """Emit only after rechecking the full state and completed-process trace."""
     certificate = check_state_cli(program, domains)
@@ -97,15 +131,7 @@ def emit_blood_state(program: Program, domains: tuple[tuple[int, int], ...]) -> 
     limit = certificate.max_output_bytes
     lines = ["namespace migrant", "", f"priv const MAX_OUTPUT_BYTES: u64 = {limit}",
              _HELPERS.rstrip(), _STATE_HELPERS.rstrip(), ""]
-    for i, fn in enumerate(program.functions):
-        params = tuple(f"p{j}" for j in range(len(fn.parameters)))
-        args = ", ".join(f"{name}: {_target_type(kind)}"
-                         for name, kind in zip(params, fn.parameters, strict=True))
-        lines.append(f"priv fn f{i}({args}) -> {_target_type(fn.result)} fails {{std.NotFound}} {{")
-        generator = _StateGenerator(shape)
-        result = generator.expr(fn.body, params, fn.parameters, "    ")
-        lines.extend(generator.lines)
-        lines.extend(("    " + result, "}", ""))
+    lines.extend(_state_functions(program, shape))
     lines.extend(("pub fn main() -> u8 needs {std.sys.Env,std.sys.Stdio} fails {std.sys.IoError} {",
                   "    let argv = std.os.args()",
                   f"    if argv.len() != {len(domains)} {{ return unsupported()? }}"))
@@ -113,18 +139,6 @@ def emit_blood_state(program: Program, domains: tuple[tuple[int, int], ...]) -> 
         lines.extend((f"    let .Some(a{i}) = parse_arg(argv[{i}]) else {{ return unsupported()? }}",
                       f"    if a{i} < {low}i32 || a{i} > {high}i32 {{ return unsupported()? }}"))
     args = ", ".join(f"a{i}" for i in range(len(domains)))
-    lines.extend(("    try {", f"        let (trace, status) = f{program.root}({args})?",
-                  "        if status < 0i32 || status > 125i32 { fail std.NotFound {} }",
-                  '        let output = ""',
-                  "        for line in trace { append_line(mut output, line)? }",
-                  "        std.sys.Stdio.write_out(output)?",
-                  "        status.to_u8()",
-                  "    } catch {",
-                  "        std.NotFound {} => {",
-                  '            std.sys.Stdio.write_err_bytes("verified IR invariant violated\\n")?',
-                  "            127",
-                  "        },",
-                  "        _ => ?,",
-                  "    }",
-                  "}"))
+    lines.append("    try {")
+    lines.extend(_trace_result(f"f{program.root}({args})"))
     return "\n".join(lines) + "\n"
