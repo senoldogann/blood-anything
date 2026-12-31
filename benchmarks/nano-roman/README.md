@@ -92,11 +92,13 @@ All recorded rows (including warmups) are retained, without private terminal out
 A separate reviewer recomputed every raw observation against the gold manifest, unique case/repeat pairs, warmup count, AB/BA counts, medians, nearest-rank p95 and paired ratios. A separate 10,000-resample conditional bootstrap with seed 811247 produced the same interval. See `independent-timing-review.json`. To verify and summarize the archived measurements:
 
 ```sh
-python3.13 -I -S -B summarize_roman_timing.py 0 1 2 > checked-summary.json
+python3.13 -I -S -B verify_timing_summary.py manual 0 1 2 > checked-summary.json
 sha256sum checked-summary.json
 ```
 
 This should reproduce the archived summary hash. The archive's exact timing-driver SHA-256 was `0d4ed6ba7c6b76750068631ef7ffc1e774213543dc93d2a3936c024beda6c909`; the published driver hardcodes the already enforced original-source digest and requires exact read-only sealed worker paths, and its launcher uses relative evidence paths rather than private scratch paths. They measure the same process boundaries, input schedule, and observation channels. The archived driver/launcher/verifier hashes and published replay script hashes are recorded in `metadata.json`.
+
+Use the supported data-only verification entry `verify_timing_summary.py manual` for archived or new results. It refuses Python optimization (`-O` or `-OO`) before verification and runs only the exact hash-pinned historical summary verifier bytes, with the original validation checks enabled. The earlier `summarize_roman_timing.py` remains unchanged solely for published provenance; direct invocation is historical and unsupported for new data, especially with optimization enabled. The original driver, launcher, metadata and measurement archives are unchanged. This entry preserves the historical consistency checks; it is not a complete strict JSON schema or attestation that supplied fresh measurements really occurred. Historical numeric checks can accept JSON booleans as integers. Use reviewed output produced by the pinned timing runner; a stricter fresh-record validator requires a separate change.
 
 A fresh timing reproduction uses the same pinned compiler/toolchain archives as correctness reconstruction. The launcher constructs a fresh binary from the exact reviewed source/manifest and **refuses timing** unless its SHA-256 matches the archived tested ELF. It never accepts a user-supplied executable. An additional common offline worker receives only the exact pinned source, native ELF, gold, timing driver and read-only Python/runtime resources. Its timing loop runs serial processes, individually constrained to a 3 s timeout; worker deadline 120 s, CPU limit 60 s, 256 MiB per-process address-space limit and 1 MiB per-file limit. All worker setup is outside the stopwatch. The fixed source and target are manually reviewed; this is not a generic untrusted workload runner.
 
@@ -106,7 +108,7 @@ python3.13 -I -S -B run_sealed_timing.py \
   --clang-debs /path/to/reviewed-debian-packages \
   --scratch-parent "$HOME/.cache/blood-manual-rebuild" \
   --output-dir /path/to/new-timing-output
-python3.13 -I -S -B summarize_roman_timing.py \
+python3.13 -I -S -B verify_timing_summary.py manual \
   --results-dir /path/to/new-timing-output 0 1 2
 ```
 
