@@ -1,0 +1,58 @@
+{
+  "binary_sha256": "719cd7428f94503c7108934c1d43478b8a67a3aa0b53e469ff0edc5b244b3ba6",
+  "case_count": 2,
+  "cases": [
+    {
+      "id": "mask-00",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "mask-63",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    }
+  ],
+  "cases_manifest_sha256": "7c5cb06686f04826088130fd08cae52eb82c85fbe7fa2c012817b0fb1eca5f89",
+  "closure_manifest_sha256": "a5fe1320f6d369292a8262965503a0b46d5c53580c3d052a536d877aa204aeda",
+  "compiler_version": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+  "declared_closure_sha256": "85056983b3045002ac6e72c4e8048d55a5bc28a6c0d593ec0570d5db1c378193",
+  "function": "decode",
+  "mismatches": [],
+  "module_initialized": false,
+  "native_executed": true,
+  "observation": "declared-function-closure-result/v1",
+  "profile": "python/declared-function-closure/v1",
+  "reason": "both processes matched all 2 expected cases",
+  "result_schema": {
+    "vector": {
+      "tuple": [
+        "i32",
+        "ascii",
+        "i32"
+      ]
+    }
+  },
+  "runtime_isolation_verified": false,
+  "schema_version": 2,
+  "source_executed": true,
+  "source_executed_scope": "selected-declarations-only",
+  "source_sha256": "0ca1cbd0fd287a5cc93f425835f02e70e2dd10c2d3a200e96f8d9986587e8d71",
+  "static_bounds": {
+    "arg_count": 1,
+    "max_arg_value": 63,
+    "max_output_bytes": 274,
+    "max_result_cells": 175,
+    "max_work": 1734
+  },
+  "status": "verified",
+  "target_compiled": true,
+  "target_manifest_sha256": "21e3d18b0585c61c61ae0e05d059677c60c79d310cdda09e6bef398e0918ae79",
+  "target_source_sha256": "7dbab26b25104b8e8e9775118cfe0099dc21dfdd44421fd9148c8d91cfc4c22a"
+}

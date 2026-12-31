@@ -1,0 +1,709 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "mask-00",
+      "argv": [
+        "0"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-01",
+      "argv": [
+        "1"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-02",
+      "argv": [
+        "2"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-03",
+      "argv": [
+        "3"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-04",
+      "argv": [
+        "4"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-05",
+      "argv": [
+        "5"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-06",
+      "argv": [
+        "6"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-07",
+      "argv": [
+        "7"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-08",
+      "argv": [
+        "8"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-09",
+      "argv": [
+        "9"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-10",
+      "argv": [
+        "10"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-11",
+      "argv": [
+        "11"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-12",
+      "argv": [
+        "12"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-13",
+      "argv": [
+        "13"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-14",
+      "argv": [
+        "14"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-15",
+      "argv": [
+        "15"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-16",
+      "argv": [
+        "16"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-17",
+      "argv": [
+        "17"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-18",
+      "argv": [
+        "18"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-19",
+      "argv": [
+        "19"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-20",
+      "argv": [
+        "20"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-21",
+      "argv": [
+        "21"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-22",
+      "argv": [
+        "22"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-23",
+      "argv": [
+        "23"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-24",
+      "argv": [
+        "24"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-25",
+      "argv": [
+        "25"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-26",
+      "argv": [
+        "26"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-27",
+      "argv": [
+        "27"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-28",
+      "argv": [
+        "28"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-29",
+      "argv": [
+        "29"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-30",
+      "argv": [
+        "30"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":0}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-31",
+      "argv": [
+        "31"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-32",
+      "argv": [
+        "32"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-33",
+      "argv": [
+        "33"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-34",
+      "argv": [
+        "34"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-35",
+      "argv": [
+        "35"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-36",
+      "argv": [
+        "36"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-37",
+      "argv": [
+        "37"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-38",
+      "argv": [
+        "38"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-39",
+      "argv": [
+        "39"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-40",
+      "argv": [
+        "40"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-41",
+      "argv": [
+        "41"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-42",
+      "argv": [
+        "42"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-43",
+      "argv": [
+        "43"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-44",
+      "argv": [
+        "44"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-45",
+      "argv": [
+        "45"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-46",
+      "argv": [
+        "46"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-47",
+      "argv": [
+        "47"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-48",
+      "argv": [
+        "48"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-49",
+      "argv": [
+        "49"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-50",
+      "argv": [
+        "50"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-51",
+      "argv": [
+        "51"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-52",
+      "argv": [
+        "52"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-53",
+      "argv": [
+        "53"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-54",
+      "argv": [
+        "54"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-55",
+      "argv": [
+        "55"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-56",
+      "argv": [
+        "56"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-57",
+      "argv": [
+        "57"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-58",
+      "argv": [
+        "58"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-59",
+      "argv": [
+        "59"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-60",
+      "argv": [
+        "60"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-61",
+      "argv": [
+        "61"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-62",
+      "argv": [
+        "62"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "mask-63",
+      "argv": [
+        "63"
+      ],
+      "expected": {
+        "stdout": "{\"schema\":\"i32\",\"value\":1}\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    }
+  ]
+}

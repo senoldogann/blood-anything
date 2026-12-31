@@ -34,6 +34,22 @@ speedup, memory comparison or cost estimate.
 [Inspect the CLI receipt](benchmarks/nano-roman/automatic-receipt.json) ·
 [Read the raw evidence and timing protocol](benchmarks/nano-roman/automatic/README.md)
 
+## A second upstream source: selected functions only
+
+From the full pinned MIT-licensed [pylint-exit source](benchmarks/pylint-exit/pylint_exit.py),
+the declaration-closure profile automatically selects and independently
+checks the exact declarations needed for `decode`, `get_messages` and
+`get_exit_code`. Actual CPython and native Blood matched **192 / 192**
+independently expected typed function observations across all 64 inputs per
+root. Only two cases per root entered migration; 186 further observations
+exercised the exported targets.
+
+This is **partial** verification of the initial literal table and these
+three functions. The complete upstream module, CLI parsing, flag-driven
+mutation, other functions and effects were not executed or migrated.
+[Inspect provenance, cases and evidence](benchmarks/pylint-exit/README.md).
+No new speed claim is made.
+
 ## Try it
 
 From a checkout, configure the [pinned trusted Blood 0.0.28 toolchain](docs/TOOLCHAIN.md).
@@ -66,6 +82,7 @@ python3.13 -I -S -B benchmarks/nano-roman/automatic/verify_automatic_evidence.py
 | [Python table CLI](docs/TEXT_PROFILE.md) | Bounded greedy encoding and ordered ASCII prefix scanning |
 | [Python bounded integer CLI](docs/BLOCK_PROFILE.md) | Pure functions, integer locals, branches and provably bounded loops over explicitly declared decimal inputs; includes a [team-authored runnable example](examples/block/weighted_flags.py) |
 | [Python pure typed function](docs/DATA_PROFILE.md) | Selected pure function closure in a fully admitted declaration file; bounded typed tuples, strings and vectors; new typed JSON result transport (not original CLI equivalence) |
+| [Python declared closure](docs/CLOSURE_PROFILE.md) | Exact selected pure declaration bytes from a larger admitted original source inventory; explicitly partial function migration, not full module/CLI equivalence |
 | [TypeScript](docs/TYPESCRIPT_PROFILE.md) | One `console.log` of a closed signed i32 arithmetic expression; signed-zero cases outside the profile are rejected |
 | [Rust](docs/RUST_PROFILE.md) | One `fn main()` with a `println!("{}", expr);` for a closed i32 expression; both the original and the generated program are compiled and run |
 
@@ -118,4 +135,5 @@ for prior art, including [lw-xiong/blood-anything](https://github.com/lw-xiong/b
 [Paint2Blood](https://github.com/haalp/paint2blood), [Rust Anything](https://github.com/erkamyaman/rust-anything)
 and [Blood Web](https://github.com/anomalyco/blood-web). The [MIT license](LICENSE)
 covers original repository code. External source and derivatives retain their
-applicable [upstream notices](benchmarks/nano-roman/LICENSE).
+applicable upstream notices: [nano-roman](benchmarks/nano-roman/LICENSE) and
+[pylint-exit](benchmarks/pylint-exit/LICENSE).
