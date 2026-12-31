@@ -15,7 +15,8 @@ import tempfile
 import tokenize
 
 from .blood_emit import emit_blood
-from .evidence import Observation, compare_observations
+from .cases import Case, read_case_manifest
+from .evidence import Observation, Verdict, compare_observations, compare_source
 from .python_source import MAX_SOURCE_CHARS, UnsupportedSource, parse_python
 
 PIN = "0.0.28"
@@ -24,6 +25,8 @@ BINARY = "migrant.exe" if os.name == "nt" else "migrant"
 CODES = {"verified": 0, "failed": 1, "unsupported": 2, "not_run": 3}
 MAX_RAW = MAX_SOURCE_CHARS * 4
 CAPTURE_LIMIT = 65536
+CLOSED_PROFILE = "python/closed-i32-print/v1"
+ARGV_PROFILE = "python/argv-small-int/v1"
 
 
 def _read_source(path: Path) -> tuple[bytes, str]:
@@ -86,6 +89,54 @@ def _diagnostic(obs: Observation) -> str:
     return f"exit {obs.exit_code}" + (f": {text}" if text else "")
 
 
+def _build_target(emitted: bytes, build_dir: Path, executable: str | None, receipt: dict) -> Path | None:
+    if not executable:
+        receipt.update(status="not_run", reason=f"Blood {PIN} compiler unavailable; target not run")
+        return None
+    version = _run([executable, "--version"], build_dir)
+    version_text = version.stdout.decode("utf-8", errors="replace").strip()
+    if version.error or version.exit_code != 0:
+        receipt.update(status="not_run", reason="cannot identify Blood compiler: " + _diagnostic(version))
+        return None
+    if not re.fullmatch(r"blood " + re.escape(PIN) + r"(?: \([^\r\n)]*\))?", version_text):
+        receipt.update(status="not_run", reason=f"expected trusted Blood {PIN}, target not run")
+        return None
+    receipt["compiler_version"] = version_text
+    (build_dir / "main.blood").write_bytes(emitted)
+    (build_dir / "package.blood").write_bytes(MANIFEST.encode("utf-8"))
+    binary = build_dir / BINARY
+    built = _run([executable, "build", "migrant.main", "-o", str(binary), "--offline"], build_dir, timeout=120)
+    if built.exit_code != 0 or built.error or not binary.is_file():
+        receipt.update(status="failed", reason="native build failed: " + _diagnostic(built))
+        return None
+    receipt["target_compiled"] = True
+    return binary
+
+
+def _hash_file(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _export_binary(binary: Path, tested_hash: str, emitted: bytes, outdir: Path, receipt: dict) -> None:
+    for name, snapshot in (("main.blood", emitted), ("package.blood", MANIFEST.encode("utf-8"))):
+        with (outdir / name).open("rb") as stream:
+            if stream.read(len(snapshot) + 1) != snapshot:
+                receipt.update(status="failed", reason=f"exported {name} changed during verification")
+                return
+    if _hash_file(binary) != tested_hash:
+        receipt.update(status="failed", reason="tested binary changed during verification")
+        return
+    artifact = outdir / BINARY
+    with binary.open("rb") as source_binary, artifact.open("xb") as exported:
+        shutil.copyfileobj(source_binary, exported)
+    if _hash_file(artifact) != tested_hash:
+        receipt.update(status="failed", reason="exported binary differs from tested binary")
+        return
+    artifact.chmod(0o700)
+    receipt["binary_sha256"] = tested_hash
+
+
 def _compile_and_compare(
     raw: bytes, expected: int, emitted: bytes, outdir: Path, executable: str | None, receipt: dict,
 ) -> None:
@@ -101,78 +152,134 @@ def _compile_and_compare(
         if source.error or source.exit_code != 0:
             receipt.update(status="failed", reason="source execution failed: " + _diagnostic(source))
             return
-        if not executable:
-            receipt.update(status="not_run", reason=f"Blood {PIN} compiler unavailable; target not run")
+        binary = _build_target(emitted, build_dir, executable, receipt)
+        if binary is None:
             return
-        version = _run([executable, "--version"], build_dir)
-        version_text = version.stdout.decode("utf-8", errors="replace").strip()
-        if version.error or version.exit_code != 0:
-            receipt.update(status="not_run", reason="cannot identify Blood compiler: " + _diagnostic(version))
-            return
-        if not re.fullmatch(r"blood " + re.escape(PIN) + r"(?: \([^\r\n)]*\))?", version_text):
-            receipt.update(status="not_run", reason=f"expected trusted Blood {PIN}, target not run")
-            return
-        receipt["compiler_version"] = version_text
-        manifest = MANIFEST.encode("utf-8")
-        (build_dir / "main.blood").write_bytes(emitted)
-        (build_dir / "package.blood").write_bytes(manifest)
-        binary = build_dir / BINARY
-        built = _run([executable, "build", "migrant.main", "-o", str(binary), "--offline"], build_dir, timeout=120)
-        if built.exit_code != 0 or built.error or not binary.is_file():
-            receipt.update(status="failed", reason="native build failed: " + _diagnostic(built))
-            return
-        receipt["target_compiled"] = True
+        tested_hash = _hash_file(binary)
         # Never execute from the public output tree or use its mutable inputs.
         target = _run([str(binary)], target_dir)
         receipt["native_executed"] = target.exit_code is not None
         verdict = compare_observations(source, target, Observation(f"{expected}\n".encode(), b"", 0))
         receipt.update(status=verdict.status, reason=verdict.reason, mismatches=list(verdict.mismatches))
-        if verdict.status != "verified":
+        if verdict.status == "verified":
+            _export_binary(binary, tested_hash, emitted, outdir, receipt)
+
+
+def _source_record(case: Case, source: Observation, verdict: Verdict) -> dict:
+    # Source evidence alone is never a completed migration case.
+    return {"id": case.id, "status": "not_run" if verdict.status == "verified" else verdict.status,
+            "reason": "source matched expected; target not run" if verdict.status == "verified" else verdict.reason,
+            "mismatches": list(verdict.mismatches), "source_executed": source.exit_code is not None,
+            "native_executed": False}
+
+
+def _collect_mismatches(records: list[dict]) -> list[str]:
+    return [f'{record["id"]}.{field}' for record in records for field in record["mismatches"]]
+
+
+def _compile_and_compare_cases(
+    raw: bytes, cases: tuple[Case, ...], emitted: bytes, outdir: Path, executable: str | None, receipt: dict,
+) -> None:
+    with tempfile.TemporaryDirectory(prefix="blood-anything-") as scratch:
+        root = Path(scratch)
+        sources = []
+        records = []
+        source_verdicts = []
+        for index, case in enumerate(cases):
+            directory = root / f"source-{index}"
+            directory.mkdir()
+            source = _run([sys.executable, "-I", "-S", "-B", "-", *case.argv], directory, raw)
+            sources.append(source)
+            verdict = compare_source(source, case.expected)
+            source_verdicts.append(verdict)
+            records.append(_source_record(case, source, verdict))
+        receipt["cases"] = records
+        receipt["source_executed"] = all(record["source_executed"] for record in records)
+        receipt["mismatches"] = _collect_mismatches(records)
+        if any(verdict.status == "failed" for verdict in source_verdicts):
+            receipt.update(status="failed", reason="at least one source case differs from expected")
             return
-        for name, snapshot in (("main.blood", emitted), ("package.blood", manifest)):
-            with (outdir / name).open("rb") as stream:
-                if stream.read(len(snapshot) + 1) != snapshot:
-                    receipt.update(status="failed", reason=f"exported {name} changed during verification")
-                    return
-        artifact = outdir / BINARY
-        with binary.open("rb") as source_binary, artifact.open("xb") as exported:
-            tested_hash = hashlib.file_digest(source_binary, "sha256").hexdigest()
-            source_binary.seek(0)
-            shutil.copyfileobj(source_binary, exported)
-        with artifact.open("rb") as exported:
-            if hashlib.file_digest(exported, "sha256").hexdigest() != tested_hash:
-                receipt.update(status="failed", reason="exported binary differs from tested binary")
-                return
-        artifact.chmod(0o700)
-        receipt["binary_sha256"] = tested_hash
+        if any(verdict.status != "verified" for verdict in source_verdicts):
+            receipt.update(status="not_run", reason="at least one source observation unavailable")
+            return
+        build_dir = root / "build"
+        build_dir.mkdir()
+        binary = _build_target(emitted, build_dir, executable, receipt)
+        if binary is None:
+            for record in records:
+                record["reason"] = receipt["reason"]
+            return
+        tested_hash = _hash_file(binary)
+        for index, (case, source, record) in enumerate(zip(cases, sources, records, strict=True)):
+            directory = root / f"target-{index}"
+            directory.mkdir()
+            target = _run([str(binary), *case.argv], directory)
+            verdict = compare_observations(source, target, case.expected)
+            record.update(status=verdict.status, reason=verdict.reason, mismatches=list(verdict.mismatches),
+                          native_executed=target.exit_code is not None)
+        receipt["native_executed"] = all(record["native_executed"] for record in records)
+        receipt["mismatches"] = _collect_mismatches(records)
+        if any(record["status"] == "failed" for record in records):
+            receipt.update(status="failed", reason="at least one native case differs from expected")
+        elif any(record["status"] != "verified" for record in records):
+            receipt.update(status="not_run", reason="at least one native observation unavailable")
+        else:
+            receipt.update(status="verified", reason=f"both processes matched all {len(cases)} expected cases")
+            _export_binary(binary, tested_hash, emitted, outdir, receipt)
 
 
-def migrate(source: Path, output: Path, compiler: str | None) -> int:
+def migrate(source: Path, output: Path, compiler: str | None, *,
+            profile: str = CLOSED_PROFILE, cases_path: Path | None = None) -> int:
     try:
         output.mkdir(mode=0o700, parents=False, exist_ok=False)
     except OSError as error:
         print(f"Output must be a new directory under an existing parent: {error.strerror}", file=sys.stderr)
         return 2
     receipt = {
-        "schema_version": 1, "profile": "python/closed-i32-print/v1",
+        "schema_version": 2 if profile == ARGV_PROFILE else 1, "profile": profile,
         "status": "not_run", "reason": "not started", "source_executed": False,
         "target_compiled": False, "native_executed": False, "runtime_isolation_verified": False,
         "case": "one invocation with no CLI arguments", "mismatches": [],
     }
+    if profile == ARGV_PROFILE:
+        del receipt["case"]
+        receipt["cases"] = []
     try:
+        if profile not in (CLOSED_PROFILE, ARGV_PROFILE):
+            raise UnsupportedSource("unsupported migration profile")
+        if profile == CLOSED_PROFILE and cases_path is not None:
+            raise UnsupportedSource("closed-expression profile does not accept a case manifest")
+        if profile == ARGV_PROFILE and cases_path is None:
+            raise UnsupportedSource("argv profile requires a case manifest")
         if source.suffix != ".py":
             raise UnsupportedSource("first profile accepts only .py source files")
         raw, text = _read_source(source)
         receipt["source_sha256"] = hashlib.sha256(raw).hexdigest()
-        program = parse_python(text)
-        emitted = emit_blood(program.expression).encode("utf-8")
+        if profile == ARGV_PROFILE:
+            from .blood_argv_emit import emit_blood_argv
+            from .python_argv import parse_python_argv
+
+            assert cases_path is not None
+            manifest_bytes, cases = read_case_manifest(cases_path)
+            receipt["cases_manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
+            receipt["case_count"] = len(cases)
+            program = parse_python_argv(text)
+            emitted = emit_blood_argv(program).encode("utf-8")
+        else:
+            program = parse_python(text)
+            emitted = emit_blood(program.expression).encode("utf-8")
         with (output / "main.blood").open("xb") as stream:
             stream.write(emitted)
         with (output / "package.blood").open("xb") as stream:
             stream.write(MANIFEST.encode("utf-8"))
         receipt["target_source_sha256"] = hashlib.sha256(emitted).hexdigest()
+        if profile == ARGV_PROFILE:
+            receipt["target_manifest_sha256"] = hashlib.sha256(MANIFEST.encode("utf-8")).hexdigest()
         located = shutil.which("blood") if compiler is None else str(Path(compiler).resolve())
-        _compile_and_compare(raw, program.value, emitted, output.resolve(), located, receipt)
+        if profile == ARGV_PROFILE:
+            _compile_and_compare_cases(raw, cases, emitted, output.resolve(), located, receipt)
+        else:
+            _compile_and_compare(raw, program.value, emitted, output.resolve(), located, receipt)
     except UnsupportedSource as error:
         receipt.update(status="unsupported", reason=str(error))
     except OSError as error:
@@ -195,5 +302,7 @@ def main(argv: list[str] | None = None) -> int:
     migrate_cmd.add_argument("source", type=Path)
     migrate_cmd.add_argument("--out", type=Path, required=True, help="new, nonexisting directory")
     migrate_cmd.add_argument("--blood", metavar="PATH", help=f"trusted Blood {PIN} executable; defaults to PATH")
+    migrate_cmd.add_argument("--profile", choices=(CLOSED_PROFILE, ARGV_PROFILE), default=CLOSED_PROFILE)
+    migrate_cmd.add_argument("--cases", type=Path, help="independent JSON case manifest (argv profile only)")
     args = parser.parse_args(argv)
-    return migrate(args.source, args.out, args.blood)
+    return migrate(args.source, args.out, args.blood, profile=args.profile, cases_path=args.cases)
