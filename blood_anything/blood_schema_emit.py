@@ -5,10 +5,10 @@ store_true aliases in arbitrary order, and canonical i32 0/1 root flag slots.
 The same generic state and trace renderer is used as the owned-state profile.
 """
 
-from .blood_data_emit import _HELPERS, _Type, _quote_ascii
-from .blood_state_emit import _STATE_HELPERS, _StateGenerator, _state_functions, _trace_result
+from .blood_data_emit import _HELPERS, _quote_ascii
+from .blood_state_emit import _STATE_HELPERS, _ArithmeticStateGenerator, _state_functions, _trace_result
 from .cli_schema import CliSchema, schema_domains
-from .data_ir import I32, I32Binary, Program, check_schema_cli, checked_shape
+from .data_ir import Program, check_schema_cli, checked_shape
 
 
 _SCHEMA_HELPERS = r'''
@@ -54,17 +54,7 @@ priv fn schema_refused() -> u8 needs {std.sys.Stdio} fails {std.sys.IoError} {
 '''
 
 
-class _SchemaGenerator(_StateGenerator):
-    """Additional proved arithmetic, keeping old state-source emission scoped."""
-
-    def expr(self, node: object, env: tuple[str, ...], types: tuple[_Type, ...], indent: str) -> str:
-        if type(node) is I32Binary:
-            left = self.expr(node.left, env, types, indent)
-            right = self.expr(node.right, env, types, indent)
-            # The entire proof has already validated +, -, or *, including
-            # every intermediate signed i32 bound on all admitted paths.
-            return self.bind(f"({left} {node.op} {right})", I32, indent)
-        return super().expr(node, env, types, indent)
+_SchemaGenerator = _ArithmeticStateGenerator
 
 
 def emit_blood_schema(program: Program, schema: CliSchema, positional_domains: tuple[tuple[int, int], ...]) -> str:

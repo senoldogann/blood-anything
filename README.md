@@ -59,6 +59,28 @@ not the package/library API, unselected function bodies, arbitrary inputs
 or every Python project. [Inspect scope, provenance, cases and evidence](benchmarks/pylint-exit/README.md).
 No new speed claim is made.
 
+## A real TypeScript function: es-toolkit sum
+
+The [exact original MIT-licensed function](benchmarks/es-toolkit-sum/sum.ts)
+from es-toolkit v1.39.10 is a separate, bounded typed-function benchmark.
+The original file was observed in Node 24.24.0, using the exact admitted
+bytes as an ESM module. Its independently specified integer-vector domain
+has length 0–64 and elements 0–9999.
+
+| Archived source-only observations | Result |
+| --- | ---: |
+| Named seed cases | **4 / 4** |
+| Additional independent cases | **293 / 293** |
+| Actual original source vs expected typed value, stderr and status | **297 / 297** |
+
+The archived session did not compile or run a native executable. A separate
+native conformance test checks the same valid case set and 25 target-only
+invalid transports; source-only evidence cannot certify a native migration.
+This is one unmodified exported function over its declared domain, not the
+es-toolkit package or general JavaScript number semantics.
+[Inspect provenance, license, goldens and source-only evidence](benchmarks/es-toolkit-sum/README.md).
+No TypeScript speedup is claimed.
+
 ## Try it
 
 From a checkout, configure the [pinned trusted Blood 0.0.28 toolchain](docs/TOOLCHAIN.md).
@@ -96,6 +118,7 @@ python3.13 -I -S -B benchmarks/nano-roman/automatic/verify_automatic_evidence.py
 | [Python argparse-state CLI](docs/ARGPARSE_PROFILE.md) | Source-derived finite integer/store_true argument schema, explicit shared owner and ordered effects through checked helpers, valid-domain ordinary process output and exit |
 | [Python whole-original CLI](docs/WHOLE_CLI_PROFILE.md) | Audited complete original initialization and compile-only diagnostics, independently proved reachable CLI with inert unused declarations; exact original source process on a finite declared integer/flag domain |
 | [TypeScript](docs/TYPESCRIPT_PROFILE.md) | One `console.log` of a closed signed i32 arithmetic expression; signed-zero cases outside the profile are rejected |
+| [TypeScript bounded data function](docs/TYPESCRIPT_DATA_PROFILE.md) | One admitted named export with pure scalar helpers and a bounded readonly dense integer-vector fold; exact original module function observation through a typed result protocol |
 | [Rust](docs/RUST_PROFILE.md) | One `fn main()` with a `println!("{}", expr);` for a closed i32 expression; both the original and the generated program are compiled and run |
 
 The Python core uses the standard library. The TypeScript profile requires

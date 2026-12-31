@@ -1,0 +1,46 @@
+{
+  "commit": "b8fdd549a063400a49eb9183340519513fa6586c",
+  "domain": {
+    "arg_count": null,
+    "max_arg_value": 9999,
+    "max_vector_length": 64
+  },
+  "emitted_source_sha256": "2b591773b1f89acb83e9133d20bc1370e8f43de81cf6a84548b7ce126f7704a7",
+  "frozen_gold_sha256": "7806622478b86f2f44488e2d1773cb379dbb1d07176f8ac349adf58dfd81c68e",
+  "function": "sum",
+  "heldout_source_cases_observed": 293,
+  "license_sha256": "ed68888a2a28f32a05e88f24d4d4ee75075a1bda2b6372a1f2e00fa0576a5524",
+  "native_executed": false,
+  "native_only_expected_refusals": 25,
+  "native_only_refusals_observed": 0,
+  "neutral_sha256": "0597aea28ad9711c83a8007e60a41fab2cc2c9c427b7cb52e837f735e097ba16",
+  "observation": "typescript-typed-function-result/v1",
+  "observed_valid_cases": 297,
+  "profile": "typescript/bounded-data-function/v1",
+  "repository": "toss/es-toolkit",
+  "reviewed_gate_sha256": {
+    "blood_ts_data_emit.py": "d2784e995e37832cf2e3e1e0b706672d22a9b48131dcbbcdf90a44b737f50df4",
+    "cli.py": "f8d7b859dbae9dee3650f5b711d8703514af2d68cfad9bd4c21864c33a8a2441",
+    "data_ir.py": "9094072ab60842d54c79ec4d957319e2ed3a85c9138b9a3ed509253dcfa18573",
+    "ts_function_observation.py": "39bf98538c654f985ddc0f515a06e9e320ead377c176e09978795ac4593a8eca",
+    "typescript_data.py": "fee1e174e3971c6661f58f8e55a3f6b3ee7227f7c4c5ef385b95e93306c790d8",
+    "typescript_data_frontend.mjs": "e55cdf785bf3f124cd7f61d68c76145071e21e9a7e2551ce73d82c6bece45f37"
+  },
+  "reviewed_stage_manifest_sha256": "15da5fc4ffaad66a6512423df62c75c88608e49d087882b470e6ad86123bdce0",
+  "runtime_isolation_verified": false,
+  "schema": "blood-anything-es-toolkit-source-only-observations-v1",
+  "seed_cases_observed": 4,
+  "source_adapter_version": "6.0.3",
+  "source_executed": true,
+  "source_executed_scope": "exact-original-module-valid-domain",
+  "source_observations_sha256": "7f6a21b271f5d359562b44a1fafdc730c95f49c13455c73adbc41c09d9d2e6e1",
+  "source_runtime_version": "v24.24.0",
+  "source_sha256": "57e9ff55dfefb3d0b12e700e0d7c72d6ce0ff92d9856f2b9b4796b39c2e3205b",
+  "static_bounds": {
+    "max_output_bytes": 32,
+    "max_result_cells": 1,
+    "max_work": 526
+  },
+  "status": "source-only matched expected; native not run",
+  "target_compiled": false
+}

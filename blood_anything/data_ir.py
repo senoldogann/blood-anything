@@ -176,6 +176,12 @@ class Certificate:
     max_result_cells: int
     max_output_bytes: int
 
+@dataclass(frozen=True,slots=True)
+class TsDomain:
+    arg_count: int | None
+    max_arg_value: int
+    max_vector_length: int | None=None
+
 def require(condition,message):
     if not condition:
         raise Unsupported(message)
@@ -408,9 +414,10 @@ def refine_empty(test,truth,state):
 
 class Analysis:
     """Finite value facts and work/value bounds independent of source names."""
-    def __init__(self,shape):
+    def __init__(self,shape,*,nonnegative_i32=False):
         self.shape=shape
         self.visits=0
+        self.nonnegative_i32=nonnegative_i32
 
     def expression(self,expr,state):
         self.visits+=1
@@ -572,6 +579,8 @@ class Analysis:
                         fact=combine(fact,active)
                     require(extra<=MAX_WORK,"fold work exceeds bound")
             case _: raise Unsupported("unknown checked expression")
+        if self.nonnegative_i32 and fact.kind is I32:
+            require(0<=fact.low<=fact.high<=MAX_I32,"TypeScript integer intermediate outside nonnegative i32")
         # Charge a full materialization at each expression, plus the traversals
         # of collection/string operators. This is a conservative abstract count,
         # not wall-clock, native heap consumption, or a sandbox.
@@ -613,6 +622,94 @@ def check(program,domains):
     output=len('{"schema":'+schema+',"value":')+json_bytes(fact)+2
     require(output<=MAX_OUTPUT_BYTES,"typed result wire exceeds output bound")
     return Certificate(work,cells(fact),output)
+
+def _ts_domain(domain):
+    require(type(domain) is TsDomain and type(domain.max_arg_value) is int
+            and 0<=domain.max_arg_value<=9999,"invalid TypeScript integer domain")
+    if domain.max_vector_length is None:
+        require(type(domain.arg_count) is int and 0<=domain.arg_count<=4,"invalid TypeScript scalar domain")
+        return (I32,)*domain.arg_count
+    require(domain.arg_count is None and type(domain.max_vector_length) is int
+            and 0<=domain.max_vector_length<=MAX_VECTOR,"invalid TypeScript vector domain")
+    return (VectorT(I32),)
+
+def _ts_profile_shape(program,domain):
+    root_params=_ts_domain(domain)
+    shape=checked_shape(program)
+    for i,fn in enumerate(program.functions):
+        require(fn.result is I32,"TypeScript function result must be i32")
+        if i==program.root:
+            require(fn.parameters==root_params,"TypeScript root signature differs from declared domain")
+        else:
+            require(len(fn.parameters)<=4 and all(k is I32 for k in fn.parameters),
+                    "TypeScript helpers require scalar i32 parameters")
+        # Restrict every node, including an unexecuted zero-length fold body,
+        # before reusing the generic bounded value analysis.
+        pending=[(fn.body,fn.parameters,False)]
+        while pending:
+            expr,scope,array_ref=pending.pop()
+            kind=shape.sorts[id(expr),scope]
+            require(kind is I32 or (array_ref and type(expr) is Ref and expr.index==0
+                                    and kind==VectorT(I32)),"TypeScript vector may only be the direct fold input")
+            match expr:
+                case Lit(value) if type(expr) is Lit:
+                    require(type(value) is int and 0<=value<=MAX_I32,"TypeScript requires nonnegative integer literals")
+                case Ref() if type(expr) is Ref:
+                    pass
+                case Let(value,body) if type(expr) is Let:
+                    bound=shape.sorts[id(value),scope]
+                    require(bound is I32,"TypeScript local values must be numeric")
+                    pending.extend(((value,scope,False),(body,scope+(I32,),False)))
+                case Call(_,args) if type(expr) is Call:
+                    pending.extend((arg,scope,False) for arg in args)
+                case I32Binary(_,left,right) if type(expr) is I32Binary:
+                    pending.extend(((left,scope,False),(right,scope,False)))
+                case Fold(value,seed,body) if type(expr) is Fold:
+                    require(i==program.root and root_params==(VectorT(I32),) and type(value) is Ref and value.index==0,
+                            "TypeScript fold requires the declared root vector")
+                    require(shape.sorts[id(seed),scope] is I32,"TypeScript fold accumulator must be numeric")
+                    pending.extend(((value,scope,True),(seed,scope,False),(body,scope+(I32,I32),False)))
+                case _:
+                    raise Unsupported("IR node outside TypeScript data profile")
+    return shape
+
+def check_ts_data(program,domain):
+    """Prove this profile's exact bounded Number arithmetic and typed wire."""
+    shape=_ts_profile_shape(program,domain)
+    element=Fact(I32,0,domain.max_arg_value)
+    if domain.max_vector_length is None:
+        state=(element,)*domain.arg_count
+    else:
+        state=(vector(VectorT(I32),0,domain.max_vector_length,element),)
+    fact,work=Analysis(shape,nonnegative_i32=True).expression(program.functions[program.root].body,state)
+    output=len('{"schema":"i32","value":')+json_bytes(fact)+2
+    require(output<=MAX_OUTPUT_BYTES,"typed result wire exceeds output bound")
+    return Certificate(work,cells(fact),output)
+
+def validate_ts_data_argv(program,domain,argv):
+    check_ts_data(program,domain)
+    return _validate_ts_admitted(domain.arg_count,domain.max_arg_value,domain.max_vector_length,argv)
+
+def _admit_ts_case_argv(program,domain):
+    """Transaction-local transport callback; no cached or broadened proof."""
+    certificate=check_ts_data(program,domain)
+    transport=(domain.arg_count,domain.max_arg_value,domain.max_vector_length)
+    def validate(argv):
+        return _validate_ts_admitted(*transport,argv)
+    return certificate,validate
+
+def _validate_ts_admitted(arg_count,max_arg_value,max_vector_length,argv):
+    if max_vector_length is None:
+        count=arg_count
+    else:
+        require(type(argv) is tuple and len(argv)<=max_vector_length,"wrong TypeScript vector length")
+        count=len(argv)
+    return _validate_admitted_argv(((0,max_arg_value),)*count,argv)
+
+def predict_ts_data(program,domain,argv):
+    values=validate_ts_data_argv(program,domain,argv)
+    args=values if domain.max_vector_length is None else (values,)
+    return Runtime(program).expression(program.functions[program.root].body,args)
 
 def validate_argv(program,domains,argv):
     checked_shape(program)

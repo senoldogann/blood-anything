@@ -1,0 +1,60 @@
+{
+  "commit": "b8fdd549a063400a49eb9183340519513fa6586c",
+  "compiler_run": false,
+  "domain": {
+    "arg_count": null,
+    "max_arg_value": 9999,
+    "max_expected_value": 639936,
+    "max_vector_length": 64,
+    "min_expected_value": 0,
+    "token": "1-4 ASCII digits; decimal leading zeros accepted"
+  },
+  "files": {
+    "native-refusals.expected.jsonl": {
+      "bytes": 5830,
+      "sha256": "2cc195e341dbe74d6716849b4dfcf6891fbdc14eed2e666748cd44fe16871f0b"
+    },
+    "seed-cases.json": {
+      "bytes": 1921,
+      "sha256": "dfe98e95433f6db69ffe38d863218b64be724ed6a4666f555fc1492ade565e15"
+    },
+    "valid-gold.jsonl": {
+      "bytes": 66585,
+      "sha256": "7806622478b86f2f44488e2d1773cb379dbb1d07176f8ac349adf58dfd81c68e"
+    }
+  },
+  "function": "sum",
+  "holdout_categories": {
+    "decimal_spelling": 40,
+    "equivalent_spellings": 9,
+    "length_and_values": 76,
+    "long_equivalent_spelling": 7,
+    "order_and_duplicates": 6,
+    "short_cartesian": 155
+  },
+  "holdout_rows": 293,
+  "license": "MIT",
+  "license_file": {
+    "bytes": 1424,
+    "git_blob_sha1": "4f8206b6a7189b76fc03e7aedaaf85c2baeaf9e3",
+    "path": "LICENSE",
+    "sha256": "ed68888a2a28f32a05e88f24d4d4ee75075a1bda2b6372a1f2e00fa0576a5524"
+  },
+  "native_executed": false,
+  "native_only_expected_refusals": 25,
+  "oracle": "Independent exact mathematical sum; cross-checked with separately decoded decimal-place tokens grouped by frequency. No production parser/IR/emitter/runtime.",
+  "profile": "typescript/bounded-data-function/v1",
+  "release": "v1.39.10",
+  "repository": "toss/es-toolkit",
+  "schema": "blood-anything-es-toolkit-sum-expected-only-v1",
+  "seed_rows": 4,
+  "source": {
+    "bytes": 551,
+    "git_blob_sha1": "44343c385ca587407084d293889519f198c26dd1",
+    "path": "src/math/sum.ts",
+    "sha256": "57e9ff55dfefb3d0b12e700e0d7c72d6ce0ff92d9856f2b9b4796b39c2e3205b"
+  },
+  "source_executed": false,
+  "status": "expected-only; no source/native execution observed",
+  "valid_rows": 297
+}

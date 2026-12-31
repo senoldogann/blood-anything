@@ -7,7 +7,7 @@ Python aliases or globals.
 
 from .blood_data_emit import _Generator, _HELPERS, _Type, _quote_ascii, _target_type
 from .data_ir import (
-    ASCII, MAX_ASCII, MAX_VECTOR, Concat, Decimal, Fold, Lookup, Program,
+    ASCII, I32, MAX_ASCII, MAX_VECTOR, Concat, Decimal, Fold, I32Binary, Lookup, Program,
     Shape, TupleT, VecAppend, VecIndex, VecReplace, VectorT, check_state_cli, checked_shape,
 )
 
@@ -89,6 +89,18 @@ class _StateGenerator(_Generator):
                 return accumulator
         return super().expr(node, env, types, indent)
 
+
+
+class _ArithmeticStateGenerator(_StateGenerator):
+    """Reusable checked arithmetic and finite-fold value renderer."""
+
+    def expr(self, node: object, env: tuple[str, ...], types: tuple[_Type, ...], indent: str) -> str:
+        if type(node) is I32Binary:
+            left = self.expr(node.left, env, types, indent)
+            right = self.expr(node.right, env, types, indent)
+            # The caller's full proof bounds every intermediate.
+            return self.bind(f"({left} {node.op} {right})", I32, indent)
+        return super().expr(node, env, types, indent)
 
 
 def _state_functions(program: Program, shape: Shape,

@@ -23,6 +23,7 @@ from .output_publication import OutputPublication
 from .process_environment import blood_compiler_environment, runtime_environment
 from .process_capture import run_captured
 from .typescript_source import PARSER_PIN, decode_parser_response, node_environment
+from .ts_function_observation import TsFunctionSource, observe_ts_function
 from .rust_source import (FRONTEND_VERSION as RUST_FRONTEND_VERSION, PARSER_VERSION as RUST_PARSER_VERSION,
                           PROFILE as RUST_PROFILE, RUSTC_COMMIT, RustNativeSource, decode_rust_response,
                           rust_environment, verify_rustc_version)
@@ -43,7 +44,9 @@ CLOSURE_PROFILE = "python/declared-function-closure/v1"
 STATE_PROFILE = "python/owned-state-cli/v1"
 SCHEMA_PROFILE = "python/argparse-state-cli/v1"
 WHOLE_SCHEMA_PROFILE = "python/argparse-whole-cli/v1"
-FUNCTION_PROFILES = (DATA_PROFILE, CLOSURE_PROFILE)
+TS_DATA_PROFILE = "typescript/bounded-data-function/v1"
+PYTHON_FUNCTION_PROFILES = (DATA_PROFILE, CLOSURE_PROFILE)
+FUNCTION_PROFILES = (*PYTHON_FUNCTION_PROFILES, TS_DATA_PROFILE)
 CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE, BLOCK_PROFILE, STATE_PROFILE, SCHEMA_PROFILE, WHOLE_SCHEMA_PROFILE,
                  *FUNCTION_PROFILES)
 DOMAIN_PROFILES = (BLOCK_PROFILE, STATE_PROFILE, SCHEMA_PROFILE, WHOLE_SCHEMA_PROFILE, *FUNCTION_PROFILES)
@@ -242,7 +245,8 @@ def _collect_mismatches(records: list[dict]) -> list[str]:
 
 def _compile_and_compare_cases(
     raw: bytes, cases: tuple[Case, ...], emitted: bytes, outdir: Path, executable: str | None, receipt: dict,
-    source_plan: InterpretedSource, publication: OutputPublication, extra_exports: tuple[tuple[str, bytes], ...] = (),
+    source_plan: InterpretedSource | TsFunctionSource, publication: OutputPublication,
+    extra_exports: tuple[tuple[str, bytes], ...] = (),
 ) -> None:
     with tempfile.TemporaryDirectory(prefix="blood-anything-") as scratch:
         root = Path(scratch)
@@ -252,8 +256,14 @@ def _compile_and_compare_cases(
         for index, case in enumerate(cases):
             directory = root / f"source-{index}"
             directory.mkdir()
-            source = _run([*source_plan.argv, *case.argv], directory, raw,
-                          environment=source_plan.environment)
+            if isinstance(source_plan, TsFunctionSource):
+                source = observe_ts_function(raw, directory, source_plan, case.argv, _run)
+                if source is None:
+                    receipt.update(status="failed", reason="exact source snapshot or observer changed during observation")
+                    return
+            else:
+                source = _run([*source_plan.argv, *case.argv], directory, raw,
+                              environment=source_plan.environment)
             sources.append(source)
             verdict = compare_source(source, case.expected)
             source_verdicts.append(verdict)
@@ -267,7 +277,7 @@ def _compile_and_compare_cases(
         if any(verdict.status != "verified" for verdict in source_verdicts):
             receipt.update(status="not_run", reason="at least one source observation unavailable")
             return
-        if receipt["profile"] == WHOLE_SCHEMA_PROFILE:
+        if receipt["profile"] in (WHOLE_SCHEMA_PROFILE, TS_DATA_PROFILE):
             # All exact-original source cases reached their expected completed
             # observations, including original module initialization.
             receipt["module_initialized"] = True
@@ -297,24 +307,51 @@ def _compile_and_compare_cases(
             _export_binary(binary, tested_hash, emitted, outdir, receipt, publication, extra_exports)
 
 
-def _typescript_program(raw: bytes, text: str, receipt: dict) -> tuple[IntProgram, list[str], dict[str, str]]:
-    if len(text) > MAX_SOURCE_CHARS:
-        raise UnsupportedSource("source size exceeds supported limit")
+def _typescript_runtime(directory: Path, receipt: dict, *, strict: bool = False) -> tuple[str, dict[str, str]]:
     located = shutil.which("node")
     if not located:
         raise FrontendUnavailable("trusted local Node runtime unavailable")
     node = str(Path(located).resolve())
     environment = node_environment()
+    version = _run([node, "--version"], directory, environment=environment)
+    if strict and (version.error is not None or type(version.exit_code) is not int or
+                   type(version.stdout) is not bytes or type(version.stderr) is not bytes or
+                   not re.fullmatch(rb"v[0-9]{1,3}\.[0-9]{1,4}\.[0-9]{1,4}\n", version.stdout)):
+        raise FrontendUnavailable("cannot identify trusted Node runtime")
+    version_text = version.stdout.decode("ascii", errors="replace").strip()
+    if version.error or version.exit_code != 0 or version.stderr or not re.fullmatch(r"v[0-9]{1,3}\.[0-9]{1,4}\.[0-9]{1,4}", version_text):
+        raise FrontendUnavailable("cannot identify trusted Node runtime")
+    receipt["source_runtime_version"] = version_text
+    major, minor, _patch = (int(part) for part in version_text[1:].split("."))
+    if major != 24 or minor < 12:
+        raise FrontendUnavailable("TypeScript profile requires trusted Node 24.12 or newer within major 24")
+    return node, environment
+
+
+def _typescript_data_program(raw: bytes, selector: str, domain, receipt: dict):
+    from .typescript_data import decode_ts_data_response
+
+    if not raw or len(raw) > MAX_SOURCE_CHARS or any(byte not in (9, 10) and not 32 <= byte <= 126 for byte in raw):
+        raise UnsupportedSource("bounded TypeScript function profile requires ASCII LF source bytes")
+    if (type(selector) is not str or selector == "then" or
+            not re.fullmatch(r"[A-Za-z_$][A-Za-z0-9_$]*", selector, re.ASCII)):
+        raise UnsupportedSource("invalid bounded TypeScript function selector")
+    with tempfile.TemporaryDirectory(prefix="blood-typescript-data-parser-") as temporary:
+        directory = Path(temporary)
+        node, environment = _typescript_runtime(directory, receipt, strict=True)
+        script = Path(__file__).with_name("typescript_data_frontend.mjs").resolve()
+        result = _run([node, str(script)], directory, raw, environment=environment)
+        program = decode_ts_data_response(result, raw, selector, domain)
+    receipt["source_adapter_version"] = PARSER_PIN
+    return program, node, environment
+
+
+def _typescript_program(raw: bytes, text: str, receipt: dict) -> tuple[IntProgram, list[str], dict[str, str]]:
+    if len(text) > MAX_SOURCE_CHARS:
+        raise UnsupportedSource("source size exceeds supported limit")
     with tempfile.TemporaryDirectory(prefix="blood-typescript-parser-") as temporary:
         directory = Path(temporary)
-        version = _run([node, "--version"], directory, environment=environment)
-        version_text = version.stdout.decode("ascii", errors="replace").strip()
-        if version.error or version.exit_code != 0 or version.stderr or not re.fullmatch(r"v[0-9]{1,3}\.[0-9]{1,4}\.[0-9]{1,4}", version_text):
-            raise FrontendUnavailable("cannot identify trusted Node runtime")
-        receipt["source_runtime_version"] = version_text
-        major, minor, _patch = (int(part) for part in version_text[1:].split("."))
-        if major != 24 or minor < 12:
-            raise FrontendUnavailable("TypeScript profile requires trusted Node 24.12 or newer within major 24")
+        node, environment = _typescript_runtime(directory, receipt)
         script = Path(__file__).with_name("typescript_frontend.mjs").resolve()
         result = _run([node, str(script)], directory, raw, environment=environment)
         program = decode_parser_response(result)
@@ -355,7 +392,7 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
             profile: str = CLOSED_PROFILE, cases_path: Path | None = None,
             rustc: str | None = None, rust_frontend: str | None = None,
             arg_count: int | None = None, max_arg_value: int | None = None,
-            function: str | None = None) -> int:
+            function: str | None = None, max_vector_length: int | None = None) -> int:
     try:
         output.mkdir(mode=0o700, parents=False, exist_ok=False)
     except OSError as error:
@@ -364,12 +401,14 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
     with OutputPublication(output.resolve(), BINARY) as publication:
         return _migrate_owned_output(source, output, compiler, publication, profile=profile, cases_path=cases_path,
                                      rustc=rustc, rust_frontend=rust_frontend, arg_count=arg_count,
-                                     max_arg_value=max_arg_value, function=function)
+                                     max_arg_value=max_arg_value, function=function,
+                                     max_vector_length=max_vector_length)
 
 
 def _migrate_owned_output(source: Path, output: Path, compiler: str | None, publication: OutputPublication, *,
                           profile: str, cases_path: Path | None, rustc: str | None, rust_frontend: str | None,
-                          arg_count: int | None, max_arg_value: int | None, function: str | None) -> int:
+                          arg_count: int | None, max_arg_value: int | None, function: str | None,
+                          max_vector_length: int | None = None) -> int:
     receipt = {
         "schema_version": 2 if profile in CASE_PROFILES else 1, "profile": profile,
         "status": "not_run", "reason": "not started", "source_executed": False,
@@ -385,6 +424,9 @@ def _migrate_owned_output(source: Path, output: Path, compiler: str | None, publ
     if profile == WHOLE_SCHEMA_PROFILE:
         receipt["module_initialized"] = False
         receipt["observation"] = "argparse-whole-cli-process/v1"
+    if profile == TS_DATA_PROFILE:
+        receipt["module_initialized"] = False
+        receipt["observation"] = "typescript-typed-function-result/v1"
     if profile in CASE_PROFILES:
         del receipt["case"]
         receipt["cases"] = []
@@ -393,7 +435,16 @@ def _migrate_owned_output(source: Path, output: Path, compiler: str | None, publ
             raise UnsupportedSource("unsupported migration profile")
         if profile not in DOMAIN_PROFILES and (arg_count is not None or max_arg_value is not None):
             raise UnsupportedSource("explicit argument domain options require a bounded-domain profile")
-        if profile in DOMAIN_PROFILES and (arg_count is None or max_arg_value is None):
+        if profile != TS_DATA_PROFILE and max_vector_length is not None:
+            raise UnsupportedSource("vector length option requires bounded TypeScript function profile")
+        if profile == TS_DATA_PROFILE:
+            if ((arg_count is None) == (max_vector_length is None) or
+                    type(max_arg_value) is not int or not 0 <= max_arg_value <= 9999 or
+                    (arg_count is not None and (type(arg_count) is not int or not 0 <= arg_count <= 4)) or
+                    (max_vector_length is not None and
+                     (type(max_vector_length) is not int or not 0 <= max_vector_length <= 64))):
+                raise UnsupportedSource("invalid explicit bounded TypeScript function argument domain")
+        elif profile in DOMAIN_PROFILES and (arg_count is None or max_arg_value is None):
             raise UnsupportedSource("selected profile requires an explicit argument domain")
         if profile not in FUNCTION_PROFILES and function is not None:
             raise UnsupportedSource("function selector requires the bounded function profile")
@@ -405,7 +456,7 @@ def _migrate_owned_output(source: Path, output: Path, compiler: str | None, publ
             raise UnsupportedSource("closed-expression profiles do not accept a case manifest")
         if profile in CASE_PROFILES and cases_path is None:
             raise UnsupportedSource("selected argv profile requires a case manifest")
-        expected_suffix = {TYPESCRIPT_PROFILE: ".ts", RUST_PROFILE: ".rs"}.get(profile, ".py")
+        expected_suffix = {TYPESCRIPT_PROFILE: ".ts", TS_DATA_PROFILE: ".ts", RUST_PROFILE: ".rs"}.get(profile, ".py")
         if source.suffix != expected_suffix:
             raise UnsupportedSource(f"selected profile accepts only {expected_suffix} source files")
         max_raw = MAX_RAW
@@ -415,7 +466,9 @@ def _migrate_owned_output(source: Path, output: Path, compiler: str | None, publ
         elif profile == WHOLE_SCHEMA_PROFILE:
             from .python_whole_schema import MAX_BYTES
             max_raw = MAX_BYTES
-        raw, text = _read_source(source, python_encoding=profile not in (TYPESCRIPT_PROFILE, RUST_PROFILE),
+        elif profile == TS_DATA_PROFILE:
+            max_raw = MAX_SOURCE_CHARS
+        raw, text = _read_source(source, python_encoding=profile not in (TYPESCRIPT_PROFILE, TS_DATA_PROFILE, RUST_PROFILE),
                                  max_raw=max_raw)
         receipt["source_sha256"] = hashlib.sha256(raw).hexdigest()
         observed_raw = raw
@@ -554,7 +607,33 @@ def _migrate_owned_output(source: Path, output: Path, compiler: str | None, publ
                 "max_output_bytes": certificate.max_output_bytes,
             }
             emitted = emit_blood_schema(schema_program, schema, domains).encode("utf-8")
-        elif profile in FUNCTION_PROFILES:
+        elif profile == TS_DATA_PROFILE:
+            from .blood_ts_data_emit import emit_blood_ts_data
+            from .data_ir import MAX_OUTPUT_BYTES
+            from .typescript_data import TsDomain, _admit_ts_case_argv
+
+            assert cases_path is not None and function is not None
+            domain = TsDomain(arg_count, max_arg_value, max_vector_length)
+            ts_program, node, environment = _typescript_data_program(raw, function, domain, receipt)
+            certificate, validate = _admit_ts_case_argv(ts_program, domain)
+            manifest_bytes, cases = read_case_manifest(cases_path, validate_argv=validate,
+                                                       max_expected_bytes=MAX_OUTPUT_BYTES)
+            if any(case.expected.exit_code != 0 or case.expected.stderr for case in cases):
+                raise UnsupportedSource("pure function cases must expect successful return and empty stderr")
+            receipt["function"] = function
+            receipt["result_schema"] = "i32"
+            receipt["source_executed_scope"] = "exact-original-module-valid-domain"
+            receipt["cases_manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
+            receipt["case_count"] = len(cases)
+            receipt["static_bounds"] = {
+                "arg_count": arg_count, "max_vector_length": max_vector_length, "max_arg_value": max_arg_value,
+                "max_work": certificate.max_work, "max_result_cells": certificate.max_result_cells,
+                "max_output_bytes": certificate.max_output_bytes,
+            }
+            source_plan = TsFunctionSource(node, function, arg_count, max_arg_value, max_vector_length,
+                                           certificate.max_output_bytes, environment)
+            emitted = emit_blood_ts_data(ts_program, domain).encode("utf-8")
+        elif profile in PYTHON_FUNCTION_PROFILES:
             from .blood_data_emit import emit_blood_data
             from .data_ir import MAX_OUTPUT_BYTES, _admit_case_argv, result_schema
             from .function_observation import observer_command
@@ -664,8 +743,10 @@ def main(argv: list[str] | None = None) -> int:
     migrate_cmd.add_argument("--rustc", metavar="PATH", help="trusted pinned actual rustc executable (Rust profile only)")
     migrate_cmd.add_argument("--rust-frontend", metavar="PATH", help="trusted pinned Rust parser sidecar (Rust profile only)")
     migrate_cmd.add_argument("--arg-count", type=int, help="exact positional integer argument count, 0–4 (bounded-domain profiles only)")
+    migrate_cmd.add_argument("--max-vector-length", type=int, help="maximum vector argument length, 0–64 (TypeScript function profile only)")
     migrate_cmd.add_argument("--max-arg-value", type=int, help="declared maximum decimal value, 0–9999 (bounded-domain profiles only)")
     args = parser.parse_args(argv)
     return migrate(args.source, args.out, args.blood, profile=args.profile, cases_path=args.cases,
                    rustc=args.rustc, rust_frontend=args.rust_frontend,
-                   arg_count=args.arg_count, max_arg_value=args.max_arg_value, function=args.function)
+                   arg_count=args.arg_count, max_arg_value=args.max_arg_value, function=args.function,
+                   max_vector_length=args.max_vector_length)
