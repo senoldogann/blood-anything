@@ -1,26 +1,20 @@
 """Validate TypeScript frontend protocol and isolate its local Node environment."""
 
 import json
-import os
 import re
 
 from .evidence import Observation
+from .frontend import FrontendUnavailable
+from .process_environment import runtime_environment
 from .python_source import IntProgram, I32_MAX, I32_MIN, UnsupportedSource, parse_normalized_expression
 
 PARSER_PIN = "6.0.3"
 _NORMALIZED = re.compile(r"[0-9() +*\-]+", re.ASCII)
 
 
-class FrontendUnavailable(RuntimeError):
-    """The trusted frontend could not establish source admission."""
-
-
 def node_environment() -> dict[str, str]:
     """No inherited NODE_OPTIONS, NODE_PATH, preload/coverage or credentials."""
-    env = {"PATH": "", "LC_ALL": "C"}
-    if os.name == "nt" and "SystemRoot" in os.environ:
-        env["SystemRoot"] = os.environ["SystemRoot"]
-    return env
+    return runtime_environment()
 
 
 def _unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:

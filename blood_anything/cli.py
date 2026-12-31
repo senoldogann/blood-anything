@@ -1,6 +1,7 @@
 """Migrate a reviewed single-file Python fixture; do not modify the source."""
 import argparse
 from functools import partial
+from dataclasses import dataclass
 import hashlib
 import io
 import json
@@ -19,7 +20,12 @@ from .blood_emit import emit_blood
 from .cases import Case, MAX_EXPECTED_BYTES, read_case_manifest
 from .evidence import Observation, Verdict, compare_observations, compare_source
 from .python_source import MAX_SOURCE_CHARS, IntProgram, UnsupportedSource, parse_python
-from .typescript_source import FrontendUnavailable, PARSER_PIN, decode_parser_response, node_environment
+from .frontend import FrontendUnavailable
+from .process_environment import blood_compiler_environment, runtime_environment
+from .typescript_source import PARSER_PIN, decode_parser_response, node_environment
+from .rust_source import (FRONTEND_VERSION as RUST_FRONTEND_VERSION, PARSER_VERSION as RUST_PARSER_VERSION,
+                          PROFILE as RUST_PROFILE, RUSTC_COMMIT, RustNativeSource, decode_rust_response,
+                          rust_environment, verify_rustc_version)
 
 PIN = "0.0.28"
 MANIFEST = 'Package {\n    name: "migrant"\n    version: "0.1.0"\n    entry: "migrant.main"\n}\n'
@@ -32,6 +38,12 @@ ARGV_PROFILE = "python/argv-small-int/v1"
 TYPESCRIPT_PROFILE = "typescript/closed-i32-log/v1"
 TEXT_PROFILE = "python/ordered-ascii-table-cli/v1"
 CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE)
+
+
+@dataclass(frozen=True, slots=True)
+class InterpretedSource:
+    argv: list[str]
+    environment: dict[str, str]
 
 
 def _read_source(path: Path, *, python_encoding: bool = True) -> tuple[bytes, str]:
@@ -99,7 +111,8 @@ def _build_target(emitted: bytes, build_dir: Path, executable: str | None, recei
     if not executable:
         receipt.update(status="not_run", reason=f"Blood {PIN} compiler unavailable; target not run")
         return None
-    version = _run([executable, "--version"], build_dir)
+    compiler_environment = blood_compiler_environment()
+    version = _run([executable, "--version"], build_dir, environment=compiler_environment)
     version_text = version.stdout.decode("utf-8", errors="replace").strip()
     if version.error or version.exit_code != 0:
         receipt.update(status="not_run", reason="cannot identify Blood compiler: " + _diagnostic(version))
@@ -111,7 +124,8 @@ def _build_target(emitted: bytes, build_dir: Path, executable: str | None, recei
     (build_dir / "main.blood").write_bytes(emitted)
     (build_dir / "package.blood").write_bytes(MANIFEST.encode("utf-8"))
     binary = build_dir / BINARY
-    built = _run([executable, "build", "migrant.main", "-o", str(binary), "--offline"], build_dir, timeout=120)
+    built = _run([executable, "build", "migrant.main", "-o", str(binary), "--offline"], build_dir, timeout=120,
+                 environment=compiler_environment)
     if built.exit_code != 0 or built.error or not binary.is_file():
         receipt.update(status="failed", reason="native build failed: " + _diagnostic(built))
         return None
@@ -143,18 +157,68 @@ def _export_binary(binary: Path, tested_hash: str, emitted: bytes, outdir: Path,
     receipt["binary_sha256"] = tested_hash
 
 
+def _source_snapshot_matches(path: Path, raw: bytes) -> bool:
+    try:
+        with path.open("rb") as stream:
+            return stream.read(len(raw) + 1) == raw
+    except OSError:
+        return False
+
+
+def _observe_source(raw: bytes, directory: Path, plan: InterpretedSource | RustNativeSource,
+                    receipt: dict) -> Observation | None:
+    if isinstance(plan, InterpretedSource):
+        # Validated snapshot, source-specific fixed interpreter flags.
+        return _run(plan.argv, directory, raw, environment=plan.environment)
+    snapshot = directory / "fixture.rs"
+    snapshot.write_bytes(raw)
+    if not _source_snapshot_matches(snapshot, raw):
+        receipt.update(status="failed", reason="source snapshot changed before compilation")
+        return None
+    binary = directory / ("rust-native.exe" if os.name == "nt" else "rust-native")
+    source_command = [plan.compiler, "--edition=2021", "-C", "overflow-checks=yes", "-C", "opt-level=0",
+                      "-D", "arithmetic_overflow", "-D", "overflowing_literals", "--crate-name", "fixture",
+                      str(snapshot), "-o", str(binary)]
+    build = _run(source_command, directory, timeout=120, environment=plan.compiler_environment)
+    if not _source_snapshot_matches(snapshot, raw):
+        receipt.update(status="failed", reason="source snapshot changed during compilation")
+        return None
+    if build.error is not None or type(build.exit_code) is not int or build.exit_code < 0:
+        receipt.update(status="not_run", reason="source compiler observation unavailable: " + _diagnostic(build))
+        return None
+    if build.exit_code != 0:
+        receipt.update(status="failed", reason="source build failed: " + _diagnostic(build))
+        return None
+    if not binary.is_file():
+        receipt.update(status="failed", reason="source build produced no native binary")
+        return None
+    receipt["source_compiled"] = True
+    source_digest = _hash_file(binary)
+    receipt["source_binary_sha256"] = source_digest
+    run_dir = directory / "run"
+    run_dir.mkdir()
+    observed = _run([str(binary)], run_dir, environment=rust_environment(None, compiler=False))
+    receipt["source_executed"] = observed.exit_code is not None
+    if _hash_file(binary) != source_digest:
+        receipt.update(status="failed", reason="source binary changed during observation")
+        return None
+    return observed
+
+
 def _compile_and_compare(
     raw: bytes, expected: int, emitted: bytes, outdir: Path, executable: str | None, receipt: dict,
-    source_command: list[str], source_environment: dict[str, str] | None,
+    source_plan: InterpretedSource | RustNativeSource,
 ) -> None:
     with tempfile.TemporaryDirectory(prefix="blood-anything-") as scratch:
         working = Path(scratch)
         source_dir, build_dir, target_dir = (working / part for part in ("source", "build", "target"))
         for directory in (source_dir, build_dir, target_dir):
             directory.mkdir()
-        # Validate a stable byte snapshot first; run that same snapshot via stdin.
-        # Each frontend chooses its isolated interpreter flags. No shell is involved.
-        source = _run(source_command, source_dir, raw, environment=source_environment)
+        # Observe the exact admitted snapshot through the selected source method.
+        # No shell or input-controlled build tool is involved.
+        source = _observe_source(raw, source_dir, source_plan, receipt)
+        if source is None:
+            return
         receipt["source_executed"] = source.exit_code is not None
         expected_observation = Observation(f"{expected}\n".encode(), b"", 0)
         source_verdict = compare_source(source, expected_observation)
@@ -167,7 +231,7 @@ def _compile_and_compare(
             return
         tested_hash = _hash_file(binary)
         # Never execute from the public output tree or use its mutable inputs.
-        target = _run([str(binary)], target_dir)
+        target = _run([str(binary)], target_dir, environment=runtime_environment())
         receipt["native_executed"] = target.exit_code is not None
         verdict = compare_observations(source, target, expected_observation)
         receipt.update(status=verdict.status, reason=verdict.reason, mismatches=list(verdict.mismatches))
@@ -198,7 +262,8 @@ def _compile_and_compare_cases(
         for index, case in enumerate(cases):
             directory = root / f"source-{index}"
             directory.mkdir()
-            source = _run([sys.executable, "-I", "-S", "-B", "-", *case.argv], directory, raw)
+            source = _run([sys.executable, "-I", "-S", "-B", "-", *case.argv], directory, raw,
+                          environment=runtime_environment())
             sources.append(source)
             verdict = compare_source(source, case.expected)
             source_verdicts.append(verdict)
@@ -223,7 +288,7 @@ def _compile_and_compare_cases(
         for index, (case, source, record) in enumerate(zip(cases, sources, records, strict=True)):
             directory = root / f"target-{index}"
             directory.mkdir()
-            target = _run([str(binary), *case.argv], directory)
+            target = _run([str(binary), *case.argv], directory, environment=runtime_environment())
             verdict = compare_observations(source, target, case.expected)
             record.update(status=verdict.status, reason=verdict.reason, mismatches=list(verdict.mismatches),
                           native_executed=target.exit_code is not None)
@@ -266,8 +331,35 @@ def _typescript_program(raw: bytes, text: str, receipt: dict) -> tuple[IntProgra
     return program, [node, "--input-type=commonjs-typescript", "-"], environment
 
 
+def _rust_program(raw: bytes, rustc: str | None, frontend: str | None, receipt: dict) -> tuple[IntProgram, RustNativeSource]:
+    if len(raw) > MAX_SOURCE_CHARS or not raw.isascii():
+        raise UnsupportedSource("Rust profile requires a bounded ASCII source snapshot")
+    rustc = rustc or os.environ.get("BLOOD_ANYTHING_RUSTC")
+    frontend = frontend or os.environ.get("BLOOD_ANYTHING_RUST_FRONTEND")
+    if not rustc or not frontend:
+        raise FrontendUnavailable("Rust profile requires an explicitly configured trusted rustc and Rust frontend")
+    compiler = str(Path(rustc).expanduser().resolve())
+    parser = str(Path(frontend).expanduser().resolve())
+    compiler_env = rust_environment(os.environ.get("BLOOD_ANYTHING_RUST_LIBRARY_PATH"), compiler=True)
+    parser_env = rust_environment(None, compiler=False)
+    with tempfile.TemporaryDirectory(prefix="blood-rust-parser-") as temporary:
+        directory = Path(temporary)
+        version = _run([parser, "--version"], directory, environment=parser_env)
+        if (version.error is not None or type(version.exit_code) is not int or version.exit_code != 0 or version.stderr
+                or version.stdout != (RUST_FRONTEND_VERSION + "\n").encode("ascii")):
+            raise FrontendUnavailable("cannot identify trusted pinned Rust frontend")
+        rustc_version = _run([compiler, "--version", "--verbose"], directory, environment=compiler_env)
+        receipt["source_compiler_version"] = verify_rustc_version(rustc_version)
+        receipt["source_compiler_commit"] = RUSTC_COMMIT
+        result = _run([parser], directory, raw, environment=parser_env)
+        program = decode_rust_response(result)
+    receipt["source_adapter_version"] = RUST_PARSER_VERSION
+    return program, RustNativeSource(compiler, compiler_env)
+
+
 def migrate(source: Path, output: Path, compiler: str | None, *,
-            profile: str = CLOSED_PROFILE, cases_path: Path | None = None) -> int:
+            profile: str = CLOSED_PROFILE, cases_path: Path | None = None,
+            rustc: str | None = None, rust_frontend: str | None = None) -> int:
     try:
         output.mkdir(mode=0o700, parents=False, exist_ok=False)
     except OSError as error:
@@ -279,20 +371,24 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
         "target_compiled": False, "native_executed": False, "runtime_isolation_verified": False,
         "case": "one invocation with no CLI arguments", "mismatches": [],
     }
+    if profile == RUST_PROFILE:
+        receipt["source_compiled"] = False
     if profile in CASE_PROFILES:
         del receipt["case"]
         receipt["cases"] = []
     try:
-        if profile not in (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE):
+        if profile not in (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE):
             raise UnsupportedSource("unsupported migration profile")
+        if profile != RUST_PROFILE and (rustc is not None or rust_frontend is not None):
+            raise UnsupportedSource("Rust compiler/frontend options require the Rust profile")
         if profile not in CASE_PROFILES and cases_path is not None:
             raise UnsupportedSource("closed-expression profiles do not accept a case manifest")
         if profile in CASE_PROFILES and cases_path is None:
             raise UnsupportedSource("selected argv profile requires a case manifest")
-        expected_suffix = ".ts" if profile == TYPESCRIPT_PROFILE else ".py"
+        expected_suffix = {TYPESCRIPT_PROFILE: ".ts", RUST_PROFILE: ".rs"}.get(profile, ".py")
         if source.suffix != expected_suffix:
             raise UnsupportedSource(f"selected profile accepts only {expected_suffix} source files")
-        raw, text = _read_source(source, python_encoding=profile != TYPESCRIPT_PROFILE)
+        raw, text = _read_source(source, python_encoding=profile not in (TYPESCRIPT_PROFILE, RUST_PROFILE))
         receipt["source_sha256"] = hashlib.sha256(raw).hexdigest()
         if profile == ARGV_PROFILE:
             from .blood_argv_emit import emit_blood_argv
@@ -328,25 +424,27 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
             emitted = emit_blood_text(text_program).encode("utf-8")
         elif profile == TYPESCRIPT_PROFILE:
             program, source_command, source_environment = _typescript_program(raw, text, receipt)
+            source_plan = InterpretedSource(source_command, source_environment)
+            emitted = emit_blood(program.expression).encode("utf-8")
+        elif profile == RUST_PROFILE:
+            program, source_plan = _rust_program(raw, rustc, rust_frontend, receipt)
             emitted = emit_blood(program.expression).encode("utf-8")
         else:
             program = parse_python(text)
-            source_command = [sys.executable, "-I", "-S", "-B", "-"]
-            source_environment = None
+            source_plan = InterpretedSource([sys.executable, "-I", "-S", "-B", "-"], runtime_environment())
             emitted = emit_blood(program.expression).encode("utf-8")
         with (output / "main.blood").open("xb") as stream:
             stream.write(emitted)
         with (output / "package.blood").open("xb") as stream:
             stream.write(MANIFEST.encode("utf-8"))
         receipt["target_source_sha256"] = hashlib.sha256(emitted).hexdigest()
-        if profile in (*CASE_PROFILES, TYPESCRIPT_PROFILE):
+        if profile in (*CASE_PROFILES, TYPESCRIPT_PROFILE, RUST_PROFILE):
             receipt["target_manifest_sha256"] = hashlib.sha256(MANIFEST.encode("utf-8")).hexdigest()
         located = shutil.which("blood") if compiler is None else str(Path(compiler).resolve())
         if profile in CASE_PROFILES:
             _compile_and_compare_cases(raw, cases, emitted, output.resolve(), located, receipt)
         else:
-            _compile_and_compare(raw, program.value, emitted, output.resolve(), located, receipt,
-                                 source_command, source_environment)
+            _compile_and_compare(raw, program.value, emitted, output.resolve(), located, receipt, source_plan)
     except FrontendUnavailable as error:
         receipt.update(status="not_run", reason=str(error))
     except UnsupportedSource as error:
@@ -371,7 +469,10 @@ def main(argv: list[str] | None = None) -> int:
     migrate_cmd.add_argument("source", type=Path)
     migrate_cmd.add_argument("--out", type=Path, required=True, help="new, nonexisting directory")
     migrate_cmd.add_argument("--blood", metavar="PATH", help=f"trusted Blood {PIN} executable; defaults to PATH")
-    migrate_cmd.add_argument("--profile", choices=(CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE), default=CLOSED_PROFILE)
+    migrate_cmd.add_argument("--profile", choices=(CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE), default=CLOSED_PROFILE)
     migrate_cmd.add_argument("--cases", type=Path, help="independent JSON case manifest (argv profiles only)")
+    migrate_cmd.add_argument("--rustc", metavar="PATH", help="trusted pinned actual rustc executable (Rust profile only)")
+    migrate_cmd.add_argument("--rust-frontend", metavar="PATH", help="trusted pinned Rust parser sidecar (Rust profile only)")
     args = parser.parse_args(argv)
-    return migrate(args.source, args.out, args.blood, profile=args.profile, cases_path=args.cases)
+    return migrate(args.source, args.out, args.blood, profile=args.profile, cases_path=args.cases,
+                   rustc=args.rustc, rust_frontend=args.rust_frontend)
