@@ -51,7 +51,7 @@ def _stream(value: object, max_expected_bytes: int) -> bytes:
 
 
 def read_case_manifest(
-    path: Path, *, validate_argv: Callable[[tuple[str, ...]], None], max_expected_bytes: int,
+    path: Path, *, validate_argv: Callable[[tuple[str, ...]], object], max_expected_bytes: int,
 ) -> tuple[bytes, tuple[Case, ...]]:
     # The selected source gate owns argv semantics; case parsing owns provenance and structure.
     fd = os.open(path, os.O_RDONLY | getattr(os, 'O_NONBLOCK', 0))

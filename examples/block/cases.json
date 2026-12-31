@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {"id": "mask-0", "argv": ["0"], "expected": {"stdout": "-1\n", "stderr": "", "exit_code": 0}},
+    {"id": "mask-4", "argv": ["4"], "expected": {"stdout": "12\n", "stderr": "", "exit_code": 0}},
+    {"id": "mask-16", "argv": ["16"], "expected": {"stdout": "1\n", "stderr": "", "exit_code": 0}},
+    {"id": "mask-21", "argv": ["21"], "expected": {"stdout": "41\n", "stderr": "", "exit_code": 0}},
+    {"id": "mask-0063", "argv": ["0063"], "expected": {"stdout": "41\n", "stderr": "", "exit_code": 0}}
+  ]
+}
