@@ -21,6 +21,7 @@ from .cases import Case, MAX_EXPECTED_BYTES, read_case_manifest
 from .evidence import Observation, Verdict, compare_observations, compare_source
 from .python_source import MAX_SOURCE_CHARS, IntProgram, UnsupportedSource, parse_python
 from .frontend import FrontendUnavailable
+from .output_publication import OutputPublication
 from .process_environment import blood_compiler_environment, runtime_environment
 from .typescript_source import PARSER_PIN, decode_parser_response, node_environment
 from .rust_source import (FRONTEND_VERSION as RUST_FRONTEND_VERSION, PARSER_VERSION as RUST_PARSER_VERSION,
@@ -157,7 +158,7 @@ def _hash_file(path: Path) -> str:
 
 
 def _export_binary(binary: Path, tested_hash: str, emitted: bytes, outdir: Path, receipt: dict,
-                   extra_exports: tuple[tuple[str, bytes], ...] = ()) -> None:
+                   publication: OutputPublication, extra_exports: tuple[tuple[str, bytes], ...] = ()) -> None:
     for name, snapshot in (("main.blood", emitted), ("package.blood", MANIFEST.encode("utf-8")),
                            *extra_exports):
         with (outdir / name).open("rb") as stream:
@@ -167,13 +168,9 @@ def _export_binary(binary: Path, tested_hash: str, emitted: bytes, outdir: Path,
     if _hash_file(binary) != tested_hash:
         receipt.update(status="failed", reason="tested binary changed during verification")
         return
-    artifact = outdir / BINARY
-    with binary.open("rb") as source_binary, artifact.open("xb") as exported:
-        shutil.copyfileobj(source_binary, exported)
-    if _hash_file(artifact) != tested_hash:
+    if not publication.prepare_binary(binary, tested_hash):
         receipt.update(status="failed", reason="exported binary differs from tested binary")
         return
-    artifact.chmod(0o700)
     receipt["binary_sha256"] = tested_hash
 
 
@@ -227,7 +224,7 @@ def _observe_source(raw: bytes, directory: Path, plan: InterpretedSource | RustN
 
 def _compile_and_compare(
     raw: bytes, expected: int, emitted: bytes, outdir: Path, executable: str | None, receipt: dict,
-    source_plan: InterpretedSource | RustNativeSource,
+    source_plan: InterpretedSource | RustNativeSource, publication: OutputPublication,
 ) -> None:
     with tempfile.TemporaryDirectory(prefix="blood-anything-") as scratch:
         working = Path(scratch)
@@ -256,7 +253,7 @@ def _compile_and_compare(
         verdict = compare_observations(source, target, expected_observation)
         receipt.update(status=verdict.status, reason=verdict.reason, mismatches=list(verdict.mismatches))
         if verdict.status == "verified":
-            _export_binary(binary, tested_hash, emitted, outdir, receipt)
+            _export_binary(binary, tested_hash, emitted, outdir, receipt, publication)
 
 
 def _source_record(case: Case, source: Observation, verdict: Verdict) -> dict:
@@ -273,7 +270,7 @@ def _collect_mismatches(records: list[dict]) -> list[str]:
 
 def _compile_and_compare_cases(
     raw: bytes, cases: tuple[Case, ...], emitted: bytes, outdir: Path, executable: str | None, receipt: dict,
-    source_plan: InterpretedSource, extra_exports: tuple[tuple[str, bytes], ...] = (),
+    source_plan: InterpretedSource, publication: OutputPublication, extra_exports: tuple[tuple[str, bytes], ...] = (),
 ) -> None:
     with tempfile.TemporaryDirectory(prefix="blood-anything-") as scratch:
         root = Path(scratch)
@@ -325,7 +322,7 @@ def _compile_and_compare_cases(
             receipt.update(status="not_run", reason="at least one native observation unavailable")
         else:
             receipt.update(status="verified", reason=f"both processes matched all {len(cases)} expected cases")
-            _export_binary(binary, tested_hash, emitted, outdir, receipt, extra_exports)
+            _export_binary(binary, tested_hash, emitted, outdir, receipt, publication, extra_exports)
 
 
 def _typescript_program(raw: bytes, text: str, receipt: dict) -> tuple[IntProgram, list[str], dict[str, str]]:
@@ -392,6 +389,15 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
     except OSError as error:
         print(f"Output must be a new directory under an existing parent: {error.strerror}", file=sys.stderr)
         return 2
+    with OutputPublication(output.resolve(), BINARY) as publication:
+        return _migrate_owned_output(source, output, compiler, publication, profile=profile, cases_path=cases_path,
+                                     rustc=rustc, rust_frontend=rust_frontend, arg_count=arg_count,
+                                     max_arg_value=max_arg_value, function=function)
+
+
+def _migrate_owned_output(source: Path, output: Path, compiler: str | None, publication: OutputPublication, *,
+                          profile: str, cases_path: Path | None, rustc: str | None, rust_frontend: str | None,
+                          arg_count: int | None, max_arg_value: int | None, function: str | None) -> int:
     receipt = {
         "schema_version": 2 if profile in CASE_PROFILES else 1, "profile": profile,
         "status": "not_run", "reason": "not started", "source_executed": False,
@@ -655,19 +661,17 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
             if profile not in FUNCTION_PROFILES:
                 source_plan = InterpretedSource([sys.executable, "-I", "-S", "-B", "-"], runtime_environment())
             _compile_and_compare_cases(observed_raw, cases, emitted, output.resolve(), located, receipt,
-                                       source_plan, extra_exports)
+                                       source_plan, publication, extra_exports)
         else:
-            _compile_and_compare(raw, program.value, emitted, output.resolve(), located, receipt, source_plan)
+            _compile_and_compare(raw, program.value, emitted, output.resolve(), located, receipt, source_plan, publication)
     except FrontendUnavailable as error:
         receipt.update(status="not_run", reason=str(error))
     except UnsupportedSource as error:
         receipt.update(status="unsupported", reason=str(error))
     except OSError as error:
         receipt.update(status="failed", reason=f"I/O error: {error.strerror}")
-    data = json.dumps(receipt, sort_keys=True, indent=2) + "\n"
     try:
-        with (output / "receipt.json").open("x", encoding="utf-8") as stream:
-            stream.write(data)
+        publication.publish_receipt(receipt)
     except OSError as error:
         print(f"Cannot write migration receipt: {error.strerror}", file=sys.stderr)
         return 1
