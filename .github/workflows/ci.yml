@@ -195,6 +195,12 @@ jobs:
               "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_domain_and_historical_verifier_identity",
               "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_frozen_metadata_scripts_and_raw_evidence_unchanged",
               "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_public_summary_refuses_tampered_fresh_observations_even_under_optimization",
+              # Strict, single-snapshot timing evidence validation.
+              "test_strict_timing_snapshot.StrictTimingSnapshotTests.test_booleans_cannot_satisfy_numeric_observations",
+              "test_strict_timing_snapshot.StrictTimingSnapshotTests.test_exact_schema_schedule_and_aggregate_rejections",
+              "test_strict_timing_snapshot.StrictTimingSnapshotTests.test_intact_archived_and_fresh_structural_summaries",
+              "test_strict_timing_snapshot.StrictTimingSnapshotTests.test_one_capture_used_after_input_file_changes",
+              "test_strict_timing_snapshot.StrictTimingSnapshotTests.test_strict_file_boundary_and_missing_inputs",
               # Reused admission proof must preserve all transport checks.
               "test_admitted_argv.AdmittedArgvTests.test_even_last_case_must_pass_transport_before_any_execution",
               "test_admitted_argv.AdmittedArgvTests.test_graph_proofs_do_not_scale_with_case_count",
@@ -576,6 +582,12 @@ jobs:
               "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_domain_and_historical_verifier_identity",
               "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_frozen_metadata_scripts_and_raw_evidence_unchanged",
               "test_timing_summary_integrity.TimingSummaryIntegrityTests.test_public_summary_refuses_tampered_fresh_observations_even_under_optimization",
+              # Strict, single-snapshot timing evidence validation.
+              "test_strict_timing_snapshot.StrictTimingSnapshotTests.test_booleans_cannot_satisfy_numeric_observations",
+              "test_strict_timing_snapshot.StrictTimingSnapshotTests.test_exact_schema_schedule_and_aggregate_rejections",
+              "test_strict_timing_snapshot.StrictTimingSnapshotTests.test_intact_archived_and_fresh_structural_summaries",
+              "test_strict_timing_snapshot.StrictTimingSnapshotTests.test_one_capture_used_after_input_file_changes",
+              "test_strict_timing_snapshot.StrictTimingSnapshotTests.test_strict_file_boundary_and_missing_inputs",
               # Reused admission proof must preserve all transport checks.
               "test_admitted_argv.AdmittedArgvTests.test_even_last_case_must_pass_transport_before_any_execution",
               "test_admitted_argv.AdmittedArgvTests.test_graph_proofs_do_not_scale_with_case_count",
