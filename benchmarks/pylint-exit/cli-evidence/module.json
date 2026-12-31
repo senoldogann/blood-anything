@@ -1,0 +1,487 @@
+{
+  "analysis_projection_separator": "LF",
+  "analysis_projection_sha256": "4bcc37f76ee62ebff7ca0930e59e3e4338a520b530f3df5fd9b464eee6b6464a",
+  "execution_snapshot": "original",
+  "owner": "exit_code_list",
+  "parser_blueprint": "parse_args",
+  "root": "main",
+  "schema_version": 1,
+  "source_executed": false,
+  "source_sha256": "0ca1cbd0fd287a5cc93f425835f02e70e2dd10c2d3a200e96f8d9986587e8d71",
+  "spans": [
+    {
+      "byte_end": 24,
+      "byte_start": 0,
+      "dependencies": [],
+      "end_line": 1,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "864fc39c9e910f254f45866525058a0fbc4eaa269507eeb143f32e0855dd8b0a",
+      "start_line": 1
+    },
+    {
+      "byte_end": 62,
+      "byte_start": 24,
+      "dependencies": [],
+      "end_line": 2,
+      "kind": "future_import",
+      "names": [
+        "print_function"
+      ],
+      "reason": "redundant Python 3 print_function directive",
+      "selected": false,
+      "sha256": "6aaa8afb353e117d59b089b15bc77d8415161b3d9f2a80973d4e3cc9dba95e8a",
+      "start_line": 2
+    },
+    {
+      "byte_end": 63,
+      "byte_start": 62,
+      "dependencies": [],
+      "end_line": 3,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "start_line": 3
+    },
+    {
+      "byte_end": 79,
+      "byte_start": 63,
+      "dependencies": [],
+      "end_line": 4,
+      "kind": "stdlib_import",
+      "names": [
+        "argparse"
+      ],
+      "reason": "reviewed standard-library import",
+      "selected": true,
+      "sha256": "b53e5a5286172fb0a4772843ba3ed62331687bcb9939ec9c49e9066d4ee4272d",
+      "start_line": 4
+    },
+    {
+      "byte_end": 90,
+      "byte_start": 79,
+      "dependencies": [],
+      "end_line": 5,
+      "kind": "stdlib_import",
+      "names": [
+        "sys"
+      ],
+      "reason": "reviewed standard-library import",
+      "selected": true,
+      "sha256": "c517577851c489e45abae2591256c40404a05c6d19cd4d5ae7fd22b0084cec6c",
+      "start_line": 5
+    },
+    {
+      "byte_end": 113,
+      "byte_start": 90,
+      "dependencies": [],
+      "end_line": 7,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "cba7021fd1caca71eac1ff3e21620afafa70e801c8e70fb4e76edb39eb23e21a",
+      "start_line": 6
+    },
+    {
+      "byte_end": 145,
+      "byte_start": 113,
+      "dependencies": [],
+      "end_line": 8,
+      "kind": "literal_metadata",
+      "names": [
+        "version",
+        "__version__"
+      ],
+      "reason": "inert unreferenced literal metadata",
+      "selected": false,
+      "sha256": "7ed37e78dcd6ed4c6c647deb8afa7cabdad9300ecfcf66c0110d09626ddff989",
+      "start_line": 8
+    },
+    {
+      "byte_end": 171,
+      "byte_start": 145,
+      "dependencies": [],
+      "end_line": 9,
+      "kind": "literal_metadata",
+      "names": [
+        "__title__"
+      ],
+      "reason": "inert unreferenced literal metadata",
+      "selected": false,
+      "sha256": "f7c47a3bf00607b380f76f6ced661178c90f1b3f4f9831f97c43c3074851b684",
+      "start_line": 9
+    },
+    {
+      "byte_end": 238,
+      "byte_start": 171,
+      "dependencies": [],
+      "end_line": 10,
+      "kind": "literal_metadata",
+      "names": [
+        "__summary__"
+      ],
+      "reason": "inert unreferenced literal metadata",
+      "selected": false,
+      "sha256": "f25ee13121248c58cceb3873a68069637cc358ae72b1fd0b97d3764a44944495",
+      "start_line": 10
+    },
+    {
+      "byte_end": 293,
+      "byte_start": 238,
+      "dependencies": [],
+      "end_line": 11,
+      "kind": "literal_metadata",
+      "names": [
+        "__uri__"
+      ],
+      "reason": "inert unreferenced literal metadata",
+      "selected": false,
+      "sha256": "95faedcb67edae026aad4b5666961478cd18f6271e299fbc21e6916fbd04bb2b",
+      "start_line": 11
+    },
+    {
+      "byte_end": 385,
+      "byte_start": 293,
+      "dependencies": [],
+      "end_line": 14,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "cc7fd25248a3a47f2da5def7b9b2d84f627f0f4d7c9942bb16f3b54a1f753d8f",
+      "start_line": 12
+    },
+    {
+      "byte_end": 628,
+      "byte_start": 385,
+      "dependencies": [],
+      "end_line": 22,
+      "kind": "literal_owner",
+      "names": [
+        "exit_code_list"
+      ],
+      "reason": "unique literal owner initializer",
+      "selected": true,
+      "sha256": "de6d2a38b42c39f85026915d6e19a642617432c0362e1a75f0381d5678e50baa",
+      "start_line": 15
+    },
+    {
+      "byte_end": 630,
+      "byte_start": 628,
+      "dependencies": [],
+      "end_line": 24,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 23
+    },
+    {
+      "byte_end": 1155,
+      "byte_start": 630,
+      "dependencies": [
+        "exit_code_list",
+        "format",
+        "int",
+        "zip"
+      ],
+      "end_line": 43,
+      "kind": "function",
+      "names": [
+        "decode"
+      ],
+      "reason": "reachable CLI dependency",
+      "selected": true,
+      "sha256": "8f16e76a713de2b8f459cc4212759c90305a9cda55aa8c728ae1a15ba75f3140",
+      "start_line": 25
+    },
+    {
+      "byte_end": 1157,
+      "byte_start": 1155,
+      "dependencies": [],
+      "end_line": 45,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 44
+    },
+    {
+      "byte_end": 1650,
+      "byte_start": 1157,
+      "dependencies": [
+        "decode"
+      ],
+      "end_line": 64,
+      "kind": "function",
+      "names": [
+        "get_messages"
+      ],
+      "reason": "reachable CLI dependency",
+      "selected": true,
+      "sha256": "5a48ddea68b0debc14992e092b988a93ed1b22252467b67b86f3a9e17628a2c6",
+      "start_line": 46
+    },
+    {
+      "byte_end": 1652,
+      "byte_start": 1650,
+      "dependencies": [],
+      "end_line": 66,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 65
+    },
+    {
+      "byte_end": 2199,
+      "byte_start": 1652,
+      "dependencies": [
+        "decode",
+        "max"
+      ],
+      "end_line": 91,
+      "kind": "function",
+      "names": [
+        "get_exit_code"
+      ],
+      "reason": "reachable CLI dependency",
+      "selected": true,
+      "sha256": "8d84d556ba6717dad178a5ea9a7c5c2b4099cf530b28e51c54deb77d2fcee811",
+      "start_line": 67
+    },
+    {
+      "byte_end": 2201,
+      "byte_start": 2199,
+      "dependencies": [],
+      "end_line": 93,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 92
+    },
+    {
+      "byte_end": 2597,
+      "byte_start": 2201,
+      "dependencies": [
+        "decode",
+        "print"
+      ],
+      "end_line": 107,
+      "kind": "function",
+      "names": [
+        "show_workings"
+      ],
+      "reason": "unreachable body, inert function definition",
+      "selected": false,
+      "sha256": "7752418a19c9cefe8ba50a6c8e54f542593bae52d75c0c21116066e9df113ad1",
+      "start_line": 94
+    },
+    {
+      "byte_end": 2599,
+      "byte_start": 2597,
+      "dependencies": [],
+      "end_line": 109,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 108
+    },
+    {
+      "byte_end": 3826,
+      "byte_start": 2599,
+      "dependencies": [
+        "get_exit_code",
+        "get_messages",
+        "print"
+      ],
+      "end_line": 158,
+      "kind": "function",
+      "names": [
+        "handle_exit_code"
+      ],
+      "reason": "reachable CLI dependency",
+      "selected": true,
+      "sha256": "1da5d0e95fbe6ec5a8fee39d11219905229de37ea362e3567ea5d7ab1831c8b0",
+      "start_line": 110
+    },
+    {
+      "byte_end": 3828,
+      "byte_start": 3826,
+      "dependencies": [],
+      "end_line": 160,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 159
+    },
+    {
+      "byte_end": 3901,
+      "byte_start": 3828,
+      "dependencies": [],
+      "end_line": 164,
+      "kind": "function",
+      "names": [
+        "test"
+      ],
+      "reason": "unreachable body, inert function definition",
+      "selected": false,
+      "sha256": "6f87a7c6865a9e260d212b7934462c5ce8953b581718c1fa66243e6c0191e9e8",
+      "start_line": 161
+    },
+    {
+      "byte_end": 3903,
+      "byte_start": 3901,
+      "dependencies": [],
+      "end_line": 166,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 165
+    },
+    {
+      "byte_end": 4712,
+      "byte_start": 3903,
+      "dependencies": [
+        "argparse",
+        "int"
+      ],
+      "end_line": 186,
+      "kind": "function",
+      "names": [
+        "parse_args"
+      ],
+      "reason": "reachable CLI dependency",
+      "selected": true,
+      "sha256": "ba3717bbef40e4f3645107b30625de038a665a263ab625dcc263f07b78afd414",
+      "start_line": 167
+    },
+    {
+      "byte_end": 4714,
+      "byte_start": 4712,
+      "dependencies": [],
+      "end_line": 188,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 187
+    },
+    {
+      "byte_end": 5735,
+      "byte_start": 4714,
+      "dependencies": [
+        "exit_code_list"
+      ],
+      "end_line": 225,
+      "kind": "function",
+      "names": [
+        "apply_enforcement_setting"
+      ],
+      "reason": "reachable CLI dependency",
+      "selected": true,
+      "sha256": "282d5234fea07feda3d9aa442084e2ad477aedaf39a50243b1d6c8c2a71dd56c",
+      "start_line": 189
+    },
+    {
+      "byte_end": 5737,
+      "byte_start": 5735,
+      "dependencies": [],
+      "end_line": 227,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 226
+    },
+    {
+      "byte_end": 7264,
+      "byte_start": 5737,
+      "dependencies": [
+        "apply_enforcement_setting"
+      ],
+      "end_line": 282,
+      "kind": "function",
+      "names": [
+        "handle_cli_flags"
+      ],
+      "reason": "reachable CLI dependency",
+      "selected": true,
+      "sha256": "bb5bc3b8f75b892f887079d7e8eeaf09b018ac672e5b2268e2292a6076a473e9",
+      "start_line": 228
+    },
+    {
+      "byte_end": 7266,
+      "byte_start": 7264,
+      "dependencies": [],
+      "end_line": 284,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 283
+    },
+    {
+      "byte_end": 7409,
+      "byte_start": 7266,
+      "dependencies": [
+        "handle_cli_flags",
+        "handle_exit_code",
+        "parse_args",
+        "sys"
+      ],
+      "end_line": 289,
+      "kind": "function",
+      "names": [
+        "main"
+      ],
+      "reason": "reachable CLI root",
+      "selected": true,
+      "sha256": "2917a7353c64510fb0c975d775075bef5f82afcc6b56dfbe56b59f3e7f6e3b5c",
+      "start_line": 285
+    },
+    {
+      "byte_end": 7411,
+      "byte_start": 7409,
+      "dependencies": [],
+      "end_line": 291,
+      "kind": "trivia",
+      "names": [],
+      "reason": "outside AST declaration",
+      "selected": false,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
+      "start_line": 290
+    },
+    {
+      "byte_end": 7449,
+      "byte_start": 7411,
+      "dependencies": [],
+      "end_line": 293,
+      "kind": "main_guard",
+      "names": [],
+      "reason": "exact original CLI entry guard",
+      "selected": true,
+      "sha256": "e4cbd39e1b29ec6682215729d5320a700234cabbeaa7774cdac2e131f7d69414",
+      "start_line": 292
+    }
+  ]
+}

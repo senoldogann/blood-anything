@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "argv": [
+        "0"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "No fatal messages detected.  Exiting gracefully...\n"
+      },
+      "id": "flags-00-mask-00"
+    },
+    {
+      "argv": [
+        "2"
+      ],
+      "expected": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "The following messages were raised:\n\n  - error message issued\n\nNo fatal messages detected.  Exiting gracefully...\n"
+      },
+      "id": "flags-00-mask-02"
+    },
+    {
+      "argv": [
+        "-efail",
+        "2"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "stderr": "",
+        "stdout": "The following messages were raised:\n\n  - error message issued\n\nFatal messages detected.  Failing...\n"
+      },
+      "id": "alias-order-duplicate-00"
+    },
+    {
+      "argv": [
+        "-cfail",
+        "-rfail",
+        "-wfail",
+        "-efail",
+        "63"
+      ],
+      "expected": {
+        "exit_code": 1,
+        "stderr": "",
+        "stdout": "The following messages were raised:\n\n  - fatal message issued\n  - error message issued\n  - warning message issued\n  - refactor message issued\n  - convention message issued\n  - usage error\n\nFatal messages detected.  Failing...\n"
+      },
+      "id": "alias-order-duplicate-04"
+    }
+  ],
+  "schema_version": 1
+}

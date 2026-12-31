@@ -87,6 +87,20 @@ compares completed stdout and exit behavior with actual admitted source
 execution. Invalid-domain parser diagnostics, arbitrary argparse behavior,
 mutable object identity and unknown effects remain outside the contract.
 
+## Whole-original bounded CLI
+
+The [whole-original CLI profile](WHOLE_CLI_PROFILE.md) inventories all
+physical original-source bytes, permits only reviewed inert initialization
+and compile-only diagnostic checks, and independently proves the exact
+reachable argument schema and stateful CLI dependency closure. The selected
+declaration projection is an analysis artifact, not source execution input.
+The observer runs the exact full admitted original snapshot for every
+declared case; ordinary module initialization and completed process effects
+are observed. Unreachable function bodies are not lowered as a package API.
+Receipts separately bind original and projection digests, static module
+inventory, actual per-case observations and native artifact. This is not
+arbitrary original source execution or a whole-project proof.
+
 ## Stages
 
 1. **Admit, without executing.** Read bounded source and parse it with the source-language adapter. Identify the whole program's entry point, literals, operators and effects. Return typed, source-located blockers rather than skipping unknown nodes.

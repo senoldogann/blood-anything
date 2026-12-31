@@ -1,0 +1,65 @@
+{
+  "alias_order_duplicate_spelling": 18,
+  "analysis_projection_sha256": "4bcc37f76ee62ebff7ca0930e59e3e4338a520b530f3df5fd9b464eee6b6464a",
+  "binary_sha256": "b506b356536db28c75e71aa3378dd2885b078569094a988db375561ff38ebd9c",
+  "canonical": 1024,
+  "compiler_version": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+  "declared": 4,
+  "domain": {
+    "flags": [
+      {
+        "aliases": [
+          "-efail",
+          "--error-fail"
+        ],
+        "dest": "error_fail",
+        "help": "Fail on issued error messages"
+      },
+      {
+        "aliases": [
+          "-wfail",
+          "--warn-fail"
+        ],
+        "dest": "warn_fail",
+        "help": "fail on issued warnings messages"
+      },
+      {
+        "aliases": [
+          "-rfail",
+          "--refactor-fail"
+        ],
+        "dest": "refactor_fail",
+        "help": "fail on issued refactor messages"
+      },
+      {
+        "aliases": [
+          "-cfail",
+          "--convention-fail"
+        ],
+        "dest": "convention_fail",
+        "help": "fail on issued convention messages"
+      }
+    ],
+    "max_tokens": 16,
+    "positionals": [
+      [
+        0,
+        63
+      ]
+    ]
+  },
+  "gold_sha256": {
+    "cli-canonical-1024.jsonl": "2baf3509568da590f9b7e49419efe148cb2c52d41baa06b3de728045ecf96853",
+    "cli-extra-18.jsonl": "aa28fdf3b5fd2e133a158640a22e8558f722325bcc64997edb4f6b8c97693d61"
+  },
+  "license_sha256": "8180820a55420f040fa2524461cc9f7b816f23683514b808e08c0f50dfd8d487",
+  "matched": 1042,
+  "module_inventory_sha256": "41af881d2f86a5f194e2f00861535d507e9846c73cb929f77eb5a3cf6d7c7812",
+  "native_only_refusals": 20,
+  "performance_claim": false,
+  "profile": "python/argparse-whole-cli/v1",
+  "runtime_isolation_verified": false,
+  "source_execution": "exact-original-file-valid-domain",
+  "source_sha256": "0ca1cbd0fd287a5cc93f425835f02e70e2dd10c2d3a200e96f8d9986587e8d71",
+  "undeclared": 1038
+}

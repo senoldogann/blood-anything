@@ -1,0 +1,20 @@
+{"argv":[],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["-efail"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["64"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["-1"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["+0"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["00000"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":[" 0"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["0 "],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["\u0660"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":[""],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["0","1"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["0","--"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["0","--error"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["0","--warn-fai"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["0","-efailwfail"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["0","--error-fail=true"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["0","--unknown"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["0","-h"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["0","--help"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}
+{"argv":["0","-efail","-efail","-efail","-efail","-efail","-efail","-efail","-efail","-efail","-efail","-efail","-efail","-efail","-efail","-efail","-efail"],"native":{"exit_code":126,"stderr":"outside declared argparse transport\n","stdout":""},"source_executed":false}

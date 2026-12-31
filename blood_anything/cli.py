@@ -42,12 +42,13 @@ DATA_PROFILE = "python/bounded-data-function/v1"
 CLOSURE_PROFILE = "python/declared-function-closure/v1"
 STATE_PROFILE = "python/owned-state-cli/v1"
 SCHEMA_PROFILE = "python/argparse-state-cli/v1"
+WHOLE_SCHEMA_PROFILE = "python/argparse-whole-cli/v1"
 FUNCTION_PROFILES = (DATA_PROFILE, CLOSURE_PROFILE)
-CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE, BLOCK_PROFILE, STATE_PROFILE, SCHEMA_PROFILE,
+CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE, BLOCK_PROFILE, STATE_PROFILE, SCHEMA_PROFILE, WHOLE_SCHEMA_PROFILE,
                  *FUNCTION_PROFILES)
-DOMAIN_PROFILES = (BLOCK_PROFILE, STATE_PROFILE, SCHEMA_PROFILE, *FUNCTION_PROFILES)
+DOMAIN_PROFILES = (BLOCK_PROFILE, STATE_PROFILE, SCHEMA_PROFILE, WHOLE_SCHEMA_PROFILE, *FUNCTION_PROFILES)
 PROFILES = (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE,
-            BLOCK_PROFILE, STATE_PROFILE, SCHEMA_PROFILE, *FUNCTION_PROFILES)
+            BLOCK_PROFILE, STATE_PROFILE, SCHEMA_PROFILE, WHOLE_SCHEMA_PROFILE, *FUNCTION_PROFILES)
 
 
 @dataclass(frozen=True, slots=True)
@@ -297,6 +298,10 @@ def _compile_and_compare_cases(
         if any(verdict.status != "verified" for verdict in source_verdicts):
             receipt.update(status="not_run", reason="at least one source observation unavailable")
             return
+        if receipt["profile"] == WHOLE_SCHEMA_PROFILE:
+            # All exact-original source cases reached their expected completed
+            # observations, including original module initialization.
+            receipt["module_initialized"] = True
         build_dir = root / "build"
         build_dir.mkdir()
         binary = _build_target(emitted, build_dir, executable, receipt)
@@ -399,6 +404,9 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
         # Only the selected declaration snapshot may later be executed.
         receipt["module_initialized"] = False
         receipt["observation"] = "declared-function-closure-result/v1"
+    if profile == WHOLE_SCHEMA_PROFILE:
+        receipt["module_initialized"] = False
+        receipt["observation"] = "argparse-whole-cli-process/v1"
     if profile in CASE_PROFILES:
         del receipt["case"]
         receipt["cases"] = []
@@ -425,6 +433,9 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
         max_raw = MAX_RAW
         if profile == CLOSURE_PROFILE:
             from .python_closure import MAX_BYTES
+            max_raw = MAX_BYTES
+        elif profile == WHOLE_SCHEMA_PROFILE:
+            from .python_whole_schema import MAX_BYTES
             max_raw = MAX_BYTES
         raw, text = _read_source(source, python_encoding=profile not in (TYPESCRIPT_PROFILE, RUST_PROFILE),
                                  max_raw=max_raw)
@@ -515,7 +526,7 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
                 "max_output_bytes": certificate.max_output_bytes,
             }
             emitted = emit_blood_state(state_program, domains).encode("utf-8")
-        elif profile == SCHEMA_PROFILE:
+        elif profile in (SCHEMA_PROFILE, WHOLE_SCHEMA_PROFILE):
             from .blood_schema_emit import emit_blood_schema
             from .cli_schema import parse_schema_args, schema_domains, schema_record
             from .data_ir import MAX_OUTPUT_BYTES, check_schema_cli
@@ -528,14 +539,33 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
                 raise UnsupportedSource("invalid argparse positional argument domain")
             assert cases_path is not None
             domains = ((0, max_arg_value),) * arg_count
-            schema_program, schema = parse_python_schema_state(text, domains)
+            if profile == WHOLE_SCHEMA_PROFILE:
+                from .python_whole_schema import parse_whole_schema
+                from .whole_schema_proof import verify_whole_schema
+
+                whole = parse_whole_schema(raw, domains)
+                inventory = whole.manifest()
+                projection = whole.module.analysis_projection
+                admitted = verify_whole_schema(raw, projection, inventory, domains)
+                if admitted != (whole.program, whole.schema):
+                    raise UnsupportedSource("independent whole-module proof disagrees with primary lowering")
+                module_manifest = (json.dumps(inventory, indent=2, sort_keys=True) + "\n").encode("utf-8")
+                extra_exports = (("module.json", module_manifest),)
+                receipt["analysis_projection_sha256"] = hashlib.sha256(projection).hexdigest()
+                receipt["module_inventory_sha256"] = hashlib.sha256(module_manifest).hexdigest()
+                receipt["source_executed_scope"] = "exact-original-file-valid-domain"
+                # Projection is proof evidence only, not executable source.
+                schema_program, schema = whole.program, whole.schema
+            else:
+                schema_program, schema = parse_python_schema_state(text, domains)
             internal_domains = schema_domains(schema, domains)
             certificate = check_schema_cli(schema_program, internal_domains)
             manifest_bytes, cases = read_case_manifest(
                 cases_path, validate_argv=partial(parse_schema_args, schema, domains),
                 max_expected_bytes=MAX_OUTPUT_BYTES,
             )
-            receipt["observation"] = "argparse-state-cli-process/v1"
+            if profile == SCHEMA_PROFILE:
+                receipt["observation"] = "argparse-state-cli-process/v1"
             receipt["cli_schema"] = schema_record(schema)
             receipt["cases_manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
             receipt["case_count"] = len(cases)
