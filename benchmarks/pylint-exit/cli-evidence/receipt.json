@@ -1,0 +1,113 @@
+{
+  "analysis_projection_sha256": "4bcc37f76ee62ebff7ca0930e59e3e4338a520b530f3df5fd9b464eee6b6464a",
+  "binary_sha256": "b506b356536db28c75e71aa3378dd2885b078569094a988db375561ff38ebd9c",
+  "case_count": 4,
+  "cases": [
+    {
+      "id": "flags-00-mask-00",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "flags-00-mask-02",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "alias-order-duplicate-00",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "alias-order-duplicate-04",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    }
+  ],
+  "cases_manifest_sha256": "b9b96b909aaaa160eebcfbc340a99de918f31a3c4a7ec9cdd74f1b4a64dddf29",
+  "cli_schema": {
+    "duplicate_flags": "idempotent",
+    "flags": [
+      {
+        "aliases": [
+          "-efail",
+          "--error-fail"
+        ],
+        "dest": "error_fail",
+        "help": "Fail on issued error messages"
+      },
+      {
+        "aliases": [
+          "-wfail",
+          "--warn-fail"
+        ],
+        "dest": "warn_fail",
+        "help": "fail on issued warnings messages"
+      },
+      {
+        "aliases": [
+          "-rfail",
+          "--refactor-fail"
+        ],
+        "dest": "refactor_fail",
+        "help": "fail on issued refactor messages"
+      },
+      {
+        "aliases": [
+          "-cfail",
+          "--convention-fail"
+        ],
+        "dest": "convention_fail",
+        "help": "fail on issued convention messages"
+      }
+    ],
+    "max_tokens": 16,
+    "option_matching": "exact",
+    "positionals": [
+      {
+        "help": "pylint return code",
+        "metavar": "PYLINTRC",
+        "name": "pylint_exit_code"
+      }
+    ],
+    "schema_version": 1
+  },
+  "compiler_version": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+  "mismatches": [],
+  "module_initialized": true,
+  "module_inventory_sha256": "41af881d2f86a5f194e2f00861535d507e9846c73cb929f77eb5a3cf6d7c7812",
+  "native_executed": true,
+  "observation": "argparse-whole-cli-process/v1",
+  "profile": "python/argparse-whole-cli/v1",
+  "reason": "both processes matched all 4 expected cases",
+  "runtime_isolation_verified": false,
+  "schema_version": 2,
+  "source_executed": true,
+  "source_executed_scope": "exact-original-file-valid-domain",
+  "source_sha256": "0ca1cbd0fd287a5cc93f425835f02e70e2dd10c2d3a200e96f8d9986587e8d71",
+  "static_bounds": {
+    "arg_count": 1,
+    "flag_count": 4,
+    "max_arg_value": 63,
+    "max_output_bytes": 510,
+    "max_result_cells": 513,
+    "max_tokens": 16,
+    "max_work": 44287
+  },
+  "status": "verified",
+  "target_compiled": true,
+  "target_manifest_sha256": "21e3d18b0585c61c61ae0e05d059677c60c79d310cdda09e6bef398e0918ae79",
+  "target_source_sha256": "993ef6753a93424e18706f5fcaf265355a649581ae1e52e2af5fe9b5569a683e"
+}

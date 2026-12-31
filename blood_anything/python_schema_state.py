@@ -383,13 +383,27 @@ class _SchemaStateLower(_StateLower):
         return Program(tuple(self.functions),index)
 
 
-def parse_python_schema_state(source,positional_domains):
-    owner,initial,kind,declarations,root,options,blueprint,schema=_module(source)
+def lower_verified_schema_module(owner,initial,owner_kind,declarations,root,options,blueprint,schema,positional_domains):
+    """Lower declared reachable ASTs after a source inventory gate.
+
+    This internal semantic step never claims that omitted module declarations
+    are inert or unreachable. Its caller owns exact whole-source/projection
+    provenance, initialization policy and admission of the original snapshot.
+    The existing state/type/effect checker independently checks every selected
+    function and its complete direct dependency closure.
+    """
     internal=schema_domains(schema,positional_domains)
-    # Namespace blueprint is a checked boundary, not a pure IR function or
-    # a dynamically dispatched call. All other declarations must be reachable.
+    require(root in declarations and blueprint in declarations and root!=blueprint,
+            "incomplete selected CLI declarations")
+    require(type(owner_kind) is VectorT and _immutable(owner_kind.item),"owner rows must be immutable")
     functions={name:fn for name,fn in declarations.items() if name!=blueprint}
-    lower=_SchemaStateLower(functions,owner,kind,root,blueprint,schema)
+    lower=_SchemaStateLower(functions,owner,owner_kind,root,blueprint,schema)
     program=lower.entry(initial,options,internal)
     check_schema_cli(program,internal)
+    return program
+
+
+def parse_python_schema_state(source,positional_domains):
+    owner,initial,kind,declarations,root,options,blueprint,schema=_module(source)
+    program=lower_verified_schema_module(owner,initial,kind,declarations,root,options,blueprint,schema,positional_domains)
     return program,schema

@@ -1,9 +1,107 @@
-# Pylint-exit selected function closure benchmark
+# Pylint-exit: original valid-domain CLI and selected function evidence
+
+Two distinct automatic migration milestones use the same pinned upstream
+file and MIT notice. The newer whole-original CLI result tests actual
+module initialization and the complete admitted command path over a
+finite integer/flag domain. The older selected-function result remains
+separately archived, with its narrower scope.
+
+## Whole original valid-domain CLI
+
+The [whole-original CLI profile](../../docs/WHOLE_CLI_PROFILE.md) admits the
+complete original 7,449-byte file, including inert metadata, reviewed
+stdlib initialization, all function declarations and the exact main guard.
+The static inventory covers all 34 original physical spans, including the
+19 top-level declarations. Eight function bodies are reachable, while
+`show_workings` and `test` are inactive declarations, not lowered API
+functions. Both the primary and an independent checker verify initialization,
+the exact selected declaration spans, dependencies, schema, typed state and
+bounded process output. The entire original must compile without diagnostics.
+
+The independent gold is a table/subset-derived oracle for all 64 possible
+masks and every one of the 16 combinations of the four declared flags. It
+models flag-driven severity changes and ordered messages, preserving exact
+spaces, blank lines, stderr and process exit. Eighteen additional distinct
+argv spellings exercise exact aliases, ordering, duplicate flags and bounded
+decimal spelling. The gold never enters code generation.
+
+| Frozen input | SHA-256 |
+| --- | --- |
+| [Canonical 1,024 expected observations](cli-canonical-1024.jsonl) | `2baf3509568da590f9b7e49419efe148cb2c52d41baa06b3de728045ecf96853` |
+| [Additional 18 expected observations](cli-extra-18.jsonl) | `aa28fdf3b5fd2e133a158640a22e8558f722325bcc64997edb4f6b8c97693d61` |
+
+Actual CPython and pinned Blood 0.0.28 matched **1,042/1,042** independently
+expected completed-process outcomes: four named seed cases entered migration,
+then 1,038 further observations checked the exported native executable.
+The source observation uses the exact original byte snapshot, not the
+6,611-byte analysis projection. The separate independent acceptance test
+observes the pinned complete original file from a private working directory.
+Exact target-only refusals for 20 outside-domain transport examples were
+checked (status 126); the original was not executed on those invalid inputs.
+
+| Artifact identifier | SHA-256 |
+| --- | --- |
+| Original source | `0ca1cbd0fd287a5cc93f425835f02e70e2dd10c2d3a200e96f8d9986587e8d71` |
+| Original-byte inventory | `41af881d2f86a5f194e2f00861535d507e9846c73cb929f77eb5a3cf6d7c7812` |
+| Analysis projection (not executed) | `4bcc37f76ee62ebff7ca0930e59e3e4338a520b530f3df5fd9b464eee6b6464a` |
+| Generated Blood source | `993ef6753a93424e18706f5fcaf265355a649581ae1e52e2af5fe9b5569a683e` |
+| Tested native binary (not distributed) | `b506b356536db28c75e71aa3378dd2885b078569094a988db375561ff38ebd9c` |
+
+This is valid-domain complete CLI comparison, not equivalent argparse
+help/errors, full package migration, arbitrary input behavior, all library
+functions or target-only sandbox verification. No timing comparison was
+performed. Keep the upstream MIT notice with derivatives.
+
+### Inspect and reproduce the whole-CLI result
+
+The [data-only whole-CLI archive](cli-evidence/manifest.sha256) identifies
+six payload files; the manifest's own SHA-256 is
+`8e2224e900e642de8fe9f071ebdf575942023c0ff2677175f445da649bcffd43`.
+It includes the original static module inventory, actual migration receipt,
+four-case seed, 1,042 expected/source/native observations, 20 native-only
+refusals and summary. The archived binary hash identifies the tested artifact;
+no executable, executable projection or duplicate original file is included.
+
+Check the archived records without running either program:
+
+```sh
+python3 -m unittest discover -s tests -p test_pylint_exit_cli_archive.py -v
+```
+
+For the exact reviewed original only, configure the
+[pinned trusted compiler](../../docs/TOOLCHAIN.md), then reproduce the
+four-seed migration from the repository root:
+
+```sh
+work="$(mktemp -d)"
+python3 -m blood_anything migrate benchmarks/pylint-exit/pylint_exit.py \
+  --profile python/argparse-whole-cli/v1 --arg-count 1 --max-arg-value 63 \
+  --cases benchmarks/pylint-exit/cli-evidence/seed.json \
+  --out "$work/native" --blood "$BLOOD_ROOT/blood"
+```
+
+The [independent acceptance test](../../tests/test_pylint_exit_cli_native.py)
+checks the exact source/license pins, dual static proof, original input
+and projection bytes before observation, all 1,042 frozen original/native
+outcomes and the native-only refusals. Run it with the trusted
+`BLOOD_ANYTHING_REAL_COMPILER` and toolchain environment configured:
+
+```sh
+python3 -m unittest discover -s tests -p test_pylint_exit_cli_native.py -v
+```
+
+A missing compiler causes the native test to skip locally; the required
+native CI job must execute it with no skips. This test is intentionally
+specific to the exact reviewed upstream source and declared domain. It is
+not permission to execute arbitrary downloaded modules.
+
+## Historical selected function closure
 
 Scope: the initial literal table and three pure function roots on the exact
-integer input domain 0–63. This does **not** migrate, run, or test the full
-pylint-exit CLI, its parser, flag-driven mutation, doctests, module initialization,
-external callers, or arbitrary other input domains.
+integer input domain 0–63. **This older milestone only** did not migrate,
+run, or test the full pylint-exit CLI, its parser, flag-driven mutation,
+doctests, module initialization, external callers, or arbitrary other input
+domains.
 
 ## Source and independent expected cases
 

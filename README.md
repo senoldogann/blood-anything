@@ -34,20 +34,29 @@ speedup, memory comparison or cost estimate.
 [Inspect the CLI receipt](benchmarks/nano-roman/automatic-receipt.json) ·
 [Read the raw evidence and timing protocol](benchmarks/nano-roman/automatic/README.md)
 
-## A second upstream source: selected functions only
+## A second real CLI: pylint-exit, a declared domain
 
-From the full pinned MIT-licensed [pylint-exit source](benchmarks/pylint-exit/pylint_exit.py),
-the declaration-closure profile automatically selects and independently
-checks the exact declarations needed for `decode`, `get_messages` and
-`get_exit_code`. Actual CPython and native Blood matched **192 / 192**
-independently expected typed function observations across all 64 inputs per
-root. Only two cases per root entered migration; 186 further observations
-exercised the exported targets.
+The unmodified, MIT-licensed [pylint-exit original](benchmarks/pylint-exit/pylint_exit.py)
+now has an automatic native migration of its admitted complete CLI entry.
+The original file includes metadata, its parser, a mutable policy table and
+stateful helper calls. All original initialization and reachable CLI code
+are checked before the exact original bytes are run.
 
-This is **partial** verification of the initial literal table and these
-three functions. The complete upstream module, CLI parsing, flag-driven
-mutation, other functions and effects were not executed or migrated.
-[Inspect provenance, cases and evidence](benchmarks/pylint-exit/README.md).
+| Completed-process observations | Result |
+| --- | ---: |
+| 64 integer values × 16 flag combinations | **1,024 / 1,024** |
+| Additional alias/order/duplicate/decimal-spelling cases | **18 / 18** |
+| Total independent CPython/native/expected comparisons | **1,042 / 1,042** |
+
+Only four named cases entered the migration; 1,038 more were independently
+checked on the exported native target. The original source was initialized
+and observed, unlike the earlier selected-function migration (which remains
+separately archived with 192/192 typed observations). The native CLI rejects
+20 tested outside-domain transports; no original error/help parity is claimed.
+
+The result covers the declared mask domain 0–63 and exact admitted flags,
+not the package/library API, unselected function bodies, arbitrary inputs
+or every Python project. [Inspect scope, provenance, cases and evidence](benchmarks/pylint-exit/README.md).
 No new speed claim is made.
 
 ## Try it
@@ -85,6 +94,7 @@ python3.13 -I -S -B benchmarks/nano-roman/automatic/verify_automatic_evidence.py
 | [Python declared closure](docs/CLOSURE_PROFILE.md) | Exact selected pure declaration bytes from a larger admitted original source inventory; explicitly partial function migration, not full module/CLI equivalence |
 | [Python owned-state CLI](docs/STATE_PROFILE.md) | Guarded positional integer CLI, checked unique local vector owner and row replacement, finite output fold and bounded original stdout/exit |
 | [Python argparse-state CLI](docs/ARGPARSE_PROFILE.md) | Source-derived finite integer/store_true argument schema, explicit shared owner and ordered effects through checked helpers, valid-domain ordinary process output and exit |
+| [Python whole-original CLI](docs/WHOLE_CLI_PROFILE.md) | Audited complete original initialization and compile-only diagnostics, independently proved reachable CLI with inert unused declarations; exact original source process on a finite declared integer/flag domain |
 | [TypeScript](docs/TYPESCRIPT_PROFILE.md) | One `console.log` of a closed signed i32 arithmetic expression; signed-zero cases outside the profile are rejected |
 | [Rust](docs/RUST_PROFILE.md) | One `fn main()` with a `println!("{}", expr);` for a closed i32 expression; both the original and the generated program are compiled and run |
 
