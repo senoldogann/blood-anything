@@ -41,11 +41,13 @@ BLOCK_PROFILE = "python/bounded-cli/v1"
 DATA_PROFILE = "python/bounded-data-function/v1"
 CLOSURE_PROFILE = "python/declared-function-closure/v1"
 STATE_PROFILE = "python/owned-state-cli/v1"
+SCHEMA_PROFILE = "python/argparse-state-cli/v1"
 FUNCTION_PROFILES = (DATA_PROFILE, CLOSURE_PROFILE)
-CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE, BLOCK_PROFILE, STATE_PROFILE, *FUNCTION_PROFILES)
-DOMAIN_PROFILES = (BLOCK_PROFILE, STATE_PROFILE, *FUNCTION_PROFILES)
+CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE, BLOCK_PROFILE, STATE_PROFILE, SCHEMA_PROFILE,
+                 *FUNCTION_PROFILES)
+DOMAIN_PROFILES = (BLOCK_PROFILE, STATE_PROFILE, SCHEMA_PROFILE, *FUNCTION_PROFILES)
 PROFILES = (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE,
-            BLOCK_PROFILE, STATE_PROFILE, *FUNCTION_PROFILES)
+            BLOCK_PROFILE, STATE_PROFILE, SCHEMA_PROFILE, *FUNCTION_PROFILES)
 
 
 @dataclass(frozen=True, slots=True)
@@ -513,6 +515,37 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
                 "max_output_bytes": certificate.max_output_bytes,
             }
             emitted = emit_blood_state(state_program, domains).encode("utf-8")
+        elif profile == SCHEMA_PROFILE:
+            from .blood_schema_emit import emit_blood_schema
+            from .cli_schema import parse_schema_args, schema_domains, schema_record
+            from .data_ir import MAX_OUTPUT_BYTES, check_schema_cli
+            from .python_schema_state import parse_python_schema_state
+
+            if not raw.isascii():
+                raise UnsupportedSource("argparse-state profile requires ASCII source bytes")
+            if (type(arg_count) is not int or not 0 <= arg_count <= 4 or
+                    type(max_arg_value) is not int or not 0 <= max_arg_value <= 9999):
+                raise UnsupportedSource("invalid argparse positional argument domain")
+            assert cases_path is not None
+            domains = ((0, max_arg_value),) * arg_count
+            schema_program, schema = parse_python_schema_state(text, domains)
+            internal_domains = schema_domains(schema, domains)
+            certificate = check_schema_cli(schema_program, internal_domains)
+            manifest_bytes, cases = read_case_manifest(
+                cases_path, validate_argv=partial(parse_schema_args, schema, domains),
+                max_expected_bytes=MAX_OUTPUT_BYTES,
+            )
+            receipt["observation"] = "argparse-state-cli-process/v1"
+            receipt["cli_schema"] = schema_record(schema)
+            receipt["cases_manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
+            receipt["case_count"] = len(cases)
+            receipt["static_bounds"] = {
+                "arg_count": arg_count, "max_arg_value": max_arg_value,
+                "flag_count": len(schema.flags), "max_tokens": schema.max_tokens,
+                "max_work": certificate.max_work, "max_result_cells": certificate.max_result_cells,
+                "max_output_bytes": certificate.max_output_bytes,
+            }
+            emitted = emit_blood_schema(schema_program, schema, domains).encode("utf-8")
         elif profile in FUNCTION_PROFILES:
             from .blood_data_emit import emit_blood_data
             from .data_ir import MAX_OUTPUT_BYTES, check, result_schema, validate_argv
@@ -624,7 +657,7 @@ def main(argv: list[str] | None = None) -> int:
     migrate_cmd.add_argument("--cases", type=Path, help="independent JSON case manifest (multi-case profiles only)")
     migrate_cmd.add_argument("--rustc", metavar="PATH", help="trusted pinned actual rustc executable (Rust profile only)")
     migrate_cmd.add_argument("--rust-frontend", metavar="PATH", help="trusted pinned Rust parser sidecar (Rust profile only)")
-    migrate_cmd.add_argument("--arg-count", type=int, help="exact decimal argument count, 0–4 (bounded-domain profiles only)")
+    migrate_cmd.add_argument("--arg-count", type=int, help="exact positional integer argument count, 0–4 (bounded-domain profiles only)")
     migrate_cmd.add_argument("--max-arg-value", type=int, help="declared maximum decimal value, 0–9999 (bounded-domain profiles only)")
     args = parser.parse_args(argv)
     return migrate(args.source, args.out, args.blood, profile=args.profile, cases_path=args.cases,

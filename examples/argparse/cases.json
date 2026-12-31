@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "default-empty",
+      "argv": [
+        "0"
+      ],
+      "expected": {
+        "stdout": "Inventory scan\nClear\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "grant",
+      "argv": [
+        "1",
+        "--review"
+      ],
+      "expected": {
+        "stdout": "Inventory scan\nSelected items:\n\n  ! crate's tag\n\nAttention\n",
+        "stderr": "",
+        "exit_code": 3
+      }
+    },
+    {
+      "id": "release-wins",
+      "argv": [
+        "--release",
+        "--review",
+        "1"
+      ],
+      "expected": {
+        "stdout": "Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "upper-bit",
+      "argv": [
+        "0032",
+        "--clear"
+      ],
+      "expected": {
+        "stdout": "Inventory scan\nSelected items:\n\n  ! return\n\nClear\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "all",
+      "argv": [
+        "-r",
+        "-p",
+        "-i",
+        "-c",
+        "63"
+      ],
+      "expected": {
+        "stdout": "Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n  ! outer bay \n  ! return\n\nAttention\n",
+        "stderr": "",
+        "exit_code": 2
+      }
+    }
+  ]
+}

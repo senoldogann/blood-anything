@@ -84,6 +84,7 @@ python3.13 -I -S -B benchmarks/nano-roman/automatic/verify_automatic_evidence.py
 | [Python pure typed function](docs/DATA_PROFILE.md) | Selected pure function closure in a fully admitted declaration file; bounded typed tuples, strings and vectors; new typed JSON result transport (not original CLI equivalence) |
 | [Python declared closure](docs/CLOSURE_PROFILE.md) | Exact selected pure declaration bytes from a larger admitted original source inventory; explicitly partial function migration, not full module/CLI equivalence |
 | [Python owned-state CLI](docs/STATE_PROFILE.md) | Guarded positional integer CLI, checked unique local vector owner and row replacement, finite output fold and bounded original stdout/exit |
+| [Python argparse-state CLI](docs/ARGPARSE_PROFILE.md) | Source-derived finite integer/store_true argument schema, explicit shared owner and ordered effects through checked helpers, valid-domain ordinary process output and exit |
 | [TypeScript](docs/TYPESCRIPT_PROFILE.md) | One `console.log` of a closed signed i32 arithmetic expression; signed-zero cases outside the profile are rejected |
 | [Rust](docs/RUST_PROFILE.md) | One `fn main()` with a `println!("{}", expr);` for a closed i32 expression; both the original and the generated program are compiled and run |
 
