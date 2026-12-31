@@ -9,13 +9,18 @@ and measuring performance. It is not a universal transpiler today.
 
 ## Current scope
 
-The initial slice deliberately handles a whole, single-file, dependency-free
+The default profile deliberately handles a whole, single-file, dependency-free
 Python program consisting of `print(<closed integer expression>)`. It accepts
 integer literals, parentheses, unary `+`/`-` and binary `+`, `-`, `*`,
 with each intermediate and literal in signed 32-bit range. Source is limited
-to 4,096 characters at expression depth 32. Arbitrary Python, TypeScript, Rust, frameworks, package
-dependencies, databases, network APIs and graphical applications are outside
-this slice. Those are future targets, not advertised support.
+to 4,096 characters at expression depth 32.
+
+The optional [argv profile](docs/ARGV_PROFILE.md) admits a second narrow Python CLI
+shape: exact argument-count and decimal guards, checked integer arithmetic, and
+terminal branches. It builds one candidate and compares independently supplied
+stdout, stderr and exit observations across multiple named argv cases. Arbitrary
+Python, TypeScript, Rust, frameworks, package dependencies, databases, network
+APIs and graphical applications remain outside these profiles.
 
 The tool generates readable Blood source and records what was verified. The
 core is Python 3.12 and needs no third-party Python packages. A trusted Blood 0.0.28 compiler is needed to attempt native execution; see the
@@ -39,6 +44,15 @@ python3 -m blood_anything migrate example.py \
   --out example-native --blood /path/to/blood
 ```
 
+For an input-dependent, team-authored example with a separate case manifest:
+
+```sh
+python3 -m blood_anything migrate examples/argv/quantity.py \
+  --profile python/argv-small-int/v1 \
+  --cases examples/argv/quantity.cases.json \
+  --out quantity-native --blood /path/to/blood
+```
+
 Choose a new, nonexisting output directory under an existing parent. A
 successful translation writes `main.blood` and `package.blood`; inspection of
 `receipt.json`
@@ -47,7 +61,7 @@ as a working native application solely because it was emitted.
 
 | Receipt status | Exit code | Meaning |
 | --- | ---: | --- |
-| `verified` | 0 | Source and target observations match the expected case. |
+| `verified` | 0 | Source and target observations match every named expected case. |
 | `failed` | 1 | The migration attempted verification and did not pass. |
 | `unsupported` | 2 | The input lies outside the implemented contract. |
 | `not_run` | 3 | Adequate execution evidence is unavailable, e.g. no compiler. |
@@ -82,6 +96,7 @@ The intended release standard is conservative:
 ## Project documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Input-dependent CLI profile and case manifests](docs/ARGV_PROFILE.md)
 - [Pinned toolchain and native test command](docs/TOOLCHAIN.md)
 - [Research and reuse decisions](docs/RESEARCH.md)
 - [Roadmap](docs/ROADMAP.md)

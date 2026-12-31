@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {"id": "small", "argv": ["7"], "expected": {"stdout": "21\n", "stderr": "", "exit_code": 0}},
+    {"id": "boundary", "argv": ["10"], "expected": {"stdout": "25\n", "stderr": "", "exit_code": 0}},
+    {"id": "large", "argv": ["9999"], "expected": {"stdout": "20003\n", "stderr": "", "exit_code": 0}},
+    {"id": "no-arg", "argv": [], "expected": {"stdout": "", "stderr": "expected quantity\n", "exit_code": 64}},
+    {"id": "bad-arg", "argv": ["-1"], "expected": {"stdout": "", "stderr": "invalid quantity\n", "exit_code": 65}}
+  ]
+}

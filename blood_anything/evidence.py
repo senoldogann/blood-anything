@@ -35,6 +35,20 @@ def _unavailable(observation: Observation | None) -> str | None:
     return None
 
 
+def compare_source(source: Observation | None, expected: Observation) -> Verdict:
+    """Check the original independently without pretending that a target ran."""
+    for name, observation in (("expected", expected), ("source", source)):
+        issue = _unavailable(observation)
+        if issue is not None:
+            return Verdict("not_run", f"{name}: {issue}")
+    assert source is not None
+    differences = tuple(f"source.{field}" for field in ("stdout", "stderr", "exit_code")
+                        if getattr(source, field) != getattr(expected, field))
+    if differences:
+        return Verdict("failed", "source differs from expected", differences)
+    return Verdict("verified", "source matched expected")
+
+
 def compare_observations(
     source: Observation | None, target: Observation | None, expected: Observation
 ) -> Verdict:

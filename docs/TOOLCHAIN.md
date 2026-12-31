@@ -44,3 +44,23 @@ A successful **native** run executes the real-compiler tests; check that they di
 A generated `main.blood` belongs to the `migrant` namespace; the package manifest sets `entry: "migrant.main"`. From its fresh project directory, `blood build migrant.main -o /absolute/path/to/executable --offline` builds a native executable. Running the output, not `blood run` or the source interpreter, is the target observation. Compare stdout **bytes** (including newline), stderr and exit code. This is not a general equivalence proof; a clean `PATH` alone does not prove runtime isolation. Do not mix this fixture's results with whole-project port or performance claims.
 
 The upstream [language](https://github.com/anomalyco/blood/blob/v0.0.28/docs/guide/language.md), [known traps](https://github.com/anomalyco/blood/blob/v0.0.28/docs/guide/traps.md), [standard I/O example](https://github.com/anomalyco/blood/blob/v0.0.28/skills/blood/examples/hello.blood), and [upgrade guide](https://github.com/anomalyco/blood/blob/v0.0.28/docs/guide/upgrading.md) are version-specific. In particular, default signed arithmetic traps on overflow, strings are UTF-8 rather than JavaScript UTF-16, and WebAssembly does not imply a native Node or CPython runtime.
+
+## Continuous native verification
+
+The `Native Blood 0.0.28` CI job is separate from the fast
+standard-library lane and runs on pull requests and pushes to `main` on
+GitHub's Ubuntu 24.04 x86-64 hosted runner. Its
+[image manifest](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md)
+currently lists Clang 16, 17 and 18; the job uses a preinstalled compatible
+Clang and records its version, failing if unavailable. No package installer,
+model API, secret or global tool installation is used.
+
+Each job downloads the exact pinned release archive over HTTPS, checks both
+size and SHA-256 before extraction into runner scratch, and uses a fresh
+compiler cache in the runner's home directory. The native test step sets
+`BLOOD_OFFLINE=1`, discovers the expected real-compiler conformance tests and
+requires all tests to execute without skips. A missing compiler, pin mismatch,
+missing native test or skipped test fails that lane. These tests run reviewed
+synthetic fixtures; the hosted runner is **not** a network-isolated sandbox or
+a performance benchmark. The workflow retains read-only repository permission
+and does not persist checkout credentials.
