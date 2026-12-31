@@ -1,0 +1,5 @@
+Package {
+    name: "nano_roman"
+    version: "0.1.0"
+    entry: "nano_roman.main"
+}
