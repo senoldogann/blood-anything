@@ -1,4 +1,4 @@
-"""Immutable, bounded pure-value IR. No Python AST or external effects."""
+"""Immutable, bounded typed IR for pure values and explicit state/trace transforms."""
 
 from dataclasses import dataclass
 from enum import Enum
@@ -11,6 +11,7 @@ MAX_NODES=1024
 MAX_TYPE_CELLS=64
 MAX_VECTOR=64
 MAX_ASCII=128
+MAX_CHOICES=32
 MAX_VALUE_CELLS=4096
 MAX_WORK=200000
 MAX_OUTPUT_BYTES=4096
@@ -115,6 +116,42 @@ class Cond:
     test: object
     when_true: object
     when_false: object
+
+@dataclass(frozen=True,slots=True)
+class VecIndex:
+    value: object
+    index: object
+
+@dataclass(frozen=True,slots=True)
+class VecReplace:
+    value: object
+    index: object
+    replacement: object
+
+@dataclass(frozen=True,slots=True)
+class VecAppend:
+    value: object
+    element: object
+
+@dataclass(frozen=True,slots=True)
+class Concat:
+    left: object
+    right: object
+
+@dataclass(frozen=True,slots=True)
+class Decimal:
+    value: object
+
+@dataclass(frozen=True,slots=True)
+class Lookup:
+    entries: tuple
+    key: object
+
+@dataclass(frozen=True,slots=True)
+class Fold:
+    value: object
+    seed: object
+    body: object
 
 @dataclass(frozen=True,slots=True)
 class Function:
@@ -231,6 +268,39 @@ class Shape:
                 take(test,BOOL)
                 kind=take(when_true)
                 take(when_false,kind)
+            case VecIndex(value,index_expr) if type(expr) is VecIndex:
+                kind=vector(value).item
+                take(index_expr,I32)
+            case VecReplace(value,index_expr,replacement) if type(expr) is VecReplace:
+                kind=vector(value)
+                take(index_expr,I32)
+                take(replacement,kind.item)
+            case VecAppend(value,element) if type(expr) is VecAppend:
+                kind=vector(value)
+                take(element,kind.item)
+            case Concat(left,right) if type(expr) is Concat:
+                take(left,ASCII);take(right,ASCII);kind=ASCII
+            case Decimal(value) if type(expr) is Decimal:
+                take(value,I32);kind=ASCII
+            case Lookup(entries,key) if type(expr) is Lookup:
+                require(type(entries) is tuple and 1<=len(entries)<=MAX_VECTOR,"invalid literal lookup entries")
+                seen=set()
+                kind=None
+                for entry in entries:
+                    require(type(entry) is tuple and len(entry)==2 and literal_type(entry[0]) is ASCII,
+                            "literal string lookup key required")
+                    require(entry[0] not in seen,"duplicate lookup key")
+                    seen.add(entry[0])
+                    item=take(entry[1],kind)
+                    if kind is None: kind=item
+                take(key,ASCII)
+                # The generic native lookup constructs a vector of key/value
+                # tuples; its hidden intermediate type must also fit bounds.
+                check_type(VectorT(TupleT((ASCII,kind))))
+            case Fold(value,seed,body) if type(expr) is Fold:
+                base=vector(value)
+                kind=take(seed)
+                take(body,kind,scope+(kind,base.item))
             case _: raise Unsupported("unknown expression or malformed binding/type")
         check_type(kind)
         self.sorts[id(expr),scope]=kind
@@ -269,6 +339,7 @@ class Fact:
     chars: frozenset=frozenset()
     fields: tuple=()
     element: object | None=None
+    choices: frozenset[str] | None=None
 
 def cells(fact):
     if fact.kind is ASCII: return 1+fact.high
@@ -276,13 +347,21 @@ def cells(fact):
     if type(fact.kind) is VectorT: return 1+(fact.high*cells(fact.element) if fact.high else 0)
     return 1
 
+def finite_choices(values):
+    result=frozenset(values)
+    return result if len(result)<=MAX_CHOICES else None
+
+def join_choices(a,b):
+    if a is None or b is None: return None
+    return finite_choices(a|b)
+
 def combine(a,b):
     if a is None: return b
     if b is None: return a
     require(a.kind==b.kind,"incompatible abstract facts")
     return Fact(a.kind,min(a.low,b.low),max(a.high,b.high),a.chars|b.chars,
                 tuple(combine(x,y) for x,y in zip(a.fields,b.fields,strict=True)),
-                combine(a.element,b.element))
+                combine(a.element,b.element),join_choices(a.choices,b.choices))
 
 def vector(kind,low,high,element):
     require(0<=low<=high<=MAX_VECTOR,"vector length exceeds proof limit")
@@ -331,7 +410,7 @@ class Analysis:
         match expr:
             case Lit(value):
                 if kind is ASCII:
-                    fact=Fact(kind,len(value),len(value),frozenset(value))
+                    fact=Fact(kind,len(value),len(value),frozenset(value),choices=frozenset({value}))
                 else: fact=Fact(kind,int(value),int(value))
             case Ref(slot):
                 fact=state[slot]
@@ -361,13 +440,17 @@ class Analysis:
             case Bits(value):
                 a,extra=take(value)
                 require(a.low>=0,"binary formatting requires nonnegative i32")
-                fact=Fact(ASCII,max(1,a.low.bit_length()),max(1,a.high.bit_length()),frozenset("01"))
+                fact=Fact(ASCII,max(1,a.low.bit_length()),max(1,a.high.bit_length()),frozenset("01"),
+                          choices=finite_choices(format(n,"b") for n in range(a.low,a.high+1))
+                          if a.high-a.low<MAX_CHOICES else None)
                 extra+=fact.high
             case Reverse(value):
-                fact,extra=take(value); extra+=fact.high
+                a,extra=take(value); extra+=a.high
+                fact=Fact(ASCII,a.low,a.high,a.chars,choices=finite_choices(x[::-1] for x in a.choices)
+                          if a.choices is not None else None)
             case Chars(value):
                 a,extra=take(value)
-                fact=vector(kind,a.low,a.high,Fact(ASCII,1,1,a.chars))
+                fact=vector(kind,a.low,a.high,Fact(ASCII,1,1,a.chars,choices=finite_choices(a.chars)))
                 extra+=a.high
             case Zip(left,right):
                 a,ca=take(left);b,cb=take(right)
@@ -414,6 +497,60 @@ class Analysis:
                     result,cost=take(branch,env)
                     fact=combine(fact,result);branches.append(cost)
                 extra+=max(branches)
+            case VecIndex(value,index_expr):
+                base,ca=take(value);idx,cb=take(index_expr)
+                require(0<=idx.low<=idx.high<base.low,"vector index outside guaranteed length")
+                fact=base.element;extra=ca+cb
+            case VecReplace(value,index_expr,replacement):
+                base,ca=take(value);idx,cb=take(index_expr);item,cc=take(replacement)
+                require(0<=idx.low<=idx.high<base.low,"vector replacement outside guaranteed length")
+                elem=item if base.high==1 else combine(base.element,item)
+                fact=vector(kind,base.low,base.high,elem);extra=ca+cb+cc
+            case VecAppend(value,element):
+                base,ca=take(value);item,cb=take(element)
+                fact=vector(kind,base.low+1,base.high+1,combine(base.element,item));extra=ca+cb
+            case Concat(left,right):
+                a,ca=take(left);b,cb=take(right)
+                lo,hi=a.low+b.low,a.high+b.high
+                require(hi<=MAX_ASCII,"ASCII concatenation exceeds bound")
+                choices=None
+                if a.choices is not None and b.choices is not None:
+                    choices=finite_choices(x+y for x in a.choices for y in b.choices)
+                fact=Fact(ASCII,lo,hi,a.chars|b.chars,choices=choices)
+                extra=ca+cb+hi
+            case Decimal(value):
+                a,extra=take(value)
+                hi=max(len(str(a.low)),len(str(a.high)))
+                fact=Fact(ASCII,1,hi,frozenset("-0123456789"),
+                          choices=finite_choices(str(n) for n in range(a.low,a.high+1))
+                          if a.high-a.low<MAX_CHOICES else None)
+                extra+=hi
+            case Lookup(entries,key):
+                table={}
+                footprint=1
+                for name,expression in entries:
+                    value,work=take(expression)
+                    table[name]=value;extra+=work
+                    # Include every row container, literal key and full value,
+                    # not only the selected returned member.
+                    footprint+=2+len(name)+cells(value)
+                require(footprint<=MAX_VALUE_CELLS,"materialized lookup table exceeds value bound")
+                extra+=footprint
+                key_fact,key_cost=take(key);extra+=key_cost
+                require(key_fact.choices is not None and bool(key_fact.choices) and key_fact.choices<=table.keys(),
+                        "lookup key membership unproven")
+                fact=None
+                for name in key_fact.choices: fact=combine(fact,table[name])
+                extra+=len(entries)*key_fact.high
+            case Fold(value,seed,body):
+                base,ca=take(value);active,cb=take(seed)
+                extra=ca+cb;fact=active if base.low==0 else None
+                for i in range(base.high):
+                    active,work=take(body,state+(active,base.element))
+                    extra+=1+work
+                    if i+1>=base.low:
+                        fact=combine(fact,active)
+                    require(extra<=MAX_WORK,"fold work exceeds bound")
             case _: raise Unsupported("unknown checked expression")
         # Charge a full materialization at each expression, plus the traversals
         # of collection/string operators. This is a conservative abstract count,
@@ -495,10 +632,53 @@ class Runtime:
             case IsEmpty(value): return not run(value)
             case MaxInt(value): return max(run(value))
             case Cond(test,when_true,when_false): return run(when_true if run(test) else when_false)
+            case VecIndex(value,index_expr): return run(value)[run(index_expr)]
+            case VecReplace(value,index_expr,replacement):
+                result=run(value).copy(); index=run(index_expr);result[index]=run(replacement)
+                return result
+            case VecAppend(value,element): return run(value)+[run(element)]
+            case Concat(left,right): return run(left)+run(right)
+            case Decimal(value): return str(run(value))
+            case Lookup(entries,key):
+                table={name:run(expression) for name,expression in entries}
+                return table[run(key)]
+            case Fold(value,seed,body):
+                values=run(value);acc=run(seed)
+                for item in values: acc=run(body,scope+(acc,item))
+                return acc
         raise AssertionError("unvalidated expression")
 
 def predict(program,domains,args):
     check(program,domains)
     require(type(args) is tuple and len(args)==len(domains),"wrong argument count")
-    require(all(i32(arg) and lo<=arg<=hi for arg,(lo,hi) in zip(args,domains,strict=True)),"argument outside proof domain")
+    validate_inputs(args,domains)
     return Runtime(program).expression(program.functions[program.root].body,args)
+
+def validate_inputs(args,domains):
+    require(type(args) is tuple and len(args)==len(domains),"wrong argument count")
+    require(all(i32(arg) and lo<=arg<=hi for arg,(lo,hi) in zip(args,domains,strict=True)),
+            "argument outside proof domain")
+
+
+def check_state_cli(program,domains):
+    shape=checked_shape(program)
+    state=init_args(program,domains)
+    fact,work=Analysis(shape).expression(program.functions[program.root].body,state)
+    require(fact.kind==TupleT((VectorT(ASCII),I32)),"CLI result requires ordered printable trace and integer status")
+    trace,status=fact.fields
+    require(0<=status.low<=status.high<=125,"CLI exit status outside proof bound")
+    stdout=trace.high*(trace.element.high+1) if trace.high else 0
+    require(stdout<=MAX_OUTPUT_BYTES,"CLI stdout exceeds proof bound")
+    return Certificate(work,cells(fact),stdout)
+
+def predict_state_cli(program,domains,args):
+    cert=check_state_cli(program,domains)
+    validate_inputs(args,domains)
+    trace,status=Runtime(program).expression(program.functions[program.root].body,args)
+    stdout="".join(line+"\n" for line in trace).encode("ascii")
+    assert len(stdout)<=cert.max_output_bytes
+    return stdout,b"",status
+
+
+def validate_state_argv(program,domains,argv):
+    return validate_argv(program,domains,argv)

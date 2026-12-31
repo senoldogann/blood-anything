@@ -7,7 +7,7 @@ import json
 from .data_ir import (
     ASCII, BOOL, I32, Bits, Call, Chars, Cond, Digit, IsEmpty, Let, Lit,
     Map, MaxInt, Nonzero, Project, Ref, Reverse, Rows, Select, TupleOf,
-    Program, Scalar, Shape, TupleT, VectorT, Zip, check, checked_shape, literal_type, type_schema,
+    Program, Scalar, Shape, TupleT, VectorT, Zip, Unsupported, check, checked_shape, literal_type, type_schema,
 )
 
 
@@ -228,7 +228,7 @@ class _Generator:
                 self.add(deeper,n)
                 self.add(indent,'}')
                 return name
-        raise AssertionError('unhandled validated IR')
+        raise Unsupported('IR expression outside bounded-data function emission profile')
 
 
 class _Serializers:
