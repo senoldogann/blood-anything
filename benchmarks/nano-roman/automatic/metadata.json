@@ -1,0 +1,79 @@
+{
+  "additional_matches": 28,
+  "artifact_native_size": 231752,
+  "artifact_sha256": "808feb06fb85e88b08727f4005795c8afff3a7e99ac7b39e459bf7103406ebc3",
+  "automatically_emitted": true,
+  "cli_runtime_isolation_verified": false,
+  "generated_pins": {
+    "cases.json": "c7a4ab68a33b95b87db74cbef5c5d74623b9eb2c7329d3e57958bb94956af387",
+    "native/main.blood": "6cf51e5ea158c1003f297b85acf5750d3ca04ac574e73d007ef6e3f01068a8b4",
+    "native/package.blood": "21e3d18b0585c61c61ae0e05d059677c60c79d310cdda09e6bef398e0918ae79",
+    "native/receipt.json": "c5c95ad548167be7a90606a7490c4cd2e66a763bd079e493b253c808469890b8"
+  },
+  "gold_sha256": "006c078024f03885b55914334f7c944dfb48e16f831e20403db96c7898979b64",
+  "hashes_unchanged": true,
+  "independent_target_only_worker_observed": true,
+  "manifest_matches": 96,
+  "mismatch_ids": [],
+  "observations_sha256": "de6209fd8ab7b2619835630437aff0a650dec320df7b92e366a3866fdf2f8405",
+  "original_commit": "eb9d9e51d3e53e709e2da712752a31df3e74676b",
+  "original_license_sha256": "26d6023aa29464b9dd2d6915d5413c0040e622620422bf5c783f9bbbd15b846e",
+  "original_sha256": "da906268fffe4ba021989168d87895c9b09b7418f1983e30449bd43ae7e146cf",
+  "pair_matches": 124,
+  "performance_measured": true,
+  "source_matches": 124,
+  "summary": true,
+  "target_matches": 124,
+  "total": 124,
+  "extra_28_gold_sha256": "c12886e29b99a90e7123fc9a02b803c3ab9aaac2bdc76c34af235624c31f3e7f",
+  "canonical_96_gold_sha256": "46808e2aae204fb8f6247a24fb0e9ae0fa5cd6e3c82c0bbde26578520b21f3bd",
+  "timing": {
+    "automatic_only": true,
+    "timed_pairs": 1080,
+    "timed_invocations": 2160,
+    "warmup_pairs": 15,
+    "measurement": "Full CLI response, process launch through wait and capture; worker setup excluded.",
+    "independent_recalc": {
+      "all_hashes_and_correctness_verified": true,
+      "conditional_ci_independent": [
+        9.036974190565017,
+        9.271824004813514
+      ],
+      "independent_bootstrap_seed": 811247,
+      "independent_point_stats": {
+        "median_paired_ratio": 9.171853557300969,
+        "source_median_ms": 8.4962995,
+        "source_p95_ms": 12.580186,
+        "target_median_ms": 0.9301755,
+        "target_p95_ms": 1.629563
+      },
+      "pairs": 1080,
+      "reported_conditional_ci": [
+        9.042501087789606,
+        9.271824004813514
+      ],
+      "session_medians": [
+        9.103797527467616,
+        9.19416842360948,
+        9.324501901109699
+      ],
+      "target_slower_pair_count": 0,
+      "warmup_pairs": 15
+    },
+    "summary_sha256": "647cf0c531039b1e9440ab714a4536ac4062d7d6d8641daefdfb3d8699e963f8",
+    "archived_driver_sha256": "cfddc01fd864925d0a07e1f3baa2a5e7566ffc1095b13d281c3d628e942ea0bb",
+    "archived_launcher_sha256": "418fbf969b307d7950405cfe00057b1ec33c0868d0b86749543abf2580194210",
+    "archived_summary_verifier_sha256": "80f519c789f41ee1d37e8f9c70a7e1e4322c6dc7372ab37590baae1fb96ccc98",
+    "published_driver_sha256": "5894c65a551f5582ef21a566a91e439517e09fd351f0fa01e766c32352d85b6e",
+    "published_launcher_sha256": "2d48167a3bbf572ad595acd753b3c00d7efb584ee651beb064cb4628ffc27e69",
+    "published_summary_verifier_sha256": "0e4bd5474fa4c307d5faa3d0bd04440bcf80243717fb67fcc297dae993e90d82",
+    "published_replay_path_gate": "fixed sealed paths; read-only non-symlink regular files; exact automatic ELF/receipt lineage",
+    "published_replay_validation": {
+      "status": "verified",
+      "fresh_session_pairs": 360,
+      "included_in_archived_timing": false,
+      "raw_sha256": "22a7ca5512243e64620a6967db5668fe6c6ef310262d6990e4bfae00f1cb8a07",
+      "nonsealed_path_negative_control_rejected": true
+    }
+  }
+}

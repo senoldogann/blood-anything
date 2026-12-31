@@ -1,0 +1,5 @@
+Package {
+    name: "migrant"
+    version: "0.1.0"
+    entry: "migrant.main"
+}
