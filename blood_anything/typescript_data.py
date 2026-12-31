@@ -14,7 +14,7 @@ from .data_ir import (
     VectorT, _admit_ts_case_argv, check_ts_data, predict_ts_data, validate_ts_data_argv,
 )
 from .evidence import Observation
-from .frontend import FrontendUnavailable
+from .frontend import FrontendUnavailable, printable_reason, unique_object_hook
 from .python_source import UnsupportedSource
 
 PROFILE="typescript/bounded-data-function/v1"
@@ -45,23 +45,8 @@ def _need(condition,message):
     if not condition: raise UnsupportedSource(message)
 
 
-def _object(pairs):
-    result={}
-    for key,value in pairs:
-        _protocol(key not in result,"TypeScript data parser returned duplicate fields")
-        result[key]=value
-    return result
-
-
 def _constant(_):
     raise FrontendUnavailable("TypeScript data parser returned a non-JSON number")
-
-
-def _reason(data):
-    reason=data.get("reason")
-    _protocol(type(reason) is str and 1<=len(reason)<=200 and all(32<=ord(c)<=126 for c in reason),
-              "invalid TypeScript data parser diagnostic")
-    return reason
 
 
 def _tokens(raw):
@@ -319,19 +304,19 @@ def decode_ts_data_response(observation,raw,selector,domain):
     output=observation.stdout
     _protocol(2<=len(output)<=MAX_RESPONSE_BYTES and output.startswith(b"{") and output.endswith(b"}\n")
               and output.count(b"\n")==1 and b"\r" not in output,"invalid TypeScript data protocol framing")
-    try:data=json.loads(output.decode("utf-8"),object_pairs_hook=_object,parse_constant=_constant)
+    try:data=json.loads(output.decode("utf-8"),object_pairs_hook=unique_object_hook("TypeScript data parser returned duplicate fields"),parse_constant=_constant)
     except (UnicodeError,ValueError,RecursionError) as error:
         raise FrontendUnavailable("invalid TypeScript data JSON") from error
     _protocol(type(data) is dict and data.get("profile")==PROFILE,"incorrect TypeScript data protocol profile")
     if data.get("status")=="not_run" and set(data)=={"status","profile","reason"}:
-        raise FrontendUnavailable(_reason(data))
+        raise FrontendUnavailable(printable_reason(data,"invalid TypeScript data parser diagnostic"))
     _protocol(data.get("parser_version")==PARSER_PIN,"expected pinned TypeScript data parser")
     _protocol(type(raw) is bytes and len(raw)<=MAX_SOURCE_BYTES and type(data.get("source_bytes")) is int
               and data["source_bytes"]==len(raw) and data.get("source_sha256")==sha256(raw).hexdigest(),
               "TypeScript data source snapshot differs from parser record")
     fields={"status","parser_version","profile","source_sha256","source_bytes"}
     if data.get("status")=="unsupported" and set(data)==fields|{"reason"}:
-        raise UnsupportedSource(_reason(data))
+        raise UnsupportedSource(printable_reason(data,"invalid TypeScript data parser diagnostic"))
     _protocol(data.get("status")=="admitted" and set(data)==fields|{"functions"},"invalid TypeScript data protocol object")
     _need(0<len(raw)<=MAX_SOURCE_BYTES and all(b in (9,10) or 32<=b<=126 for b in raw),"bounded ASCII/LF TypeScript source required")
     _need(type(selector) is str and _IDENTIFIER.fullmatch(selector) and selector not in _FORBIDDEN and selector!="then",
