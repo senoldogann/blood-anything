@@ -1,173 +1,119 @@
 # Blood Anything
 
-**Migrate software to Blood. Keep its behavior. Measure the result.**
+**Translate a program to Blood. Check what it actually does.**
 
-Blood Anything is an experimental, independent migration and verification tool.
-Its long-term goal is to move complete programs, from any source language, to
-[Blood](https://github.com/anomalyco/blood) while preserving observable behavior
-and measuring performance. It is not a universal transpiler today.
+Blood Anything migrates small Python, TypeScript and Rust programs to native
+[Blood](https://github.com/anomalyco/blood) and checks the result. It rejects
+programs it cannot translate. The goal is whole-project migration; the
+[current profiles](#what-can-i-migrate) are much narrower.
 
-## Current scope
+## One real migration: nano-roman
 
-The default profile deliberately handles a whole, single-file, dependency-free
-Python program consisting of `print(<closed integer expression>)`. It accepts
-integer literals, parentheses, unary `+`/`-` and binary `+`, `-`, `*`,
-with each intermediate and literal in signed 32-bit range. Source is limited
-to 4,096 characters at expression depth 32.
+The input was an [unmodified Python CLI](benchmarks/nano-roman/app_min.py);
+the output was [generated Blood](benchmarks/nano-roman/automatic/main.blood).
+For example, the native program converts `1587` to `MDLXXXVII` and
+`MmCmXi` back to `2911`. Its converter was generated from the source
+structure, not from a list of expected answers.
 
-The optional [argv profile](docs/ARGV_PROFILE.md) admits a second narrow Python CLI
-shape: exact argument-count and decimal guards, checked integer arithmetic, and
-terminal branches. It builds one candidate and compares independently supplied
-stdout, stderr and exit observations across multiple named argv cases. The
-optional [TypeScript profile](docs/TYPESCRIPT_PROFILE.md) admits one whole
-`console.log(<closed integer expression>)` program using the pinned official
-TypeScript parser; it checks JavaScript-specific signed-zero and numeric bounds
-before using the same Blood backend. The optional [ordered ASCII table CLI
-profile](docs/TEXT_PROFILE.md) recognizes bounded greedy encoding and
-ordered prefix scanning; it automatically migrated the independently reviewed
-real [nano-roman](benchmarks/nano-roman/AUTOMATIC.md) command under its declared
-input domain and matched all 96 frozen source/native observations. The optional
-[Rust profile](docs/RUST_PROFILE.md) admits one whole Rust `main` with a closed
-i32 `println!` expression, recognizes its source-language signed-min semantics,
-and builds both actual original Rust and generated Blood native programs.
-Arbitrary Python, TypeScript or Rust, frameworks, package dependencies,
-databases, network APIs and graphical applications remain outside these profiles.
+| What was measured | Result |
+| --- | ---: |
+| Inputs for which both programs matched the expected output, errors and exit status | **124 / 124** |
+| Paired CLI process-response measurements | **1,080** |
+| Median response, CPython → native Blood | **8.496 ms → 0.930 ms** |
+| 95th-percentile response, CPython → native Blood | **12.580 ms → 1.630 ms** |
+| Median of paired speed ratios | **9.172×** (conditional 95% bootstrap interval: 9.043–9.272×) |
 
-The tool generates readable Blood source and records what was verified. The
-core is Python 3.12 and needs no third-party Python packages. The optional
-TypeScript profile needs a trusted Node 24 installation and the explicitly
-installed parser dependency. The optional Rust profile needs trusted pinned
-rustc 1.85.1 and the explicitly built parser sidecar. A trusted Blood 0.0.28 compiler is needed to attempt native execution; see the
-[pinned toolchain guide](docs/TOOLCHAIN.md). Blood is evolving rapidly, so a
-new compiler version is not presumed compatible.
+The migration CLI checked 96 named cases. An independent check tested the
+same binary against those 96 plus 28 additional cases that did not enter the
+migration. Timing used 12 fixed inputs over three sessions on Linux x86-64.
+It includes starting a new process and waiting for its output, **not** build
+time or just the conversion algorithm. It is not a general Python-to-Blood
+speedup, memory comparison or cost estimate.
 
-## Try it locally
+[Reproduce the example](docs/DEMO.md) ·
+[Inspect the CLI receipt](benchmarks/nano-roman/automatic-receipt.json) ·
+[Read the raw evidence and timing protocol](benchmarks/nano-roman/automatic/README.md)
 
-From the repository root, create a small, trusted example:
+## Try it
+
+From a checkout, configure the [pinned trusted Blood 0.0.28 toolchain](docs/TOOLCHAIN.md).
+Use a reviewed input and a fresh output directory. The local verifier is
+**not a security sandbox**; do not point it at arbitrary downloaded software.
 
 ```sh
-printf '%s\n' 'print(18)' > example.py
-python3 -m blood_anything migrate example.py --out example-blood
-```
-
-With a trusted, locally available Blood compiler, use the same command with a
-fresh output directory:
-
-```sh
-python3 -m blood_anything migrate example.py \
-  --out example-native --blood /path/to/blood
-```
-
-For an input-dependent, team-authored example with a separate case manifest:
-
-```sh
-python3 -m blood_anything migrate examples/argv/quantity.py \
-  --profile python/argv-small-int/v1 \
-  --cases examples/argv/quantity.cases.json \
-  --out quantity-native --blood /path/to/blood
-```
-
-For the closed TypeScript example, explicitly install its locked parser first:
-
-```sh
-npm ci --ignore-scripts --no-audit --no-fund
-python3 -m blood_anything migrate examples/typescript/calculation.ts \
-  --profile typescript/closed-i32-log/v1 \
-  --out typescript-native --blood /path/to/blood
-```
-
-For the real reviewed `nano-roman` entry point, generate the manifest from its
-canonical frozen oracle and run the bounded automatic profile:
-
-```sh
-python3 benchmarks/nano-roman/prepare_automatic_cases.py --out nano-roman-cases.json
+work="$(mktemp -d)"
+python3 benchmarks/nano-roman/prepare_automatic_cases.py --out "$work/cases.json"
 python3 -m blood_anything migrate benchmarks/nano-roman/app_min.py \
-  --profile python/ordered-ascii-table-cli/v1 \
-  --cases nano-roman-cases.json \
-  --out nano-roman-native --blood /path/to/blood
+  --profile python/ordered-ascii-table-cli/v1 --cases "$work/cases.json" \
+  --out "$work/native" --blood "$BLOOD_ROOT/blood"
+"$work/native/migrant" 1587   # MDLXXXVII
 ```
 
-For the closed Rust example, explicitly build the [trusted Rust parser
-sidecar](rust_frontend/README.md), then use the pinned actual compiler:
+A successful run produces readable source, a native executable and a
+`receipt.json` recording what was tested. To check the archived correctness
+evidence **without installing Blood or executing either program**, run:
 
 ```sh
-python3 -m blood_anything migrate examples/rust/calculation.rs \
-  --profile rust/closed-i32-print/v1 \
-  --rustc /path/to/actual/rustc \
-  --rust-frontend /path/to/blood-anything-rust-frontend \
-  --out rust-native --blood /path/to/blood
+python3.13 -I -S -B benchmarks/nano-roman/automatic/verify_automatic_evidence.py
 ```
 
-Choose a new, nonexisting output directory under an existing parent. A
-successful translation writes `main.blood` and `package.blood`; inspection of
-`receipt.json`
-distinguishes generation from execution evidence. Do not treat generated source
-as a working native application solely because it was emitted.
+## What can I migrate?
 
-| Receipt status | Exit code | Meaning |
+| Source profile | Admitted whole-program shape |
+| --- | --- |
+| Python (default) | One `print` of a closed signed i32 arithmetic expression |
+| [Python argv](docs/ARGV_PROFILE.md) | Guarded, bounded integer-input CLI with terminal branches |
+| [Python table CLI](docs/TEXT_PROFILE.md) | Bounded greedy encoding and ordered ASCII prefix scanning |
+| [TypeScript](docs/TYPESCRIPT_PROFILE.md) | One `console.log` of a closed signed i32 arithmetic expression; signed-zero cases outside the profile are rejected |
+| [Rust](docs/RUST_PROFILE.md) | One `fn main()` with a `println!("{}", expr);` for a closed i32 expression; both the original and the generated program are compiled and run |
+
+The Python core uses the standard library. The TypeScript profile requires
+Node 24.12 or later within major 24 (CI pins 24.24.0) and the explicitly
+installed TypeScript 6.0.3 parser. Rust
+requires trusted rustc 1.85.1 and the explicitly built
+[syntax frontend](rust_frontend/README.md), pinned to `syn` 2.0.98. These
+profiles do not handle arbitrary source, packages, frameworks, databases,
+network APIs or GUI applications.
+
+## What does “verified” mean?
+
+The translator admits the whole source before emitting Blood. Expected cases
+are not input to the emitter. The verifier runs the original and native
+candidate and compares stdout bytes, stderr bytes and exit status. The
+receipt distinguishes an emitted file from a tested executable:
+
+| Status | Exit | Meaning |
 | --- | ---: | --- |
-| `verified` | 0 | Source and target observations match every named expected case. |
-| `failed` | 1 | The migration attempted verification and did not pass. |
-| `unsupported` | 2 | The input lies outside the implemented contract. |
-| `not_run` | 3 | Adequate execution evidence is unavailable, e.g. no compiler. |
+| `verified` | 0 | Both programs matched every named expectation |
+| `failed` | 1 | Verification was attempted and did not pass |
+| `unsupported` | 2 | The source is outside the profile |
+| `not_run` | 3 | Adequate execution evidence is unavailable |
 
-A nonzero exit is intentional for an unverified outcome. A passing named case
-is not a proof of equivalence for all possible inputs, and the initial local
-harness does not certify target-only runtime isolation. Do not supply untrusted
-executables or run downloaded projects through the local harness.
+Matching finite cases is not proof of equivalence for every input. Nor does
+a local CLI receipt certify runtime isolation. For the archived nano-roman
+binary specifically, a separate reviewer ran it in a target-only worker with
+no Python or original source. The [manual baseline](benchmarks/nano-roman/README.md)
+was a different artifact, not this automatic migration.
 
-## Development and validation
+## Development
 
-```sh
-python3 -m unittest discover -s tests -v
-```
+Start with `python3 -m unittest discover -s tests -v`. For full conformance,
+set up [native compilers, the Node parser and the Rust frontend](docs/TOOLCHAIN.md);
+run the separate Node and locked Cargo suites as documented. The
+[native CI lane](https://github.com/senoldogann/blood-anything/actions/workflows/ci.yml)
+requires actual compiler execution and no skips. Portable-only success is
+not evidence of a native build.
 
-The Python test suite exercises the transformations and evidence contracts;
-TypeScript integration cases need the locked local Node/parser setup. Run the
-separate parser conformance suite with `node --test tests/test_typescript_frontend.mjs`.
-Rust cases need the reviewed [sidecar build](rust_frontend/README.md) and pinned
-actual rustc; use the sidecar's locked offline Cargo tests as well. Native tests
-require the trusted compiler. CI's native lane requires **all**
-conformance tests to run; a local green run with skipped tests is not evidence
-of a native Blood build or a performance improvement.
+[Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) ·
+[Benchmark protocol](docs/BENCHMARK.md) · [Execution policy](docs/SECURITY.md) ·
+[Contributing](CONTRIBUTING.md)
 
-The intended release standard is conservative:
+## Attribution
 
-- Separate translation, native build, execution and independent comparison.
-- Reject unsupported semantics explicitly; never relabel fallback execution
-  of the source as a full migration.
-- Compare observable output and exit behavior, not source-code resemblance.
-- Test real, licensed projects in isolated environments with pinned toolchains,
-  independent cases and recorded limitations.
-- Publish reproducible before/after correctness, latency, throughput and memory
-  measurements. Report regressions and missing coverage as well as improvements.
-
-## Project documentation
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Input-dependent CLI profile and case manifests](docs/ARGV_PROFILE.md)
-- [Closed TypeScript profile and its numeric boundaries](docs/TYPESCRIPT_PROFILE.md)
-- [Closed Rust profile and its native source build](docs/RUST_PROFILE.md)
-- [Ordered ASCII table CLI profile](docs/TEXT_PROFILE.md)
-- [First automatic real-entry evidence](benchmarks/nano-roman/AUTOMATIC.md)
-- [Pinned toolchain and native test command](docs/TOOLCHAIN.md)
-- [Research and reuse decisions](docs/RESEARCH.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Benchmark method](docs/BENCHMARK.md)
-- [Execution and security policy](docs/SECURITY.md)
-- [Contributing](CONTRIBUTING.md)
-
-## Attribution and license
-
-This independent project is not affiliated with the Blood language team or with
-other projects named Blood Anything. The following projects inform the broader
-design and comparison:
-
-- [Blood language](https://github.com/anomalyco/blood)
-- [Blood Anything (lw-xiong)](https://github.com/lw-xiong/blood-anything)
-- [Paint2Blood](https://github.com/haalp/paint2blood)
-- [Rust Anything](https://github.com/erkamyaman/rust-anything)
-- [Blood Web](https://github.com/anomalyco/blood-web)
-
-The [MIT license](LICENSE) covers this repository's original code. Any external
-source or benchmark data retains its own license and attribution requirements.
+This independent research preview is not affiliated with Anomaly's Blood
+team or with other projects named Blood Anything. See the [research notes](docs/RESEARCH.md)
+for prior art, including [lw-xiong/blood-anything](https://github.com/lw-xiong/blood-anything),
+[Paint2Blood](https://github.com/haalp/paint2blood), [Rust Anything](https://github.com/erkamyaman/rust-anything)
+and [Blood Web](https://github.com/anomalyco/blood-web). The [MIT license](LICENSE)
+covers original repository code. External source and derivatives retain their
+applicable [upstream notices](benchmarks/nano-roman/LICENSE).
