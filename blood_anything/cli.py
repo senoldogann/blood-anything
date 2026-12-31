@@ -507,7 +507,7 @@ def _migrate_owned_output(source: Path, output: Path, compiler: str | None, publ
             emitted = emit_blood_block(block_program).encode("utf-8")
         elif profile == STATE_PROFILE:
             from .blood_state_emit import emit_blood_state
-            from .data_ir import MAX_OUTPUT_BYTES, check_state_cli, validate_state_argv
+            from .data_ir import MAX_OUTPUT_BYTES, _admit_case_argv
             from .python_state import parse_python_state
 
             if not raw.isascii():
@@ -518,9 +518,9 @@ def _migrate_owned_output(source: Path, output: Path, compiler: str | None, publ
             assert cases_path is not None
             domains = ((0, max_arg_value),) * arg_count
             state_program = parse_python_state(text, domains)
-            certificate = check_state_cli(state_program, domains)
+            certificate, validate = _admit_case_argv(state_program, domains, state_cli=True)
             manifest_bytes, cases = read_case_manifest(
-                cases_path, validate_argv=partial(validate_state_argv, state_program, domains),
+                cases_path, validate_argv=validate,
                 max_expected_bytes=MAX_OUTPUT_BYTES,
             )
             receipt["observation"] = "owned-state-cli-process/v1"
@@ -584,7 +584,7 @@ def _migrate_owned_output(source: Path, output: Path, compiler: str | None, publ
             emitted = emit_blood_schema(schema_program, schema, domains).encode("utf-8")
         elif profile in FUNCTION_PROFILES:
             from .blood_data_emit import emit_blood_data
-            from .data_ir import MAX_OUTPUT_BYTES, check, result_schema, validate_argv
+            from .data_ir import MAX_OUTPUT_BYTES, _admit_case_argv, result_schema
             from .function_observation import observer_command
             from .python_data import parse_python_data
 
@@ -612,10 +612,10 @@ def _migrate_owned_output(source: Path, output: Path, compiler: str | None, publ
                 data_program = closure.program
             else:
                 data_program = parse_python_data(text, function, domains)
-            certificate = check(data_program, domains)
+            certificate, validate = _admit_case_argv(data_program, domains, state_cli=False)
             schema = result_schema(data_program)
             manifest_bytes, cases = read_case_manifest(
-                cases_path, validate_argv=partial(validate_argv, data_program, domains),
+                cases_path, validate_argv=validate,
                 max_expected_bytes=MAX_OUTPUT_BYTES,
             )
             if any(case.expected.exit_code != 0 or case.expected.stderr for case in cases):
