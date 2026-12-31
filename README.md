@@ -18,12 +18,18 @@ to 4,096 characters at expression depth 32.
 The optional [argv profile](docs/ARGV_PROFILE.md) admits a second narrow Python CLI
 shape: exact argument-count and decimal guards, checked integer arithmetic, and
 terminal branches. It builds one candidate and compares independently supplied
-stdout, stderr and exit observations across multiple named argv cases. Arbitrary
-Python, TypeScript, Rust, frameworks, package dependencies, databases, network
-APIs and graphical applications remain outside these profiles.
+stdout, stderr and exit observations across multiple named argv cases. The
+optional [TypeScript profile](docs/TYPESCRIPT_PROFILE.md) admits one whole
+`console.log(<closed integer expression>)` program using the pinned official
+TypeScript parser; it checks JavaScript-specific signed-zero and numeric bounds
+before using the same Blood backend. Arbitrary Python or TypeScript, Rust,
+frameworks, package dependencies, databases, network APIs and graphical
+applications remain outside these profiles.
 
 The tool generates readable Blood source and records what was verified. The
-core is Python 3.12 and needs no third-party Python packages. A trusted Blood 0.0.28 compiler is needed to attempt native execution; see the
+core is Python 3.12 and needs no third-party Python packages. Only the optional
+TypeScript profile needs a trusted Node 24 installation and the explicitly
+installed parser dependency. A trusted Blood 0.0.28 compiler is needed to attempt native execution; see the
 [pinned toolchain guide](docs/TOOLCHAIN.md). Blood is evolving rapidly, so a
 new compiler version is not presumed compatible.
 
@@ -53,6 +59,15 @@ python3 -m blood_anything migrate examples/argv/quantity.py \
   --out quantity-native --blood /path/to/blood
 ```
 
+For the closed TypeScript example, explicitly install its locked parser first:
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+python3 -m blood_anything migrate examples/typescript/calculation.ts \
+  --profile typescript/closed-i32-log/v1 \
+  --out typescript-native --blood /path/to/blood
+```
+
 Choose a new, nonexisting output directory under an existing parent. A
 successful translation writes `main.blood` and `package.blood`; inspection of
 `receipt.json`
@@ -77,10 +92,12 @@ executables or run downloaded projects through the local harness.
 python3 -m unittest discover -s tests -v
 ```
 
-The standard-library tests exercise the supported transformations and evidence
-contracts without requiring the native compiler; the native lane skips unless
-explicitly configured with a trusted compiler. A green run with skipped tests is
-not itself evidence of a native Blood build or a performance improvement.
+The Python test suite exercises the transformations and evidence contracts;
+TypeScript integration cases need the locked local Node/parser setup. Run the
+separate parser conformance suite with `node --test tests/test_typescript_frontend.mjs`.
+Native tests require the trusted compiler. CI's native lane requires **all**
+conformance tests to run; a local green run with skipped tests is not evidence
+of a native Blood build or a performance improvement.
 
 The intended release standard is conservative:
 
@@ -97,6 +114,7 @@ The intended release standard is conservative:
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Input-dependent CLI profile and case manifests](docs/ARGV_PROFILE.md)
+- [Closed TypeScript profile and its numeric boundaries](docs/TYPESCRIPT_PROFILE.md)
 - [Pinned toolchain and native test command](docs/TOOLCHAIN.md)
 - [Research and reuse decisions](docs/RESEARCH.md)
 - [Roadmap](docs/ROADMAP.md)

@@ -1,0 +1,11 @@
+{
+  "name": "blood-anything-typescript-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.12 <25"
+  },
+  "dependencies": {
+    "typescript": "6.0.3"
+  }
+}

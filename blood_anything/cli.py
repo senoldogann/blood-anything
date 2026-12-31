@@ -17,7 +17,8 @@ import tokenize
 from .blood_emit import emit_blood
 from .cases import Case, read_case_manifest
 from .evidence import Observation, Verdict, compare_observations, compare_source
-from .python_source import MAX_SOURCE_CHARS, UnsupportedSource, parse_python
+from .python_source import MAX_SOURCE_CHARS, IntProgram, UnsupportedSource, parse_python
+from .typescript_source import FrontendUnavailable, PARSER_PIN, decode_parser_response, node_environment
 
 PIN = "0.0.28"
 MANIFEST = 'Package {\n    name: "migrant"\n    version: "0.1.0"\n    entry: "migrant.main"\n}\n'
@@ -27,9 +28,10 @@ MAX_RAW = MAX_SOURCE_CHARS * 4
 CAPTURE_LIMIT = 65536
 CLOSED_PROFILE = "python/closed-i32-print/v1"
 ARGV_PROFILE = "python/argv-small-int/v1"
+TYPESCRIPT_PROFILE = "typescript/closed-i32-log/v1"
 
 
-def _read_source(path: Path) -> tuple[bytes, str]:
+def _read_source(path: Path, *, python_encoding: bool = True) -> tuple[bytes, str]:
     fd = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
     with os.fdopen(fd, "rb") as stream:
         if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
@@ -40,7 +42,7 @@ def _read_source(path: Path) -> tuple[bytes, str]:
     try:
         # CPython consults a coding cookie at execution. Do not validate text
         # under a different codec from the one used by the source process.
-        encoding, _ = tokenize.detect_encoding(io.BytesIO(raw).readline)
+        encoding = tokenize.detect_encoding(io.BytesIO(raw).readline)[0] if python_encoding else "utf-8-sig"
         if encoding not in ("utf-8", "utf-8-sig"):
             raise UnsupportedSource("source must use UTF-8")
         text = raw.decode(encoding)
@@ -49,14 +51,15 @@ def _read_source(path: Path) -> tuple[bytes, str]:
     return raw, text
 
 
-def _run(argv: list[str], cwd: Path, stdin: bytes = b"", timeout: int = 15) -> Observation:
+def _run(argv: list[str], cwd: Path, stdin: bytes = b"", timeout: int = 15,
+         *, environment: dict[str, str] | None = None) -> Observation:
     # Tools are trusted; these output/timeout bounds are NOT a security sandbox.
     # Files prevent an unexpected compiler diagnostic from exhausting RAM.
     with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
         try:
             proc = subprocess.Popen(
                 argv, cwd=cwd, stdin=subprocess.PIPE, stdout=output, stderr=errors,
-                start_new_session=(os.name == "posix"),
+                start_new_session=(os.name == "posix"), env=environment,
             )
         except OSError as error:
             return Observation(b"", b"", None, f"process start failed: {error.strerror}")
@@ -139,6 +142,7 @@ def _export_binary(binary: Path, tested_hash: str, emitted: bytes, outdir: Path,
 
 def _compile_and_compare(
     raw: bytes, expected: int, emitted: bytes, outdir: Path, executable: str | None, receipt: dict,
+    source_command: list[str], source_environment: dict[str, str] | None,
 ) -> None:
     with tempfile.TemporaryDirectory(prefix="blood-anything-") as scratch:
         working = Path(scratch)
@@ -146,11 +150,14 @@ def _compile_and_compare(
         for directory in (source_dir, build_dir, target_dir):
             directory.mkdir()
         # Validate a stable byte snapshot first; run that same snapshot via stdin.
-        # -I -S prevents site/project imports. No shell is involved.
-        source = _run([sys.executable, "-I", "-S", "-B", "-"], source_dir, raw)
+        # Each frontend chooses its isolated interpreter flags. No shell is involved.
+        source = _run(source_command, source_dir, raw, environment=source_environment)
         receipt["source_executed"] = source.exit_code is not None
-        if source.error or source.exit_code != 0:
-            receipt.update(status="failed", reason="source execution failed: " + _diagnostic(source))
+        expected_observation = Observation(f"{expected}\n".encode(), b"", 0)
+        source_verdict = compare_source(source, expected_observation)
+        if source_verdict.status != "verified":
+            receipt.update(status=source_verdict.status, reason=source_verdict.reason,
+                           mismatches=list(source_verdict.mismatches))
             return
         binary = _build_target(emitted, build_dir, executable, receipt)
         if binary is None:
@@ -159,7 +166,7 @@ def _compile_and_compare(
         # Never execute from the public output tree or use its mutable inputs.
         target = _run([str(binary)], target_dir)
         receipt["native_executed"] = target.exit_code is not None
-        verdict = compare_observations(source, target, Observation(f"{expected}\n".encode(), b"", 0))
+        verdict = compare_observations(source, target, expected_observation)
         receipt.update(status=verdict.status, reason=verdict.reason, mismatches=list(verdict.mismatches))
         if verdict.status == "verified":
             _export_binary(binary, tested_hash, emitted, outdir, receipt)
@@ -228,6 +235,34 @@ def _compile_and_compare_cases(
             _export_binary(binary, tested_hash, emitted, outdir, receipt)
 
 
+def _typescript_program(raw: bytes, text: str, receipt: dict) -> tuple[IntProgram, list[str], dict[str, str]]:
+    if len(text) > MAX_SOURCE_CHARS:
+        raise UnsupportedSource("source size exceeds supported limit")
+    located = shutil.which("node")
+    if not located:
+        raise FrontendUnavailable("trusted local Node runtime unavailable")
+    node = str(Path(located).resolve())
+    environment = node_environment()
+    with tempfile.TemporaryDirectory(prefix="blood-typescript-parser-") as temporary:
+        directory = Path(temporary)
+        version = _run([node, "--version"], directory, environment=environment)
+        version_text = version.stdout.decode("ascii", errors="replace").strip()
+        if version.error or version.exit_code != 0 or version.stderr or not re.fullmatch(r"v[0-9]{1,3}\.[0-9]{1,4}\.[0-9]{1,4}", version_text):
+            raise FrontendUnavailable("cannot identify trusted Node runtime")
+        receipt["source_runtime_version"] = version_text
+        major, minor, _patch = (int(part) for part in version_text[1:].split("."))
+        if major != 24 or minor < 12:
+            raise FrontendUnavailable("TypeScript profile requires trusted Node 24.12 or newer within major 24")
+        script = Path(__file__).with_name("typescript_frontend.mjs").resolve()
+        result = _run([node, str(script)], directory, raw, environment=environment)
+        program = decode_parser_response(result)
+    receipt["source_adapter_version"] = PARSER_PIN
+    # The admitted TypeScript is deliberately a JavaScript-compatible subset.
+    # Run the same bytes in Node's built-in TypeScript stdin mode, rather
+    # than a TypeScript compiler's emitted replacement.
+    return program, [node, "--input-type=commonjs-typescript", "-"], environment
+
+
 def migrate(source: Path, output: Path, compiler: str | None, *,
             profile: str = CLOSED_PROFILE, cases_path: Path | None = None) -> int:
     try:
@@ -245,15 +280,16 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
         del receipt["case"]
         receipt["cases"] = []
     try:
-        if profile not in (CLOSED_PROFILE, ARGV_PROFILE):
+        if profile not in (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE):
             raise UnsupportedSource("unsupported migration profile")
-        if profile == CLOSED_PROFILE and cases_path is not None:
-            raise UnsupportedSource("closed-expression profile does not accept a case manifest")
+        if profile != ARGV_PROFILE and cases_path is not None:
+            raise UnsupportedSource("closed-expression profiles do not accept a case manifest")
         if profile == ARGV_PROFILE and cases_path is None:
             raise UnsupportedSource("argv profile requires a case manifest")
-        if source.suffix != ".py":
-            raise UnsupportedSource("first profile accepts only .py source files")
-        raw, text = _read_source(source)
+        expected_suffix = ".ts" if profile == TYPESCRIPT_PROFILE else ".py"
+        if source.suffix != expected_suffix:
+            raise UnsupportedSource(f"selected profile accepts only {expected_suffix} source files")
+        raw, text = _read_source(source, python_encoding=profile != TYPESCRIPT_PROFILE)
         receipt["source_sha256"] = hashlib.sha256(raw).hexdigest()
         if profile == ARGV_PROFILE:
             from .blood_argv_emit import emit_blood_argv
@@ -265,21 +301,29 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
             receipt["case_count"] = len(cases)
             program = parse_python_argv(text)
             emitted = emit_blood_argv(program).encode("utf-8")
+        elif profile == TYPESCRIPT_PROFILE:
+            program, source_command, source_environment = _typescript_program(raw, text, receipt)
+            emitted = emit_blood(program.expression).encode("utf-8")
         else:
             program = parse_python(text)
+            source_command = [sys.executable, "-I", "-S", "-B", "-"]
+            source_environment = None
             emitted = emit_blood(program.expression).encode("utf-8")
         with (output / "main.blood").open("xb") as stream:
             stream.write(emitted)
         with (output / "package.blood").open("xb") as stream:
             stream.write(MANIFEST.encode("utf-8"))
         receipt["target_source_sha256"] = hashlib.sha256(emitted).hexdigest()
-        if profile == ARGV_PROFILE:
+        if profile in (ARGV_PROFILE, TYPESCRIPT_PROFILE):
             receipt["target_manifest_sha256"] = hashlib.sha256(MANIFEST.encode("utf-8")).hexdigest()
         located = shutil.which("blood") if compiler is None else str(Path(compiler).resolve())
         if profile == ARGV_PROFILE:
             _compile_and_compare_cases(raw, cases, emitted, output.resolve(), located, receipt)
         else:
-            _compile_and_compare(raw, program.value, emitted, output.resolve(), located, receipt)
+            _compile_and_compare(raw, program.value, emitted, output.resolve(), located, receipt,
+                                 source_command, source_environment)
+    except FrontendUnavailable as error:
+        receipt.update(status="not_run", reason=str(error))
     except UnsupportedSource as error:
         receipt.update(status="unsupported", reason=str(error))
     except OSError as error:
@@ -302,7 +346,7 @@ def main(argv: list[str] | None = None) -> int:
     migrate_cmd.add_argument("source", type=Path)
     migrate_cmd.add_argument("--out", type=Path, required=True, help="new, nonexisting directory")
     migrate_cmd.add_argument("--blood", metavar="PATH", help=f"trusted Blood {PIN} executable; defaults to PATH")
-    migrate_cmd.add_argument("--profile", choices=(CLOSED_PROFILE, ARGV_PROFILE), default=CLOSED_PROFILE)
+    migrate_cmd.add_argument("--profile", choices=(CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE), default=CLOSED_PROFILE)
     migrate_cmd.add_argument("--cases", type=Path, help="independent JSON case manifest (argv profile only)")
     args = parser.parse_args(argv)
     return migrate(args.source, args.out, args.blood, profile=args.profile, cases_path=args.cases)

@@ -52,10 +52,32 @@ standard-library lane and runs on pull requests and pushes to `main` on
 GitHub's Ubuntu 24.04 x86-64 hosted runner. Its
 [image manifest](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md)
 currently lists Clang 16, 17 and 18; the job uses a preinstalled compatible
-Clang and records its version, failing if unavailable. No package installer,
-model API, secret or global tool installation is used.
+Clang and records its version, failing if unavailable. No system package
+installation, model API, secret or global tool installation is used.
 
-Each job downloads the exact pinned release archive over HTTPS, checks both
+Both CI lanes also use
+[Node.js 24.24.0 LTS](https://nodejs.org/en/blog/release/v24.24.0), through the
+[pinned setup-node v7.2.0 release](https://github.com/actions/setup-node/releases/tag/v7.2.0).
+They explicitly install the TypeScript 6.0.3 parser from the checked-in
+`package-lock.json`. Its resolved registry URL and integrity digest are
+fixed; npm's lifecycle scripts, audit and funding requests are disabled.
+Missing Node.js, npm, or a parser version mismatch fails the setup step rather
+than disabling TypeScript conformance. Both lanes run the Node frontend suite
+and reject skips or cancellations. Local contributors can reproduce this
+setup and the frontend tests from the repository root:
+
+```sh
+node --version
+npm ci --ignore-scripts --no-audit --no-fund
+node -p 'require("typescript").version'
+node --test tests/test_typescript_frontend.mjs
+```
+
+This explicit setup may fetch the pinned parser from the public npm registry.
+The migration CLI does not install it or any other dependencies implicitly.
+Do not commit `node_modules/`.
+
+The native job downloads the exact pinned release archive over HTTPS, checks both
 size and SHA-256 before extraction into runner scratch, and uses a fresh
 compiler cache in the runner's home directory. The native test step sets
 `BLOOD_OFFLINE=1`, discovers the expected real-compiler conformance tests and
