@@ -52,6 +52,18 @@ wire record. Tuple/list and bool/int identity remain explicit; neither source
 result nor case oracle participates in emission. This is a new function result
 protocol, not equivalence to the source file's original CLI or whole project.
 
+## Byte-exact declaration closure
+
+The [declared closure profile](CLOSURE_PROFILE.md) adds a separate extraction
+stage before the typed data gate. Catalog the bounded original file without
+importing it; derive lexical function and literal binding dependencies;
+inventory all original bytes, including excluded spans; reconstruct only
+selected declaration bytes. Independently validate the selection, spans,
+hashes, syntax and typed program. Run actual CPython only against that
+privately admitted declaration snapshot. The receipt binds both original and
+extracted artifact hashes and explicitly distinguishes this partial observation
+from full module initialization or whole-application verification.
+
 ## Stages
 
 1. **Admit, without executing.** Read bounded source and parse it with the source-language adapter. Identify the whole program's entry point, literals, operators and effects. Return typed, source-located blockers rather than skipping unknown nodes.

@@ -39,10 +39,12 @@ TYPESCRIPT_PROFILE = "typescript/closed-i32-log/v1"
 TEXT_PROFILE = "python/ordered-ascii-table-cli/v1"
 BLOCK_PROFILE = "python/bounded-cli/v1"
 DATA_PROFILE = "python/bounded-data-function/v1"
-CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE, BLOCK_PROFILE, DATA_PROFILE)
-DOMAIN_PROFILES = (BLOCK_PROFILE, DATA_PROFILE)
+CLOSURE_PROFILE = "python/declared-function-closure/v1"
+FUNCTION_PROFILES = (DATA_PROFILE, CLOSURE_PROFILE)
+CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE, BLOCK_PROFILE, *FUNCTION_PROFILES)
+DOMAIN_PROFILES = (BLOCK_PROFILE, *FUNCTION_PROFILES)
 PROFILES = (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE,
-            BLOCK_PROFILE, DATA_PROFILE)
+            BLOCK_PROFILE, *FUNCTION_PROFILES)
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,13 +53,14 @@ class InterpretedSource:
     environment: dict[str, str]
 
 
-def _read_source(path: Path, *, python_encoding: bool = True) -> tuple[bytes, str]:
+def _read_source(path: Path, *, python_encoding: bool = True,
+                 max_raw: int = MAX_RAW) -> tuple[bytes, str]:
     fd = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
     with os.fdopen(fd, "rb") as stream:
         if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
             raise UnsupportedSource("source must be a regular file")
-        raw = stream.read(MAX_RAW + 1)
-    if len(raw) > MAX_RAW:
+        raw = stream.read(max_raw + 1)
+    if len(raw) > max_raw:
         raise UnsupportedSource("source size exceeds supported limit")
     try:
         # CPython consults a coding cookie at execution. Do not validate text
@@ -149,8 +152,10 @@ def _hash_file(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def _export_binary(binary: Path, tested_hash: str, emitted: bytes, outdir: Path, receipt: dict) -> None:
-    for name, snapshot in (("main.blood", emitted), ("package.blood", MANIFEST.encode("utf-8"))):
+def _export_binary(binary: Path, tested_hash: str, emitted: bytes, outdir: Path, receipt: dict,
+                   extra_exports: tuple[tuple[str, bytes], ...] = ()) -> None:
+    for name, snapshot in (("main.blood", emitted), ("package.blood", MANIFEST.encode("utf-8")),
+                           *extra_exports):
         with (outdir / name).open("rb") as stream:
             if stream.read(len(snapshot) + 1) != snapshot:
                 receipt.update(status="failed", reason=f"exported {name} changed during verification")
@@ -264,7 +269,7 @@ def _collect_mismatches(records: list[dict]) -> list[str]:
 
 def _compile_and_compare_cases(
     raw: bytes, cases: tuple[Case, ...], emitted: bytes, outdir: Path, executable: str | None, receipt: dict,
-    source_plan: InterpretedSource,
+    source_plan: InterpretedSource, extra_exports: tuple[tuple[str, bytes], ...] = (),
 ) -> None:
     with tempfile.TemporaryDirectory(prefix="blood-anything-") as scratch:
         root = Path(scratch)
@@ -312,7 +317,7 @@ def _compile_and_compare_cases(
             receipt.update(status="not_run", reason="at least one native observation unavailable")
         else:
             receipt.update(status="verified", reason=f"both processes matched all {len(cases)} expected cases")
-            _export_binary(binary, tested_hash, emitted, outdir, receipt)
+            _export_binary(binary, tested_hash, emitted, outdir, receipt, extra_exports)
 
 
 def _typescript_program(raw: bytes, text: str, receipt: dict) -> tuple[IntProgram, list[str], dict[str, str]]:
@@ -387,6 +392,10 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
     }
     if profile == RUST_PROFILE:
         receipt["source_compiled"] = False
+    if profile == CLOSURE_PROFILE:
+        # Only the selected declaration snapshot may later be executed.
+        receipt["module_initialized"] = False
+        receipt["observation"] = "declared-function-closure-result/v1"
     if profile in CASE_PROFILES:
         del receipt["case"]
         receipt["cases"] = []
@@ -397,9 +406,9 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
             raise UnsupportedSource("explicit argument domain options require a bounded-domain profile")
         if profile in DOMAIN_PROFILES and (arg_count is None or max_arg_value is None):
             raise UnsupportedSource("selected profile requires an explicit argument domain")
-        if profile != DATA_PROFILE and function is not None:
+        if profile not in FUNCTION_PROFILES and function is not None:
             raise UnsupportedSource("function selector requires the bounded function profile")
-        if profile == DATA_PROFILE and function is None:
+        if profile in FUNCTION_PROFILES and function is None:
             raise UnsupportedSource("bounded function profile requires a function selector")
         if profile != RUST_PROFILE and (rustc is not None or rust_frontend is not None):
             raise UnsupportedSource("Rust compiler/frontend options require the Rust profile")
@@ -410,8 +419,15 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
         expected_suffix = {TYPESCRIPT_PROFILE: ".ts", RUST_PROFILE: ".rs"}.get(profile, ".py")
         if source.suffix != expected_suffix:
             raise UnsupportedSource(f"selected profile accepts only {expected_suffix} source files")
-        raw, text = _read_source(source, python_encoding=profile not in (TYPESCRIPT_PROFILE, RUST_PROFILE))
+        max_raw = MAX_RAW
+        if profile == CLOSURE_PROFILE:
+            from .python_closure import MAX_BYTES
+            max_raw = MAX_BYTES
+        raw, text = _read_source(source, python_encoding=profile not in (TYPESCRIPT_PROFILE, RUST_PROFILE),
+                                 max_raw=max_raw)
         receipt["source_sha256"] = hashlib.sha256(raw).hexdigest()
+        observed_raw = raw
+        extra_exports: tuple[tuple[str, bytes], ...] = ()
         if profile == ARGV_PROFILE:
             from .blood_argv_emit import emit_blood_argv
             from .python_argv import parse_python_argv, validate_argv
@@ -469,7 +485,7 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
                 "max_output_bytes": certificate.max_output_bytes,
             }
             emitted = emit_blood_block(block_program).encode("utf-8")
-        elif profile == DATA_PROFILE:
+        elif profile in FUNCTION_PROFILES:
             from .blood_data_emit import emit_blood_data
             from .data_ir import MAX_OUTPUT_BYTES, check, result_schema, validate_argv
             from .function_observation import observer_command
@@ -482,7 +498,23 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
                 raise UnsupportedSource("invalid bounded function argument domain")
             assert cases_path is not None and function is not None
             domains = ((0, max_arg_value),) * arg_count
-            data_program = parse_python_data(text, function, domains)
+            if profile == CLOSURE_PROFILE:
+                from .closure_proof import verify_python_closure
+                from .python_closure import extract_python_closure
+                closure = extract_python_closure(raw, function, domains)
+                observed_raw = closure.source
+                inventory = closure.manifest()
+                admitted = verify_python_closure(raw, observed_raw, inventory, domains, function=function)
+                if admitted != closure.program:
+                    raise UnsupportedSource("independent declaration closure proof disagrees with extractor")
+                closure_manifest = (json.dumps(inventory, indent=2, sort_keys=True) + "\n").encode("utf-8")
+                extra_exports = (("closure.py", observed_raw), ("closure.json", closure_manifest))
+                receipt["declared_closure_sha256"] = hashlib.sha256(observed_raw).hexdigest()
+                receipt["closure_manifest_sha256"] = hashlib.sha256(closure_manifest).hexdigest()
+                receipt["source_executed_scope"] = "selected-declarations-only"
+                data_program = closure.program
+            else:
+                data_program = parse_python_data(text, function, domains)
             certificate = check(data_program, domains)
             schema = result_schema(data_program)
             manifest_bytes, cases = read_case_manifest(
@@ -493,7 +525,8 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
                 raise UnsupportedSource("pure function cases must expect successful return and empty stderr")
             receipt["function"] = function
             receipt["result_schema"] = schema
-            receipt["observation"] = "typed-function-result/v1"
+            if profile == DATA_PROFILE:
+                receipt["observation"] = "typed-function-result/v1"
             receipt["cases_manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
             receipt["case_count"] = len(cases)
             receipt["static_bounds"] = {
@@ -516,6 +549,9 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
             program = parse_python(text)
             source_plan = InterpretedSource([sys.executable, "-I", "-S", "-B", "-"], runtime_environment())
             emitted = emit_blood(program.expression).encode("utf-8")
+        for name, snapshot in extra_exports:
+            with (output / name).open("xb") as stream:
+                stream.write(snapshot)
         with (output / "main.blood").open("xb") as stream:
             stream.write(emitted)
         with (output / "package.blood").open("xb") as stream:
@@ -525,9 +561,10 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
             receipt["target_manifest_sha256"] = hashlib.sha256(MANIFEST.encode("utf-8")).hexdigest()
         located = shutil.which("blood") if compiler is None else str(Path(compiler).resolve())
         if profile in CASE_PROFILES:
-            if profile != DATA_PROFILE:
+            if profile not in FUNCTION_PROFILES:
                 source_plan = InterpretedSource([sys.executable, "-I", "-S", "-B", "-"], runtime_environment())
-            _compile_and_compare_cases(raw, cases, emitted, output.resolve(), located, receipt, source_plan)
+            _compile_and_compare_cases(observed_raw, cases, emitted, output.resolve(), located, receipt,
+                                       source_plan, extra_exports)
         else:
             _compile_and_compare(raw, program.value, emitted, output.resolve(), located, receipt, source_plan)
     except FrontendUnavailable as error:
@@ -555,7 +592,7 @@ def main(argv: list[str] | None = None) -> int:
     migrate_cmd.add_argument("--out", type=Path, required=True, help="new, nonexisting directory")
     migrate_cmd.add_argument("--blood", metavar="PATH", help=f"trusted Blood {PIN} executable; defaults to PATH")
     migrate_cmd.add_argument("--profile", choices=PROFILES, default=CLOSED_PROFILE)
-    migrate_cmd.add_argument("--function", help="selected pure function (bounded function profile only)")
+    migrate_cmd.add_argument("--function", help="selected pure function (function profiles only)")
     migrate_cmd.add_argument("--cases", type=Path, help="independent JSON case manifest (multi-case profiles only)")
     migrate_cmd.add_argument("--rustc", metavar="PATH", help="trusted pinned actual rustc executable (Rust profile only)")
     migrate_cmd.add_argument("--rust-frontend", metavar="PATH", help="trusted pinned Rust parser sidecar (Rust profile only)")

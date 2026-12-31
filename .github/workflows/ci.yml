@@ -156,6 +156,7 @@ jobs:
               "test_rust_independent.RustIndependentContract.test_outside_frozen_grammar_is_rejected_without_rustc_compilation",
               "test_rust_semantics.RustProtocolSemanticsTests.test_compiler_identity_rejects_malformed_duplicate_and_missing_pin_fields",
               "test_rust_semantics.RustProtocolSemanticsTests.test_compiler_loader_path_may_not_include_relative_or_empty_directories",
+              "test_pylint_exit_archive.PylintExitArchiveTests.test_archived_evidence_is_internally_consistent",
               "test_rust_semantics.RustProtocolSemanticsTests.test_exact_admitted_record_and_signed_i32_extrema",
               "test_rust_semantics.RustProtocolSemanticsTests.test_independent_integer_validation_rejects_lies_and_illegal_intermediates",
               "test_rust_semantics.RustProtocolSemanticsTests.test_malformed_or_ambiguous_protocol_cannot_establish_admission",
@@ -166,11 +167,11 @@ jobs:
           }
           missing = sorted(required - set(test_ids(suite)))
           if missing:
-              raise SystemExit("Required Rust source tests not discovered: " + ", ".join(missing))
+              raise SystemExit("Required portable conformance tests not discovered: " + ", ".join(missing))
           result = unittest.TextTestRunner(verbosity=2).run(suite)
           skipped = sorted(test.id() for test, _ in result.skipped if test.id() in required)
           if skipped:
-              print("Required Rust source tests skipped: " + ", ".join(skipped), file=sys.stderr)
+              print("Required portable conformance tests skipped: " + ", ".join(skipped), file=sys.stderr)
           sys.exit(0 if result.wasSuccessful() and not skipped else 1)
           PYTHON
 
@@ -400,6 +401,14 @@ jobs:
               "test_data_orchestration.DataOrchestrationTests.test_missing_compiler_preserves_executed_source_cases_and_shape",
               "test_data_orchestration.DataOrchestrationTests.test_known_bad_oracle_mismatch_cannot_be_masked_by_missing_compiler",
               "test_data_orchestration.DataOrchestrationTests.test_source_full_module_not_just_selected_function_must_be_admitted",
+              "test_closure_orchestration.ClosureOrchestrationTests.test_native_export_rejects_changed_public_closure_manifest",
+              "test_pylint_exit_independent.PylintExitIndependentTests.test_native_all_masks_against_independent_reviewed_closure",
+              "test_pylint_exit_independent.PylintExitIndependentTests.test_pinned_source_and_independent_frozen_values",
+              "test_python_closure.ExtractionTests.test_exact_slice_and_complete_inventory",
+              "test_python_closure.ExtractionTests.test_unsupported_boundary_rejects_before_any_source_result",
+              "test_closure_orchestration.ClosureOrchestrationTests.test_only_exact_selected_closure_is_executed_and_recorded",
+              "test_closure_orchestration.ClosureOrchestrationTests.test_independent_proof_rejects_mismatched_extracted_snapshot_before_execution",
+              "test_closure_proof.ClosureProofTests.test_reject_provenance_fields_and_incomplete_inventories",
               "test_rust_independent.RustIndependentContract.test_native_independent_rust_observations",
               "test_process_environment.ProcessEnvironmentTests.test_native_runtime_and_compiler_do_not_inherit_preload",
               "test_rust_independent.RustIndependentContract.test_no_blood_never_certifies_an_emitted_candidate",
@@ -407,6 +416,7 @@ jobs:
               "test_rust_independent.RustIndependentContract.test_outside_frozen_grammar_is_rejected_without_rustc_compilation",
               "test_rust_semantics.RustProtocolSemanticsTests.test_compiler_identity_rejects_malformed_duplicate_and_missing_pin_fields",
               "test_rust_semantics.RustProtocolSemanticsTests.test_compiler_loader_path_may_not_include_relative_or_empty_directories",
+              "test_pylint_exit_archive.PylintExitArchiveTests.test_archived_evidence_is_internally_consistent",
               "test_rust_semantics.RustProtocolSemanticsTests.test_exact_admitted_record_and_signed_i32_extrema",
               "test_rust_semantics.RustProtocolSemanticsTests.test_independent_integer_validation_rejects_lies_and_illegal_intermediates",
               "test_rust_semantics.RustProtocolSemanticsTests.test_malformed_or_ambiguous_protocol_cannot_establish_admission",
