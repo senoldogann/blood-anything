@@ -40,11 +40,12 @@ TEXT_PROFILE = "python/ordered-ascii-table-cli/v1"
 BLOCK_PROFILE = "python/bounded-cli/v1"
 DATA_PROFILE = "python/bounded-data-function/v1"
 CLOSURE_PROFILE = "python/declared-function-closure/v1"
+STATE_PROFILE = "python/owned-state-cli/v1"
 FUNCTION_PROFILES = (DATA_PROFILE, CLOSURE_PROFILE)
-CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE, BLOCK_PROFILE, *FUNCTION_PROFILES)
-DOMAIN_PROFILES = (BLOCK_PROFILE, *FUNCTION_PROFILES)
+CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE, BLOCK_PROFILE, STATE_PROFILE, *FUNCTION_PROFILES)
+DOMAIN_PROFILES = (BLOCK_PROFILE, STATE_PROFILE, *FUNCTION_PROFILES)
 PROFILES = (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE,
-            BLOCK_PROFILE, *FUNCTION_PROFILES)
+            BLOCK_PROFILE, STATE_PROFILE, *FUNCTION_PROFILES)
 
 
 @dataclass(frozen=True, slots=True)
@@ -485,6 +486,33 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
                 "max_output_bytes": certificate.max_output_bytes,
             }
             emitted = emit_blood_block(block_program).encode("utf-8")
+        elif profile == STATE_PROFILE:
+            from .blood_state_emit import emit_blood_state
+            from .data_ir import MAX_OUTPUT_BYTES, check_state_cli, validate_state_argv
+            from .python_state import parse_python_state
+
+            if not raw.isascii():
+                raise UnsupportedSource("owned-state profile requires ASCII source bytes")
+            if (type(arg_count) is not int or not 0 <= arg_count <= 4 or
+                    type(max_arg_value) is not int or not 0 <= max_arg_value <= 9999):
+                raise UnsupportedSource("invalid owned-state argument domain")
+            assert cases_path is not None
+            domains = ((0, max_arg_value),) * arg_count
+            state_program = parse_python_state(text, domains)
+            certificate = check_state_cli(state_program, domains)
+            manifest_bytes, cases = read_case_manifest(
+                cases_path, validate_argv=partial(validate_state_argv, state_program, domains),
+                max_expected_bytes=MAX_OUTPUT_BYTES,
+            )
+            receipt["observation"] = "owned-state-cli-process/v1"
+            receipt["cases_manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
+            receipt["case_count"] = len(cases)
+            receipt["static_bounds"] = {
+                "arg_count": arg_count, "max_arg_value": max_arg_value,
+                "max_work": certificate.max_work, "max_result_cells": certificate.max_result_cells,
+                "max_output_bytes": certificate.max_output_bytes,
+            }
+            emitted = emit_blood_state(state_program, domains).encode("utf-8")
         elif profile in FUNCTION_PROFILES:
             from .blood_data_emit import emit_blood_data
             from .data_ir import MAX_OUTPUT_BYTES, check, result_schema, validate_argv

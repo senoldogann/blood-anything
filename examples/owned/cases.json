@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "case-0",
+      "argv": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected": {
+        "stdout": "Inventory scan\nClear\n0\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case-1",
+      "argv": [
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "expected": {
+        "stdout": "Inventory scan\nSelected items:\n\n  ! crate's tag\n\nAttention\n3\n",
+        "stderr": "",
+        "exit_code": 3
+      }
+    },
+    {
+      "id": "case-2",
+      "argv": [
+        "1",
+        "1",
+        "1",
+        "0"
+      ],
+      "expected": {
+        "stdout": "Inventory scan\nSelected items:\n\n  ! crate's tag\n\nClear\n0\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "case-3",
+      "argv": [
+        "15",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected": {
+        "stdout": "Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n2\n",
+        "stderr": "",
+        "exit_code": 2
+      }
+    },
+    {
+      "id": "case-4",
+      "argv": [
+        "0015",
+        "0015",
+        "0000",
+        "0015"
+      ],
+      "expected": {
+        "stdout": "Inventory scan\nSelected items:\n\n  ! crate's tag\n  ! shelf \"east\"\n  ! both '\" and \\\n  ! \n\nAttention\n3\n",
+        "stderr": "",
+        "exit_code": 3
+      }
+    }
+  ]
+}

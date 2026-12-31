@@ -64,6 +64,17 @@ privately admitted declaration snapshot. The receipt binds both original and
 extracted artifact hashes and explicitly distinguishes this partial observation
 from full module initialization or whole-application verification.
 
+## Owned local state and ordered CLI effects
+
+The [owned-state CLI profile](STATE_PROFILE.md) uses the bounded typed value
+layer with a separately admitted mutable source owner, checked immutable
+replacement, projection and finite fold. A pure lowered root returns the
+ordered bounded stdout trace and checked process status. The native entry
+emits the exact trace rather than the pure-function JSON wire, while the
+original source runs as a normal complete CLI. Reject aliasing or unknown
+effects before either process. This supports completed-process observations,
+not original mutable object identity or exact interactive timing.
+
 ## Stages
 
 1. **Admit, without executing.** Read bounded source and parse it with the source-language adapter. Identify the whole program's entry point, literals, operators and effects. Return typed, source-located blockers rather than skipping unknown nodes.
