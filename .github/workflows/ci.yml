@@ -187,6 +187,10 @@ jobs:
               "test_argv_independent.ArgvIndependentContract.test_native_all_declared_and_additional_cases",
               "test_argv_independent.ArgvIndependentContract.test_independent_wrong_gold_cannot_be_overruled_by_matching_programs",
               "test_typescript_independent.TypeScriptIndependentContract.test_native_independent_typescript_observations",
+              "test_blood_text_emit.BloodTextEmitterTests.test_native_unrelated_tables_mutation_and_domain_bounds",
+              "test_text_independent.TextIndependentContract.test_native_independent_weighted_table",
+              "test_text_independent.TextIndependentContract.test_native_table_data_drives_behavior",
+              "test_nano_roman_integration.NanoRomanAutomaticContract.test_native_pinned_nano_roman_automatic_migration",
           }
           missing = sorted(required - set(test_ids(suite)))
           if missing:

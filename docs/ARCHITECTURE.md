@@ -20,6 +20,10 @@ The second explicit profile admits one guarded Python integer-input CLI. It lowe
 
 Independent expected cases enter only the runner, never the emitter. A validated, nonempty immutable case set has unique IDs and unique argv vectors. Observe every original case first. If any observation differs, fail; if none differs but one is unavailable, withhold proof. Otherwise build once, observe the same private native binary under every case's argv and compare each against its independently specified exit/stdout/stderr. Normal nonzero exit may be correct; crashes and missing observations are not. A known mismatch dominates incompleteness. Export only after all match and artifact digests remain intact. None of these steps attest target-only runtime isolation.
 
+## Bounded table-driven CLI profile
+
+A structural recognizer admits an entire, explicitly delimited source module and lowers data-flow roles to typed immutable `TextProgram`/`GreedyEncode`/`OrderedPrefixDecode`/`EntryPlan` nodes; it neither dispatches on source identity nor assumes a special table. A static recurrence bounds every token repeat and total encoding length; positive token widths and the bounded ASCII join prove prefix-scan progress and score bounds. The emitter recomputes these certificates and adds domain checks before native string processing. The existing independent multi-case harness validates the *source-defined joined domain* for every case before either process runs, then observes the original and one compiled candidate. The same candidate serves every input, including new cases; the oracle never enters emission. The first reviewed real upstream CLI entry is documented in [the automatic benchmark evidence](../benchmarks/nano-roman/AUTOMATIC.md); the supported grammar and limits are in [the text profile](TEXT_PROFILE.md). This is not arbitrary code or whole-package translation.
+
 ## Stages
 
 1. **Admit, without executing.** Read bounded source and parse it with the source-language adapter. Identify the whole program's entry point, literals, operators and effects. Return typed, source-located blockers rather than skipping unknown nodes.

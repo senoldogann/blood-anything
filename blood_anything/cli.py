@@ -1,5 +1,6 @@
 """Migrate a reviewed single-file Python fixture; do not modify the source."""
 import argparse
+from functools import partial
 import hashlib
 import io
 import json
@@ -15,7 +16,7 @@ import tempfile
 import tokenize
 
 from .blood_emit import emit_blood
-from .cases import Case, read_case_manifest
+from .cases import Case, MAX_EXPECTED_BYTES, read_case_manifest
 from .evidence import Observation, Verdict, compare_observations, compare_source
 from .python_source import MAX_SOURCE_CHARS, IntProgram, UnsupportedSource, parse_python
 from .typescript_source import FrontendUnavailable, PARSER_PIN, decode_parser_response, node_environment
@@ -29,6 +30,8 @@ CAPTURE_LIMIT = 65536
 CLOSED_PROFILE = "python/closed-i32-print/v1"
 ARGV_PROFILE = "python/argv-small-int/v1"
 TYPESCRIPT_PROFILE = "typescript/closed-i32-log/v1"
+TEXT_PROFILE = "python/ordered-ascii-table-cli/v1"
+CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE)
 
 
 def _read_source(path: Path, *, python_encoding: bool = True) -> tuple[bytes, str]:
@@ -271,21 +274,21 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
         print(f"Output must be a new directory under an existing parent: {error.strerror}", file=sys.stderr)
         return 2
     receipt = {
-        "schema_version": 2 if profile == ARGV_PROFILE else 1, "profile": profile,
+        "schema_version": 2 if profile in CASE_PROFILES else 1, "profile": profile,
         "status": "not_run", "reason": "not started", "source_executed": False,
         "target_compiled": False, "native_executed": False, "runtime_isolation_verified": False,
         "case": "one invocation with no CLI arguments", "mismatches": [],
     }
-    if profile == ARGV_PROFILE:
+    if profile in CASE_PROFILES:
         del receipt["case"]
         receipt["cases"] = []
     try:
-        if profile not in (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE):
+        if profile not in (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE):
             raise UnsupportedSource("unsupported migration profile")
-        if profile != ARGV_PROFILE and cases_path is not None:
+        if profile not in CASE_PROFILES and cases_path is not None:
             raise UnsupportedSource("closed-expression profiles do not accept a case manifest")
-        if profile == ARGV_PROFILE and cases_path is None:
-            raise UnsupportedSource("argv profile requires a case manifest")
+        if profile in CASE_PROFILES and cases_path is None:
+            raise UnsupportedSource("selected argv profile requires a case manifest")
         expected_suffix = ".ts" if profile == TYPESCRIPT_PROFILE else ".py"
         if source.suffix != expected_suffix:
             raise UnsupportedSource(f"selected profile accepts only {expected_suffix} source files")
@@ -293,14 +296,36 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
         receipt["source_sha256"] = hashlib.sha256(raw).hexdigest()
         if profile == ARGV_PROFILE:
             from .blood_argv_emit import emit_blood_argv
-            from .python_argv import parse_python_argv
+            from .python_argv import parse_python_argv, validate_argv
 
             assert cases_path is not None
-            manifest_bytes, cases = read_case_manifest(cases_path)
+            manifest_bytes, cases = read_case_manifest(cases_path, validate_argv=validate_argv,
+                                                       max_expected_bytes=MAX_EXPECTED_BYTES)
             receipt["cases_manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
             receipt["case_count"] = len(cases)
             program = parse_python_argv(text)
             emitted = emit_blood_argv(program).encode("utf-8")
+        elif profile == TEXT_PROFILE:
+            from .blood_text_emit import emit_blood_text
+            from .python_text import (MAX_INPUT_INTEGER, MAX_JOINED_LENGTH, MAX_OUTPUT_LENGTH,
+                                      parse_python_text, validate_text_argv)
+
+            assert cases_path is not None
+            text_program = parse_python_text(text)
+            manifest_bytes, cases = read_case_manifest(
+                cases_path, validate_argv=partial(validate_text_argv, text_program),
+                max_expected_bytes=MAX_OUTPUT_LENGTH + 1,
+            )
+            receipt["cases_manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
+            receipt["case_count"] = len(cases)
+            receipt["static_bounds"] = {
+                "max_joined_bytes": MAX_JOINED_LENGTH,
+                "max_decimal_value": MAX_INPUT_INTEGER,
+                "max_encoded_bytes": text_program.encode.max_output_length,
+                "max_decoded_score": text_program.decode.max_score,
+                "table_rows": len(text_program.table),
+            }
+            emitted = emit_blood_text(text_program).encode("utf-8")
         elif profile == TYPESCRIPT_PROFILE:
             program, source_command, source_environment = _typescript_program(raw, text, receipt)
             emitted = emit_blood(program.expression).encode("utf-8")
@@ -314,10 +339,10 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
         with (output / "package.blood").open("xb") as stream:
             stream.write(MANIFEST.encode("utf-8"))
         receipt["target_source_sha256"] = hashlib.sha256(emitted).hexdigest()
-        if profile in (ARGV_PROFILE, TYPESCRIPT_PROFILE):
+        if profile in (*CASE_PROFILES, TYPESCRIPT_PROFILE):
             receipt["target_manifest_sha256"] = hashlib.sha256(MANIFEST.encode("utf-8")).hexdigest()
         located = shutil.which("blood") if compiler is None else str(Path(compiler).resolve())
-        if profile == ARGV_PROFILE:
+        if profile in CASE_PROFILES:
             _compile_and_compare_cases(raw, cases, emitted, output.resolve(), located, receipt)
         else:
             _compile_and_compare(raw, program.value, emitted, output.resolve(), located, receipt,
@@ -346,7 +371,7 @@ def main(argv: list[str] | None = None) -> int:
     migrate_cmd.add_argument("source", type=Path)
     migrate_cmd.add_argument("--out", type=Path, required=True, help="new, nonexisting directory")
     migrate_cmd.add_argument("--blood", metavar="PATH", help=f"trusted Blood {PIN} executable; defaults to PATH")
-    migrate_cmd.add_argument("--profile", choices=(CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE), default=CLOSED_PROFILE)
-    migrate_cmd.add_argument("--cases", type=Path, help="independent JSON case manifest (argv profile only)")
+    migrate_cmd.add_argument("--profile", choices=(CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE), default=CLOSED_PROFILE)
+    migrate_cmd.add_argument("--cases", type=Path, help="independent JSON case manifest (argv profiles only)")
     args = parser.parse_args(argv)
     return migrate(args.source, args.out, args.blood, profile=args.profile, cases_path=args.cases)

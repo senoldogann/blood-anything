@@ -16,3 +16,6 @@ dist/
 /node_modules/
 /quantity-native/
 /typescript-native/
+
+/nano-roman-native/
+/nano-roman-cases.json
