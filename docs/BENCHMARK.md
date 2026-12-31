@@ -37,3 +37,8 @@ The [nano-roman manual feasibility baseline](../benchmarks/nano-roman/README.md)
 records fixed correctness and paired CLI timing observations for a manually
 authored Blood port. It is not an automatic migration result or a general
 language-performance claim.
+
+The [nano-roman automatic profile evidence](../benchmarks/nano-roman/AUTOMATIC.md)
+is a separate bounded migration of the same reviewed real CLI entry point. Its
+96 frozen source/native observations match; no automatic-candidate performance
+claim is included in that correctness report.

@@ -1,5 +1,6 @@
 """Bounded, independent argv case manifests. Never provide goldens to the emitter."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -37,22 +38,22 @@ def _exact_object(value: object, fields: set[str], context: str) -> dict:
     return value
 
 
-def _stream(value: object) -> bytes:
+def _stream(value: object, max_expected_bytes: int) -> bytes:
     if not isinstance(value, str):
         raise UnsupportedSource('expected streams must be UTF-8 strings')
     try:
         encoded = value.encode('utf-8')
     except UnicodeError as error:
         raise UnsupportedSource('expected streams must be UTF-8 strings') from error
-    if len(encoded) > MAX_EXPECTED_BYTES:
+    if len(encoded) > max_expected_bytes:
         raise UnsupportedSource('expected stream exceeds size limit')
     return encoded
 
 
-def read_case_manifest(path: Path) -> tuple[bytes, tuple[Case, ...]]:
-    # The source gate owns argv semantics; case parsing owns provenance and structure.
-    from .python_argv import validate_argv
-
+def read_case_manifest(
+    path: Path, *, validate_argv: Callable[[tuple[str, ...]], None], max_expected_bytes: int,
+) -> tuple[bytes, tuple[Case, ...]]:
+    # The selected source gate owns argv semantics; case parsing owns provenance and structure.
     fd = os.open(path, os.O_RDONLY | getattr(os, 'O_NONBLOCK', 0))
     with os.fdopen(fd, 'rb') as stream:
         if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
@@ -92,7 +93,8 @@ def read_case_manifest(path: Path) -> tuple[bytes, tuple[Case, ...]]:
         exit_code = expected['exit_code']
         if type(exit_code) is not int or not 0 <= exit_code <= 125:
             raise UnsupportedSource('expected exit code must be an integer from 0 to 125')
-        cases.append(Case(case_id, argv, Observation(_stream(expected['stdout']), _stream(expected['stderr']), exit_code)))
+        cases.append(Case(case_id, argv, Observation(_stream(expected['stdout'], max_expected_bytes),
+                                                      _stream(expected['stderr'], max_expected_bytes), exit_code)))
         ids.add(case_id)
         arguments.add(argv)
     return raw, tuple(cases)

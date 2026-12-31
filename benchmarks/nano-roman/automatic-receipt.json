@@ -1,0 +1,795 @@
+{
+  "binary_sha256": "808feb06fb85e88b08727f4005795c8afff3a7e99ac7b39e459bf7103406ebc3",
+  "case_count": 96,
+  "cases": [
+    {
+      "id": "decimal-2",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-2",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-2",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-3",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-3",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-3",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-5",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-5",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-5",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-9",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-9",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-9",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-10",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-10",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-10",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-14",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-14",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-14",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-39",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-39",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-39",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-40",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-40",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-40",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-49",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-49",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-49",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-89",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-89",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-89",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-90",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-90",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-90",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-99",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-99",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-99",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-100",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-100",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-100",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-399",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-399",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-399",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-400",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-400",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-400",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-499",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-499",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-499",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-900",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-900",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-900",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-999",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-999",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-999",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-1000",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-1000",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-1000",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-1587",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-1587",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-1587",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-2025",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-2025",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-2025",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-2444",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-2444",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-2444",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-3000",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-3000",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-3000",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "decimal-3999",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-upper-3999",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-lower-3999",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-mixed-98",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-mixed-389",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-mixed-777",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-mixed-1262",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-mixed-1844",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-mixed-2329",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-mixed-2911",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "reverse-mixed-3978",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-no-args",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-blank-arg",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-zero",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-one",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-subtractive-four",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-decimal-forty-two",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-wrong-order",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-double-before-subtractive",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-ignored-trailing",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-mixed-case-1999",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-multi-argv",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-plus-sign",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-leading-space",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-above-classic",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-leading-zero",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    },
+    {
+      "id": "edge-long-canonical-reverse",
+      "mismatches": [],
+      "native_executed": true,
+      "reason": "both processes matched this expected case",
+      "source_executed": true,
+      "status": "verified"
+    }
+  ],
+  "cases_manifest_sha256": "c7a4ab68a33b95b87db74cbef5c5d74623b9eb2c7329d3e57958bb94956af387",
+  "compiler_version": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+  "mismatches": [],
+  "native_executed": true,
+  "profile": "python/ordered-ascii-table-cli/v1",
+  "reason": "both processes matched all 96 expected cases",
+  "runtime_isolation_verified": false,
+  "schema_version": 2,
+  "source_executed": true,
+  "source_sha256": "da906268fffe4ba021989168d87895c9b09b7418f1983e30449bd43ae7e146cf",
+  "static_bounds": {
+    "max_decimal_value": 999999,
+    "max_decoded_score": 64000,
+    "max_encoded_bytes": 1023,
+    "max_joined_bytes": 64,
+    "table_rows": 13
+  },
+  "status": "verified",
+  "target_compiled": true,
+  "target_manifest_sha256": "21e3d18b0585c61c61ae0e05d059677c60c79d310cdda09e6bef398e0918ae79",
+  "target_source_sha256": "6cf51e5ea158c1003f297b85acf5750d3ca04ac574e73d007ef6e3f01068a8b4"
+}

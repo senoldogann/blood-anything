@@ -22,9 +22,13 @@ stdout, stderr and exit observations across multiple named argv cases. The
 optional [TypeScript profile](docs/TYPESCRIPT_PROFILE.md) admits one whole
 `console.log(<closed integer expression>)` program using the pinned official
 TypeScript parser; it checks JavaScript-specific signed-zero and numeric bounds
-before using the same Blood backend. Arbitrary Python or TypeScript, Rust,
-frameworks, package dependencies, databases, network APIs and graphical
-applications remain outside these profiles.
+before using the same Blood backend. The optional [ordered ASCII table CLI
+profile](docs/TEXT_PROFILE.md) recognizes bounded greedy encoding and
+ordered prefix scanning; it automatically migrated the independently reviewed
+real [nano-roman](benchmarks/nano-roman/AUTOMATIC.md) command under its declared
+input domain and matched all 96 frozen source/native observations. Arbitrary
+Python or TypeScript, Rust, frameworks, package dependencies, databases,
+network APIs and graphical applications remain outside these profiles.
 
 The tool generates readable Blood source and records what was verified. The
 core is Python 3.12 and needs no third-party Python packages. Only the optional
@@ -66,6 +70,17 @@ npm ci --ignore-scripts --no-audit --no-fund
 python3 -m blood_anything migrate examples/typescript/calculation.ts \
   --profile typescript/closed-i32-log/v1 \
   --out typescript-native --blood /path/to/blood
+```
+
+For the real reviewed `nano-roman` entry point, generate the manifest from its
+canonical frozen oracle and run the bounded automatic profile:
+
+```sh
+python3 benchmarks/nano-roman/prepare_automatic_cases.py --out nano-roman-cases.json
+python3 -m blood_anything migrate benchmarks/nano-roman/app_min.py \
+  --profile python/ordered-ascii-table-cli/v1 \
+  --cases nano-roman-cases.json \
+  --out nano-roman-native --blood /path/to/blood
 ```
 
 Choose a new, nonexisting output directory under an existing parent. A
@@ -115,6 +130,8 @@ The intended release standard is conservative:
 - [Architecture](docs/ARCHITECTURE.md)
 - [Input-dependent CLI profile and case manifests](docs/ARGV_PROFILE.md)
 - [Closed TypeScript profile and its numeric boundaries](docs/TYPESCRIPT_PROFILE.md)
+- [Ordered ASCII table CLI profile](docs/TEXT_PROFILE.md)
+- [First automatic real-entry evidence](benchmarks/nano-roman/AUTOMATIC.md)
 - [Pinned toolchain and native test command](docs/TOOLCHAIN.md)
 - [Research and reuse decisions](docs/RESEARCH.md)
 - [Roadmap](docs/ROADMAP.md)
