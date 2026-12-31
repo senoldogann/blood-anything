@@ -37,7 +37,8 @@ CLOSED_PROFILE = "python/closed-i32-print/v1"
 ARGV_PROFILE = "python/argv-small-int/v1"
 TYPESCRIPT_PROFILE = "typescript/closed-i32-log/v1"
 TEXT_PROFILE = "python/ordered-ascii-table-cli/v1"
-CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE)
+BLOCK_PROFILE = "python/bounded-cli/v1"
+CASE_PROFILES = (ARGV_PROFILE, TEXT_PROFILE, BLOCK_PROFILE)
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,7 +58,13 @@ def _read_source(path: Path, *, python_encoding: bool = True) -> tuple[bytes, st
     try:
         # CPython consults a coding cookie at execution. Do not validate text
         # under a different codec from the one used by the source process.
-        encoding = tokenize.detect_encoding(io.BytesIO(raw).readline)[0] if python_encoding else "utf-8-sig"
+        if python_encoding:
+            # CPython treats LF, CRLF and bare CR as physical line boundaries.
+            # Only the cookie reader needs LF; never alter the source snapshot.
+            lines = raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+            encoding = tokenize.detect_encoding(io.BytesIO(lines).readline)[0]
+        else:
+            encoding = "utf-8-sig"
         if encoding not in ("utf-8", "utf-8-sig"):
             raise UnsupportedSource("source must use UTF-8")
         text = raw.decode(encoding)
@@ -359,7 +366,8 @@ def _rust_program(raw: bytes, rustc: str | None, frontend: str | None, receipt: 
 
 def migrate(source: Path, output: Path, compiler: str | None, *,
             profile: str = CLOSED_PROFILE, cases_path: Path | None = None,
-            rustc: str | None = None, rust_frontend: str | None = None) -> int:
+            rustc: str | None = None, rust_frontend: str | None = None,
+            arg_count: int | None = None, max_arg_value: int | None = None) -> int:
     try:
         output.mkdir(mode=0o700, parents=False, exist_ok=False)
     except OSError as error:
@@ -377,8 +385,12 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
         del receipt["case"]
         receipt["cases"] = []
     try:
-        if profile not in (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE):
+        if profile not in (CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE, BLOCK_PROFILE):
             raise UnsupportedSource("unsupported migration profile")
+        if profile != BLOCK_PROFILE and (arg_count is not None or max_arg_value is not None):
+            raise UnsupportedSource("explicit argument domain options require the bounded block profile")
+        if profile == BLOCK_PROFILE and (arg_count is None or max_arg_value is None):
+            raise UnsupportedSource("bounded block profile requires an explicit argument domain")
         if profile != RUST_PROFILE and (rustc is not None or rust_frontend is not None):
             raise UnsupportedSource("Rust compiler/frontend options require the Rust profile")
         if profile not in CASE_PROFILES and cases_path is not None:
@@ -422,6 +434,31 @@ def migrate(source: Path, output: Path, compiler: str | None, *,
                 "table_rows": len(text_program.table),
             }
             emitted = emit_blood_text(text_program).encode("utf-8")
+        elif profile == BLOCK_PROFILE:
+            # tokenize.detect_encoding strips a UTF-8 BOM from the AST input;
+            # admit the actual source snapshot, not only its decoded text.
+            if not raw.isascii():
+                raise UnsupportedSource("bounded block profile requires ASCII source bytes")
+            from .blood_block_emit import emit_blood_block
+            from .block_ir import Domain, MAX_OUTPUT_BYTES, check_program, validate_argv
+            from .python_block import parse_python_block
+
+            assert cases_path is not None and arg_count is not None and max_arg_value is not None
+            block_program = parse_python_block(text, Domain(arg_count, max_arg_value))
+            certificate = check_program(block_program)
+            manifest_bytes, cases = read_case_manifest(
+                cases_path, validate_argv=partial(validate_argv, block_program),
+                max_expected_bytes=MAX_OUTPUT_BYTES,
+            )
+            receipt["cases_manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
+            receipt["case_count"] = len(cases)
+            receipt["static_bounds"] = {
+                "arg_count": block_program.domain.arg_count,
+                "max_arg_value": block_program.domain.max_arg_value,
+                "max_steps": certificate.max_steps,
+                "max_output_bytes": certificate.max_output_bytes,
+            }
+            emitted = emit_blood_block(block_program).encode("utf-8")
         elif profile == TYPESCRIPT_PROFILE:
             program, source_command, source_environment = _typescript_program(raw, text, receipt)
             source_plan = InterpretedSource(source_command, source_environment)
@@ -469,10 +506,13 @@ def main(argv: list[str] | None = None) -> int:
     migrate_cmd.add_argument("source", type=Path)
     migrate_cmd.add_argument("--out", type=Path, required=True, help="new, nonexisting directory")
     migrate_cmd.add_argument("--blood", metavar="PATH", help=f"trusted Blood {PIN} executable; defaults to PATH")
-    migrate_cmd.add_argument("--profile", choices=(CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE), default=CLOSED_PROFILE)
+    migrate_cmd.add_argument("--profile", choices=(CLOSED_PROFILE, ARGV_PROFILE, TYPESCRIPT_PROFILE, TEXT_PROFILE, RUST_PROFILE, BLOCK_PROFILE), default=CLOSED_PROFILE)
     migrate_cmd.add_argument("--cases", type=Path, help="independent JSON case manifest (argv profiles only)")
     migrate_cmd.add_argument("--rustc", metavar="PATH", help="trusted pinned actual rustc executable (Rust profile only)")
     migrate_cmd.add_argument("--rust-frontend", metavar="PATH", help="trusted pinned Rust parser sidecar (Rust profile only)")
+    migrate_cmd.add_argument("--arg-count", type=int, help="exact decimal argument count, 0–4 (bounded block profile only)")
+    migrate_cmd.add_argument("--max-arg-value", type=int, help="declared maximum decimal value, 0–9999 (bounded block profile only)")
     args = parser.parse_args(argv)
     return migrate(args.source, args.out, args.blood, profile=args.profile, cases_path=args.cases,
-                   rustc=args.rustc, rust_frontend=args.rust_frontend)
+                   rustc=args.rustc, rust_frontend=args.rust_frontend,
+                   arg_count=args.arg_count, max_arg_value=args.max_arg_value)

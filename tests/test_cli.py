@@ -102,6 +102,24 @@ class MigrationCLITests(unittest.TestCase):
         self.assertFalse(self.receipt()["source_executed"])
         self.assertIn("UTF-8", self.receipt()["reason"])
 
+    def test_bare_cr_second_line_codec_is_checked_before_execution(self):
+        self.source.write_bytes(b"\r# coding: utf-16\rprint(1)\r")
+        result = self.migrate()
+        self.assertEqual(result.returncode, 2, result.stderr)
+        receipt = self.receipt()
+        self.assertIn("UTF-8", receipt["reason"])
+        self.assertFalse(receipt["source_executed"])
+        self.assertFalse((self.out / "main.blood").exists())
+
+    def test_bare_cr_utf8_cookie_preserves_exact_observed_source_snapshot(self):
+        original = b"\r# coding: utf-8\rprint(1)\r"
+        self.source.write_bytes(original)
+        self.assertEqual(self.migrate().returncode, 3)  # intentionally missing compiler
+        receipt = self.receipt()
+        self.assertTrue(receipt["source_executed"])
+        self.assertEqual(receipt["source_sha256"], hashlib.sha256(original).hexdigest())
+        self.assertEqual(self.source.read_bytes(), original)
+
     def test_large_source_is_rejected_without_emitting(self):
         self.source.write_bytes(b" " * 20480 + b"print(0)")
         result = self.migrate()

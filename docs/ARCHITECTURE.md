@@ -30,6 +30,16 @@ Independent expected cases enter only the runner, never the emitter. A validated
 
 A structural recognizer admits an entire, explicitly delimited source module and lowers data-flow roles to typed immutable `TextProgram`/`GreedyEncode`/`OrderedPrefixDecode`/`EntryPlan` nodes; it neither dispatches on source identity nor assumes a special table. A static recurrence bounds every token repeat and total encoding length; positive token widths and the bounded ASCII join prove prefix-scan progress and score bounds. The emitter recomputes these certificates and adds domain checks before native string processing. The existing independent multi-case harness validates the *source-defined joined domain* for every case before either process runs, then observes the original and one compiled candidate. The same candidate serves every input, including new cases; the oracle never enters emission. The first reviewed real upstream CLI entry is documented in [the automatic benchmark evidence](../benchmarks/nano-roman/AUTOMATIC.md); the supported grammar and limits are in [the text profile](TEXT_PROFILE.md). This is not arbitrary code or whole-package translation.
 
+## Bounded control flow
+
+The [integer CLI profile](BLOCK_PROFILE.md) lowers source names to ordinal function
+and local slots in an immutable structured IR. A whole-graph shape/effect check
+precedes path-sensitive interval and definite-assignment checks. A rank certificate
+bounds each admitted while loop; literal ranges transfer exact iteration values.
+The emitter rechecks the IR, then emits real functions, intermediate values and
+control flow. Bounds govern admission across the declared domain; separate
+per-case source/native observations govern the receipt. Neither replaces the other.
+
 ## Stages
 
 1. **Admit, without executing.** Read bounded source and parse it with the source-language adapter. Identify the whole program's entry point, literals, operators and effects. Return typed, source-located blockers rather than skipping unknown nodes.
