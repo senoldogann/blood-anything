@@ -55,16 +55,17 @@ LIVE_REVIEWED_GATES = {
     "__init__.py": "c3aa46d2279f0a746d94a8b0e296d07a93baf55257b5ab26b39d36a21135582f",
     "__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
     "blood_emit.py": "d6b238242015885fe67988356d6858dece62d9d18565827a0963c11a329a9278",
-    "rust_source.py": "8507b29ee0e66bd246a6d8b47f80cae5f57264b41bbd5cce482787b5352482a8",
+    "rust_source.py": "4b0daf013646cc737ecd5beefc1676d7f5fb296374ea5c43887f7fccb5bab92e",
     "blood_state_emit.py": "32d511210a915ee7e21b133ecd25259ad5bc496916ed62997cc51bc79732731c",
     "blood_data_emit.py": "12974aca86b4f8b0ea52ff917be4f2ba6b1806183a9664345fe9b58d694fda84",
     "process_environment.py": "6eed4d4c43dfd2c2cccfcd7e6102f886fdf7154cb2f989c1e00923fbab1f67fc",
     "output_publication.py": "be53ec7c52169607e54b5c36735ee030af37658d336861f478ab333ebfbcaf3d",
     "cases.py": "89c479d1f4163b857d4ab06f64c8345312f389737e79eea812aa944a74ca3239",
     "evidence.py": "601dd76c4907d6ba2a0850decc6747db751ef26560bf7ff236150cf38c479955",
-    "typescript_source.py": "ddb7c4abefa12ae600144036b7eca7d1e2a0effd52cba92573d48b8033b53132",
+    "typescript_source.py": "ce624ad8603ca2bda55791940060344a077a634badba136b4579ce37a2ec1611",
     "python_source.py": "8449bd94382ce72c6af9c08b137bf3d26649a8da193289adc406f7c8703a3ae7",
-    "frontend.py": "6f2a17d8552e9fff74431d16e21a69630d879d7e551fe660210bc2531d875dc8",
+    "frontend.py": "3c170021cdbbc08e7dfe9f1c10c0a5d14ab315700eb7c598be277b94e7cceaae",
+    "typescript_data.py": "00e501126972425f06922d0bd84e7136094bc8334f903c5f992c41af21bf913d",
 }
 BINARY = "migrant.exe" if os.name == "nt" else "migrant"
 NODE = shutil.which("node")
