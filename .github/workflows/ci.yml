@@ -151,6 +151,8 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              "test_oracle_rows.OracleRowsTests.test_baseexception_propagates_and_running_workers_are_joined",
+              "test_oracle_rows.OracleRowsTests.test_middle_error_and_later_mismatch_are_separate_subtests",
               # Non-executing Python project inventory and regular-tree guards.
               "test_project_inventory.InventoryTests.test_ambiguous_modules_namespace_and_ambiguous_entries_are_not_resolved",
               "test_project_inventory.InventoryTests.test_blockers_preserve_external_missing_wildcard_dynamic_and_active_init",
@@ -495,6 +497,8 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              "test_oracle_rows.OracleRowsTests.test_baseexception_propagates_and_running_workers_are_joined",
+              "test_oracle_rows.OracleRowsTests.test_middle_error_and_later_mismatch_are_separate_subtests",
               # Non-executing Python project inventory and regular-tree guards.
               "test_project_inventory.InventoryTests.test_ambiguous_modules_namespace_and_ambiguous_entries_are_not_resolved",
               "test_project_inventory.InventoryTests.test_blockers_preserve_external_missing_wildcard_dynamic_and_active_init",
