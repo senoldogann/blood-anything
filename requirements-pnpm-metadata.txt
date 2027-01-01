@@ -1,0 +1,6 @@
+# Optional metadata-only parser profile (CPython 3.12, Linux x86_64).
+# Only the independently reviewed 6.0.5 cp312 Linux x86_64 glibc wheel.
+# Reviewed source tag commit: 49e3d3a50246d84656b8670c10a5256119be9de8
+# Source tag review is not a wheel build attestation.
+# PyPI: https://pypi.org/project/PyYAML/6.0.5/
+PyYAML==6.0.5 --hash=sha256:16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426
