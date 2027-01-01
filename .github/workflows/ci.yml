@@ -127,9 +127,9 @@ jobs:
         run: |
           set -euo pipefail
           report="$(mktemp)"
-          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs tests/test_typescript_array_project_frontend.mjs tests/test_typescript_array_project_v2_frontend.mjs | tee "$report"
-          if ! grep -Fxq '# tests 31' "$report" || ! grep -Fxq '# pass 31' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
-            echo "All four TypeScript frontend suites must pass all 31 tests without skips or cancellations." >&2
+          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs tests/test_typescript_array_project_frontend.mjs tests/test_typescript_array_project_v2_frontend.mjs tests/test_typescript_package_surface_frontend.mjs tests/test_typescript_package_surface_fixture.mjs | tee "$report"
+          if ! grep -Fxq '# tests 40' "$report" || ! grep -Fxq '# pass 40' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
+            echo "All six TypeScript frontend suites must pass all 40 tests without skips or cancellations." >&2
             exit 1
           fi
       - name: Run portable and Rust source conformance
@@ -151,6 +151,9 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              "test_typescript_package_surface_fixture.PackageSurfaceFixtureIdentityTests.test_exact_reduced_capture_and_adjacent_mit_notice",
+              "test_typescript_package_surface_fixture.PackageSurfaceFixtureIdentityTests.test_provenance_pins_license_and_captured_bytes_cannot_be_redefined",
+              "test_typescript_package_surface_fixture.PackageSurfaceFixtureIdentityTests.test_seven_prior_array_sources_and_notice_match_exact_bytes",
               "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_boolean_root_materializes_dependency_once_and_serializes_exact_bool",
               "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_boolean_root_transport_is_bounded_and_all_helpers_use_qualified_indices",
               "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_borrowed_and_nested_vector_operands_preserve_read_only_aliases",
@@ -471,9 +474,9 @@ jobs:
         run: |
           set -euo pipefail
           report="$(mktemp)"
-          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs tests/test_typescript_array_project_frontend.mjs tests/test_typescript_array_project_v2_frontend.mjs | tee "$report"
-          if ! grep -Fxq '# tests 31' "$report" || ! grep -Fxq '# pass 31' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
-            echo "All four TypeScript frontend suites must pass all 31 tests without skips or cancellations." >&2
+          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs tests/test_typescript_array_project_frontend.mjs tests/test_typescript_array_project_v2_frontend.mjs tests/test_typescript_package_surface_frontend.mjs tests/test_typescript_package_surface_fixture.mjs | tee "$report"
+          if ! grep -Fxq '# tests 40' "$report" || ! grep -Fxq '# pass 40' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
+            echo "All six TypeScript frontend suites must pass all 40 tests without skips or cancellations." >&2
             exit 1
           fi
       - name: Fetch and verify the pinned Blood release
@@ -558,6 +561,9 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              "test_typescript_package_surface_fixture.PackageSurfaceFixtureIdentityTests.test_exact_reduced_capture_and_adjacent_mit_notice",
+              "test_typescript_package_surface_fixture.PackageSurfaceFixtureIdentityTests.test_provenance_pins_license_and_captured_bytes_cannot_be_redefined",
+              "test_typescript_package_surface_fixture.PackageSurfaceFixtureIdentityTests.test_seven_prior_array_sources_and_notice_match_exact_bytes",
               "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_boolean_root_materializes_dependency_once_and_serializes_exact_bool",
               "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_boolean_root_transport_is_bounded_and_all_helpers_use_qualified_indices",
               "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_borrowed_and_nested_vector_operands_preserve_read_only_aliases",
