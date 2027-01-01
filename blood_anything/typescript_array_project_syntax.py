@@ -16,6 +16,7 @@ from .python_source import UnsupportedSource
 
 PROFILE = "typescript/bounded-array-project/v1"
 PARSER_PIN = "6.0.3"
+PROFILE_V2 = "typescript/bounded-array-project/v2"
 MAX_SOURCE_BYTES = 4096
 MAX_RESPONSE_BYTES = 65536
 IDENT = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*", re.ASCII)
@@ -34,7 +35,7 @@ def require(condition, message):
         raise UnsupportedSource(message)
 
 
-def lex(raw):
+def lex(raw, *, pattern=TOKEN):
     require(type(raw) is bytes and 0 < len(raw) <= MAX_SOURCE_BYTES and
             all(b in (9, 10) or 32 <= b <= 126 for b in raw),
             "array-project source requires bounded ASCII and LF lines")
@@ -54,7 +55,7 @@ def lex(raw):
             proof(not DIRECTIVE.search(raw[i:end]), "unsupported source directive")
             i = end
         else:
-            token = TOKEN.match(raw, i)
+            token = pattern.match(raw, i)
             proof(token is not None, "unaccounted array-project source byte")
             tokens.append((token.group().decode("ascii"), i, token.end()))
             i = token.end()
@@ -62,9 +63,11 @@ def lex(raw):
 
 
 class Parser:
+    token_pattern = TOKEN
+
     def __init__(self, raw):
         self.raw = raw
-        self.tokens = lex(raw)
+        self.tokens = lex(raw, pattern=self.token_pattern)
         self.i = 0
         self.nodes = 0
 
@@ -176,8 +179,17 @@ class Parser:
             depth += 1
             proof(depth <= 32, "member chain exceeds depth budget")
             self.pop(".")
-            first = self.node(start, "member-call", receiver=first, member=self.name(), args=args())
+            first = self.member_suffix(start, first, args)
         return first
+
+    def member_suffix(self, start, receiver, args):
+        return self.node(start, "member-call", receiver=receiver, member=self.name(), args=args())
+
+    def result_type(self):
+        return self.array_type()
+
+    def module_path(self, text):
+        return MODULE.fullmatch(text)
 
     def function(self):
         start = self.i
@@ -192,7 +204,7 @@ class Parser:
             self.pop(">")
         params = self.sequence("(", ")", self.parameter, 2)
         self.pop(":")
-        result = self.array_type()
+        result = self.result_type()
         self.pop("{")
         body = []
         if self.peek() == "const":
@@ -215,15 +227,74 @@ class Parser:
         self.pop("from")
         ix, literal = self.i, self.peek()
         proof(len(literal) >= 3 and literal[0] in "'\"" and literal[-1] == literal[0]
-              and MODULE.fullmatch(literal[1:-1]), "expected an exact sibling .ts module specifier")
+              and self.module_path(literal[1:-1]), "expected an exact sibling .ts module specifier")
         self.pop(literal)
         module = self.node(ix, "module-path", text=literal[1:-1])
         self.end_statement()
         return self.node(start, "import", module=module, bindings=bindings)
 
 
-def _records(raw):
-    parser = Parser(raw)
+MODULE_V2 = re.compile(r"(?:\./|(?:\.\./)+)(?:[A-Za-z0-9_-]+/)*[A-Za-z_][A-Za-z0-9_-]*\.ts", re.ASCII)
+TOKEN_V2 = re.compile(rb"""[A-Za-z_$][A-Za-z0-9_$]*|=>|===|\.\.\.|0|'[^'\\\n]*'|"[^"\\\n]*"|[!<>{}\[\]():.,;=]""")
+
+
+class ParserV2(Parser):
+    """The additional raw grammar only exists in the explicit v2 gate."""
+
+    token_pattern = TOKEN_V2
+
+    def module_path(self, text):
+        return len(text) <= 255 and MODULE_V2.fullmatch(text)
+
+    def parameter(self):
+        start = self.i
+        rest = self.peek() == "..."
+        if rest:
+            self.pop("...")
+        name = self.name()
+        self.pop(":")
+        return self.node(start, "parameter", name=name, type=self.array_type(), rest=rest)
+
+    def array_type(self):
+        node = super().array_type()
+        raw = self.raw[slice(*node["span"])]
+        expected = ("readonly" if node["kind"] == "readonly-array" else "") + node["element"]["text"] + "[]"
+        proof(re.sub(rb"[ \t\n]+", b"", raw) == expected.encode("ascii"),
+              "unsupported array annotation spelling")
+        return node
+
+    def function(self):
+        node = super().function()
+        for stmt in node["body"]:
+            if stmt["tag"] == "const":
+                start = stmt["span"][0]
+                proof(self.raw[start + 5:start + 6] in (b" ", b"\t", b"\n"),
+                      "const declaration requires whitespace after keyword")
+        return node
+
+    def result_type(self):
+        if self.peek() == "boolean":
+            start = self.i
+            self.pop("boolean")
+            return self.node(start, "type", kind="boolean")
+        return super().result_type()
+
+    def member_suffix(self, start, receiver, args):
+        member = self.name()
+        if member["text"] == "length" and self.peek() == "===":
+            operator_at = self.i
+            self.pop("===")
+            operator = self.node(operator_at, "operator", text="===")
+            zero_at = self.i
+            self.pop("0")
+            zero = self.node(zero_at, "number", text="0")
+            return self.node(start, "length-equal-zero", receiver=receiver, member=member,
+                             operator=operator, zero=zero)
+        return self.node(start, "member-call", receiver=receiver, member=member, args=args())
+
+
+def _records(raw, parser_type=Parser):
+    parser = parser_type(raw)
     imports, functions = [], []
     while parser.peek() == "import":
         proof(len(imports) < 16, "module exceeds import budget")
@@ -254,7 +325,7 @@ def _constant(_):
     raise FrontendUnavailable("non-finite JSON value in array-project reply")
 
 
-def decode_ts_array_module_response(observation, raw):
+def _decode_module_response(observation, raw, profile, schema_version, parser_type):
     """Check process framing, byte identity and every admitted syntax span."""
     proof(type(observation) is Observation and observation.error is None
           and type(observation.exit_code) is int and observation.exit_code == 0
@@ -269,8 +340,8 @@ def decode_ts_array_module_response(observation, raw):
                           parse_constant=_constant)
     except (UnicodeError, ValueError, RecursionError) as error:
         raise FrontendUnavailable("invalid array-project JSON") from error
-    proof(type(data) is dict and data.get("profile") == PROFILE
-          and type(data.get("schema_version")) is int and data["schema_version"] == 1, "wrong array-project schema")
+    proof(type(data) is dict and data.get("profile") == profile
+          and type(data.get("schema_version")) is int and data["schema_version"] == schema_version, "wrong array-project schema")
     base = {"schema_version", "status", "profile"}
     if data.get("status") == "not_run" and set(data) == base | {"reason"}:
         raise FrontendUnavailable(printable_reason(data, "invalid parser diagnostic"))
@@ -283,7 +354,7 @@ def decode_ts_array_module_response(observation, raw):
         raise UnsupportedSource(printable_reason(data, "invalid parser diagnostic"))
     proof(data.get("status") == "admitted" and set(data) == base | {"imports", "functions"},
           "invalid array-project envelope")
-    imports, funcs = _records(raw)
+    imports, funcs = _records(raw, parser_type)
     # Exact JSON comparison distinguishes malformed bool/int/float spans and flags.
     try:
         def key(tree):
@@ -293,3 +364,13 @@ def decode_ts_array_module_response(observation, raw):
     except (ValueError, RecursionError) as error:
         raise FrontendUnavailable("invalid neutral syntax") from error
     return ModuleSyntax(digest, _freeze(imports), _freeze(funcs))
+
+
+def decode_ts_array_module_response(observation, raw):
+    """Check the unchanged v1 parser protocol and raw source snapshot."""
+    return _decode_module_response(observation, raw, PROFILE, 1, Parser)
+
+
+def decode_ts_array_module_response_v2(observation, raw):
+    """Check v2 only; never reinterpret an admitted v1 record."""
+    return _decode_module_response(observation, raw, PROFILE_V2, 2, ParserV2)

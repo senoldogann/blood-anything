@@ -12,6 +12,7 @@ import { pathToFileURL } from "node:url";
 const SCHEMA_VERSION = 1;
 const PARSER_VERSION = "6.0.3";
 const PROFILE = "typescript/bounded-array-project/v1";
+const V2_PROFILE = "typescript/bounded-array-project/v2";
 const MAX_SOURCE = 4096;
 const MAX_RESPONSE = 65536;
 const MAX_DEPTH = 32;
@@ -19,6 +20,7 @@ const MAX_NODES = 4096;
 const VIRTUAL_FILE = "/source.ts";
 const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 const SIBLING_MODULE = /^\.\/[A-Za-z_][A-Za-z0-9_-]*\.ts$/;
+const RELATIVE_MODULE = /^(?:\.\/|(?:\.\.\/)+)(?:[A-Za-z0-9_-]+\/)*[A-Za-z_][A-Za-z0-9_-]*\.ts$/;
 const FORBIDDEN = new Set((
   "arguments eval await break case catch class const continue debugger default delete " +
   "do else enum export extends false finally for function if implements import in " +
@@ -147,7 +149,7 @@ function exactBuiltin(node, expected, file) {
   return n;
 }
 
-function importOf(node, file) {
+function importOf(node, file, v2) {
   const clause = node.importClause;
   if (node.modifiers?.length || !clause || clause.isTypeOnly || clause.name ||
       !clause.namedBindings || !ts.isNamedImports(clause.namedBindings) ||
@@ -155,8 +157,9 @@ function importOf(node, file) {
     fail("only simple named local imports are supported");
   }
   const path = node.moduleSpecifier;
-  if (!path || !ts.isStringLiteral(path) || !SIBLING_MODULE.test(path.text)) {
-    fail("import must name an exact sibling TypeScript file");
+  const pattern = v2 ? RELATIVE_MODULE : SIBLING_MODULE;
+  if (!path || !ts.isStringLiteral(path) || !pattern.test(path.text) || (v2 && path.text.length > 255)) {
+    fail(v2 ? "import must name a bounded relative TypeScript file" : "import must name an exact sibling TypeScript file");
   }
   const raw = path.getText(file);
   if (raw !== "'" + path.text + "'" && raw !== '"' + path.text + '"') {
@@ -208,13 +211,13 @@ function arrayType(node, file, parameter, generic) {
   return neutral("type", node, file, { kind, element: elementType });
 }
 
-function plainParameter(param) {
-  if (param.modifiers?.length || param.dotDotDotToken || param.questionToken || param.initializer) {
+function plainParameter(param, allowRest = false) {
+  if (param.modifiers?.length || (!allowRest && param.dotDotDotToken) || param.questionToken || param.initializer) {
     fail("parameter modifiers, optional, rest and default arguments are unsupported");
   }
 }
 
-function header(node, file) {
+function header(node, file, v2) {
   if (!ts.isFunctionDeclaration(node) || !node.body || !ts.isBlock(node.body) || node.asteriskToken) {
     fail("module statements must be simple named functions");
   }
@@ -231,17 +234,31 @@ function header(node, file) {
     if (TYPE_WORDS.has(generic.text)) fail("reserved type spelling is not a type parameter");
   }
   if (node.parameters.length < 1 || node.parameters.length > 2 || node.parameters.hasTrailingComma) fail("array function must have one or two parameters without a trailing comma");
-  const params = node.parameters.map((param) => {
-    plainParameter(param);
-    return neutral("parameter", param, file, {
+  const exported = modifiers.length === 1;
+  const params = node.parameters.map((param, i) => {
+    const rest = v2 && Boolean(param.dotDotDotToken);
+    plainParameter(param, rest);
+    if (rest && (!exported || node.parameters.length !== 2 || i !== 1 ||
+        param.dotDotDotToken.getText(file) !== "...")) {
+      fail("rest parameter must be the final vector of a two-parameter named export");
+    }
+    const fields = {
       name: name(param.name, file, true),
-      type: arrayType(param.type, file, true, generic),
-    });
+      type: arrayType(param.type, file, !rest, generic),
+    };
+    if (v2) fields.rest = rest;
+    return neutral("parameter", param, file, fields);
   });
   const symbol = name(node.name, file, true);
-  const exported = modifiers.length === 1;
   if (exported && symbol.text === "then") fail("export named then is outside the module observation profile");
-  return { node, name: symbol, exported, generic, params, result: arrayType(node.type, file, false, generic) };
+  let result;
+  if (v2 && node.type?.kind === ts.SyntaxKind.BooleanKeyword && node.type.getText(file) === "boolean") {
+    if (!exported || params.some(p => p.rest)) fail("boolean result requires an ordinary named export");
+    result = neutral("type", node.type, file, { kind: "boolean" });
+  } else {
+    result = arrayType(node.type, file, false, generic);
+  }
+  return { node, name: symbol, exported, generic, params, result };
 }
 
 function hasOptionalChain(node) {
@@ -263,7 +280,7 @@ function memberCall(node, file) {
   return { receiver: access.expression, member: name(access.name, file) };
 }
 
-function bodyOf(func, functions, imports, file) {
+function bodyOf(func, functions, imports, file, v2) {
   // No source binding may shadow another binding or a builtin in this profile.
   const occupied = new Set([...functions.keys(), ...imports]);
   if (func.generic !== null) {
@@ -301,6 +318,9 @@ function bodyOf(func, functions, imports, file) {
       const callee = name(node.expression, file);
       const local = functions.get(callee.text);
       if (!local && !imports.has(callee.text)) fail("call target is not a declared function or import");
+      if (v2 && local && (local.result.kind === "boolean" || local.params.some(p => p.rest))) {
+        fail("local calls require ordinary vector signatures");
+      }
       if (node.arguments.length < 1 || node.arguments.length > 2 ||
           (local && node.arguments.length !== local.params.length)) fail("invalid direct call arity");
       calls.add(callee.text);
@@ -370,7 +390,26 @@ function bodyOf(func, functions, imports, file) {
     });
   }
 
+  function lengthComparison(node) {
+    if (!ts.isBinaryExpression(node) ||
+        node.operatorToken.kind !== ts.SyntaxKind.EqualsEqualsEqualsToken ||
+        node.operatorToken.getText(file) !== "===" ||
+        !ts.isPropertyAccessExpression(node.left) || hasOptionalChain(node.left) ||
+        !ts.isNumericLiteral(node.right) || node.right.getText(file) !== "0") {
+      fail("boolean result requires an exact vector.length === 0 expression");
+    }
+    const member = name(node.left.name, file);
+    if (member.text !== "length") fail("boolean result must test the vector length");
+    return neutral("length-equal-zero", node, file, {
+      receiver: vectorExpression(node.left.expression), member,
+      operator: neutral("operator", node.operatorToken, file, { text: "===" }),
+      zero: neutral("number", node.right, file, { text: "0" }),
+    });
+  }
+
   const statements = func.node.body.statements;
+  const boolean = v2 && func.result.kind === "boolean";
+  if (boolean && statements.length !== 1) fail("boolean result requires one terminal return");
   if (statements.length < 1 || statements.length > 2 ||
       !ts.isReturnStatement(statements.at(-1)) || !statements.at(-1).expression) {
     fail("function requires an optional set declaration and one terminal return");
@@ -397,7 +436,8 @@ function bodyOf(func, functions, imports, file) {
   }
   const terminal = statements.at(-1);
   body.push(neutral("return", terminal, file, {
-    value: setBinding === null ? vectorExpression(terminal.expression) : filterExpression(terminal.expression),
+    value: boolean ? lengthComparison(terminal.expression) :
+      (setBinding === null ? vectorExpression(terminal.expression) : filterExpression(terminal.expression)),
   }));
   return {
     tree: neutral("function", func.node, file, {
@@ -408,7 +448,7 @@ function bodyOf(func, functions, imports, file) {
   };
 }
 
-function parseArrayProjectModule(raw) {
+function parseArrayProjectModule(raw, v2) {
   const file = parseTree(sourceText(raw));
   if (file.statements.length < 1 || file.statements.length > 32) fail("module statement count exceeds supported limit");
   const imports = [];
@@ -418,7 +458,7 @@ function parseArrayProjectModule(raw) {
   let exported = null;
   for (const stmt of file.statements) {
     if (ts.isImportDeclaration(stmt) && functions.size === 0) {
-      const entry = importOf(stmt, file);
+      const entry = importOf(stmt, file, v2);
       if (imports.length >= 16) fail("module import count exceeds supported limit");
       if (importedPaths.has(entry.module.text)) fail("duplicate imported module");
       importedPaths.add(entry.module.text);
@@ -429,7 +469,7 @@ function parseArrayProjectModule(raw) {
       imports.push(entry);
       continue;
     }
-    const func = header(stmt, file);
+    const func = header(stmt, file, v2);
     if (functions.size >= 16) fail("module function count exceeds supported limit");
     if (functions.has(func.name.text) || imported.has(func.name.text)) fail("duplicate function or import binding");
     functions.set(func.name.text, func);
@@ -440,7 +480,7 @@ function parseArrayProjectModule(raw) {
   }
   if (exported === null) fail("module must have exactly one named export");
   const trees = new Map();
-  for (const [id, func] of functions) trees.set(id, bodyOf(func, functions, imported, file));
+  for (const [id, func] of functions) trees.set(id, bodyOf(func, functions, imported, file, v2));
 
   // Local lexical reachability is checked here. Cross-module resolution, call
   // arity, graph cycles and complete project proof belong to the Python gate.
@@ -465,10 +505,10 @@ function parseArrayProjectModule(raw) {
   return { imports, functions: [...trees.values()].map(({ tree }) => tree) };
 }
 
-function main() {
+function main(v2 = false) {
   let identity;
   let result;
-  const prefix = { schema_version: SCHEMA_VERSION, profile: PROFILE };
+  const prefix = v2 ? { schema_version: 2, profile: V2_PROFILE } : { schema_version: SCHEMA_VERSION, profile: PROFILE };
   try {
     requireParser();
     const raw = readBoundedSource();
@@ -478,7 +518,7 @@ function main() {
       source_sha256: createHash("sha256").update(raw).digest("hex"),
       source_bytes: raw.length,
     };
-    result = { ...identity, status: "admitted", ...parseArrayProjectModule(raw) };
+    result = { ...identity, status: "admitted", ...parseArrayProjectModule(raw, v2) };
     if (Buffer.byteLength(JSON.stringify(result), "utf8") + 1 > MAX_RESPONSE) {
       fail("neutral syntax response exceeds supported limit");
     }
@@ -494,5 +534,8 @@ function main() {
   }
   process.stdout.write(JSON.stringify(result) + "\n");
 }
+
+// Fixed V2 entry; callers cannot select an arbitrary grammar or parser.
+export function observeArrayProjectV2() { main(true); }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) main();
