@@ -1,0 +1,52 @@
+name: Optional pnpm metadata
+
+on:
+  pull_request:
+    paths:
+      - 'blood_anything/pnpm_metadata.py'
+      - 'blood_anything/__init__.py'
+      - 'tests_pnpm/**'
+      - 'requirements-pnpm-metadata.txt'
+      - 'docs/pnpm-metadata.md'
+      - '.github/workflows/pnpm-metadata.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'blood_anything/pnpm_metadata.py'
+      - 'blood_anything/__init__.py'
+      - 'tests_pnpm/**'
+      - 'requirements-pnpm-metadata.txt'
+      - 'docs/pnpm-metadata.md'
+      - '.github/workflows/pnpm-metadata.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify the stdlib-only optional dependency guard
+        run: python -B -m unittest discover -s tests_pnpm -p test_guard.py -v
+      - name: Install only the pinned optional parser wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/pnpm-metadata-venv"
+          "$RUNNER_TEMP/pnpm-metadata-venv/bin/python" -m pip --isolated install \
+            --index-url https://pypi.org/simple --require-hashes --only-binary=:all: \
+            --no-deps --disable-pip-version-check -r requirements-pnpm-metadata.txt
+      - name: Run authored metadata tests with the exact parser
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/pnpm-metadata-venv/bin/python" -B -c 'from blood_anything.pnpm_metadata import _yaml_runtime; _yaml_runtime()'
+          "$RUNNER_TEMP/pnpm-metadata-venv/bin/python" -B -m unittest discover -s tests_pnpm -v
