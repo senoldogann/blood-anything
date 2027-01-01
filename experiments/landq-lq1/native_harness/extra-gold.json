@@ -1,0 +1,244 @@
+[
+  {
+    "id": "edge-green-before-infra",
+    "root": "decide",
+    "expected": {
+      "tag": "Land",
+      "members": [
+        {
+          "tag": "Change",
+          "number": 42,
+          "head": "aaa",
+          "branch": "branch-a",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "x/\"q\"\\path",
+            "z"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge-infra-before-priority",
+    "root": "decide",
+    "expected": {
+      "tag": "HaltForInfra"
+    }
+  },
+  {
+    "id": "edge-red-before-drop",
+    "root": "decide",
+    "expected": {
+      "tag": "WaitForMain"
+    }
+  },
+  {
+    "id": "edge-duplicate-full-change",
+    "root": "blame_split",
+    "expected": [
+      [
+        {
+          "tag": "Change",
+          "number": 42,
+          "head": "aaa",
+          "branch": "branch-a",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "x/\"q\"\\path",
+            "z"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 43,
+          "head": "ccc",
+          "branch": "branch-c",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "other"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 42,
+          "head": "bbb",
+          "branch": "diff-base",
+          "base": "a",
+          "fork": true,
+          "first": false,
+          "files": [
+            "hit"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 42,
+          "head": "bbb",
+          "branch": "diff-base",
+          "base": "a",
+          "fork": true,
+          "first": false,
+          "files": [
+            "hit"
+          ]
+        }
+      ],
+      2
+    ]
+  },
+  {
+    "id": "edge-duplicate-dropped-id",
+    "root": "decide",
+    "expected": {
+      "tag": "DropPreRed",
+      "dropped": [
+        42,
+        42
+      ],
+      "kept": [
+        {
+          "tag": "Change",
+          "number": 43,
+          "head": "ccc",
+          "branch": "branch-c",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "other"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "edge-single-all-pre-red",
+    "root": "decide",
+    "expected": {
+      "tag": "CheckMain"
+    }
+  },
+  {
+    "id": "edge-single-blame-fallback",
+    "root": "blame_split",
+    "expected": [
+      [
+        {
+          "tag": "Change",
+          "number": 42,
+          "head": "aaa",
+          "branch": "branch-a",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "x/\"q\"\\path",
+            "z"
+          ]
+        }
+      ],
+      0
+    ]
+  },
+  {
+    "id": "edge-window-maximum-add",
+    "root": "window_after",
+    "expected": 4096
+  },
+  {
+    "id": "edge-window-floor",
+    "root": "window_after",
+    "expected": 2
+  },
+  {
+    "id": "edge-window-unchanged",
+    "root": "window_after",
+    "expected": 8
+  },
+  {
+    "id": "edge-verdict-zero-red",
+    "root": "keep_other_verdict",
+    "expected": true
+  },
+  {
+    "id": "edge-verdict-zero-green",
+    "root": "keep_other_verdict",
+    "expected": false
+  },
+  {
+    "id": "edge-suspect-missing-earlier-map-key",
+    "root": "decide",
+    "expected": {
+      "tag": "SuspectMain",
+      "test": "test/\"q\"\\case",
+      "changes": [
+        42,
+        43,
+        70,
+        71
+      ]
+    }
+  },
+  {
+    "id": "edge-priority-single-red",
+    "root": "decide",
+    "expected": {
+      "tag": "Pause",
+      "number": 44
+    }
+  },
+  {
+    "id": "edge-one-outside-duplicate-member",
+    "root": "decide",
+    "expected": {
+      "tag": "Split",
+      "ordered": [
+        {
+          "tag": "Change",
+          "number": 42,
+          "head": "aaa",
+          "branch": "branch-a",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "x/\"q\"\\path",
+            "z"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 43,
+          "head": "ccc",
+          "branch": "branch-c",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "other"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 42,
+          "head": "bbb",
+          "branch": "diff-base",
+          "base": "a",
+          "fork": true,
+          "first": false,
+          "files": [
+            "hit"
+          ]
+        }
+      ],
+      "half": 2
+    }
+  }
+]

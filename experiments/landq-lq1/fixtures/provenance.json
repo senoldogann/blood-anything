@@ -1,0 +1,74 @@
+{
+  "schema": "landq-static-fixture-v1",
+  "repository": "senoldogann/landq",
+  "commit": "50a1921b5702da0e5eadf7767ff9c0642e196942",
+  "tree": "cdd6aed7da75e57f553c87190f0de3995510a6b0",
+  "source": "GitHub Git commit, tree and immutable path content; verified exact git blob framing and digest",
+  "license": "Apache-2.0; exact upstream LICENSE included",
+  "execution": "not run; static byte identity and authored expected observations only",
+  "files": [
+    {
+      "path": "LICENSE",
+      "blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "size": 10174,
+      "mode": "100644",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "src/landq/__init__.py",
+      "blob": "53c1335a00aa6b1fb08efcf57654f89640aea156",
+      "size": 104,
+      "mode": "100644",
+      "sha256": "425451af45c3250987f7b3633fc5298ae95a33ae80231bbfbd280db243d392be"
+    },
+    {
+      "path": "src/landq/core/__init__.py",
+      "blob": "55e519417bf7ed6948c77bac0c0bc00e53c54af1",
+      "size": 185,
+      "mode": "100644",
+      "sha256": "2a7bcb600add68a08e8eff3c04667594ccd5f02632b6c506419fb2bf24c6432a"
+    },
+    {
+      "path": "src/landq/core/bisect.py",
+      "blob": "8e60291b71ed09ee95e3efe4ee644fb2f9b6c4ca",
+      "size": 1377,
+      "mode": "100644",
+      "sha256": "1001aa8740180819191b2b89befe7af2e9c0691bf545e45abdbb4eb2f6921f06"
+    },
+    {
+      "path": "src/landq/core/model.py",
+      "blob": "c00ed273708b7d5a2e62d10f2cda63c9c9add861",
+      "size": 5464,
+      "mode": "100644",
+      "sha256": "f1644ca8058931c64e8423489a912f226ad474f636d65ee1fa091aaf703ae8b8"
+    },
+    {
+      "path": "src/landq/core/settle.py",
+      "blob": "60ad4724d37a5451b8875f5e70ae1e781c4283e7",
+      "size": 6699,
+      "mode": "100644",
+      "sha256": "bd699f3352a3a003d5f916437b89e9076d17849cfbec83ae9aae03f11ad15655"
+    },
+    {
+      "path": "tests/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "mode": "100644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/scenarios.py",
+      "blob": "2be1b31d06329eb9654ae0d0b10c46f84b2734e5",
+      "size": 1336,
+      "mode": "100644",
+      "sha256": "b7bb2caca0a2f9acb2175dc5130b61ccd57c0c900f6885b8611681d7b8754c7e"
+    },
+    {
+      "path": "tests/test_settle.py",
+      "blob": "d8b47b0118b8011d2d48a4588c1361f290d2c54e",
+      "size": 7597,
+      "mode": "100644",
+      "sha256": "9321e0f0ee174137c88ea81d9a7fae3d091693d850b72ced0db902527ec1b56b"
+    }
+  ]
+}

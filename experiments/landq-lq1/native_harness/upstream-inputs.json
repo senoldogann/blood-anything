@@ -1,0 +1,1897 @@
+[
+  {
+    "id": "test_a_green_batch_lands_and_widens_the_window:40:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": true,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "green",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_a_green_batch_lands_and_widens_the_window:42:1",
+    "root": "window_after",
+    "arguments": [
+      15,
+      15,
+      {
+        "tag": "Land",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "WindowPolicy",
+        "minimum": 2,
+        "maximum": 16,
+        "grow": 2
+      }
+    ]
+  },
+  {
+    "id": "test_an_infrastructure_red_blames_no_change_and_halts_after_the_cap:47:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": true,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "green",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_an_infrastructure_red_blames_no_change_and_halts_after_the_cap:49:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": true,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "green",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 3
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_a_red_main_burns_no_bisection_unless_a_priority_change_is_in:54:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [
+          "tests/test_a.py::test_x"
+        ],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "red",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_a_red_main_burns_no_bisection_unless_a_priority_change_is_in:57:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 9,
+            "head": "0009aaaa",
+            "branch": "branch-9",
+            "base": "main",
+            "fork": false,
+            "first": true,
+            "files": [
+              "service/fix.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "red",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_members_with_a_red_pre_check_leave_before_bisection:63:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "green",
+        "pre_red": [
+          2,
+          4
+        ],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_a_pre_red_priority_change_leaves_like_any_other:70:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 9,
+            "head": "0009aaaa",
+            "branch": "branch-9",
+            "base": "main",
+            "fork": false,
+            "first": true,
+            "files": [
+              "service/fix.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "red",
+        "pre_red": [
+          9
+        ],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_when_every_member_is_pre_red_the_batch_is_bisected_instead:76:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "green",
+        "pre_red": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_one_outside_failure_is_not_enough_to_suspect_main:84:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [
+          "tests/test_catalog.py::test_keys"
+        ],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "unknown",
+        "pre_red": [],
+        "lone_failures": {
+          "tests/test_catalog.py::test_keys": [
+            1,
+            70
+          ]
+        },
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_one_outside_failure_is_not_enough_to_suspect_main:86:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [
+          "tests/test_catalog.py::test_keys"
+        ],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "unknown",
+        "pre_red": [],
+        "lone_failures": {
+          "tests/test_catalog.py::test_keys": [
+            70,
+            71
+          ]
+        },
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_a_judged_main_is_never_suspected_again:94:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [
+          "tests/test_catalog.py::test_keys"
+        ],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "green",
+        "pre_red": [],
+        "lone_failures": {
+          "tests/test_catalog.py::test_keys": [
+            70,
+            71
+          ]
+        },
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_a_judged_main_is_never_suspected_again:96:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 9,
+            "head": "0009aaaa",
+            "branch": "branch-9",
+            "base": "main",
+            "fork": false,
+            "first": true,
+            "files": [
+              "service/fix.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [
+          "tests/test_catalog.py::test_keys"
+        ],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "red",
+        "pre_red": [],
+        "lone_failures": {
+          "tests/test_catalog.py::test_keys": [
+            70,
+            71
+          ]
+        },
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_the_first_suspect_test_in_report_order_is_named:102:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [
+          "tests/test_b.py::test_b",
+          "tests/test_a.py::test_a"
+        ],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "unknown",
+        "pre_red": [],
+        "lone_failures": {
+          "tests/test_b.py::test_b": [
+            70,
+            71
+          ],
+          "tests/test_a.py::test_a": [
+            80,
+            81
+          ]
+        },
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_the_last_change_is_judged_against_main_health:108:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 7,
+            "head": "0007aaaa",
+            "branch": "branch-7",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_7.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "unknown",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_the_last_change_is_judged_against_main_health:109:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 7,
+            "head": "0007aaaa",
+            "branch": "branch-7",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_7.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "red",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_the_last_change_is_judged_against_main_health:111:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 7,
+            "head": "0007aaaa",
+            "branch": "branch-7",
+            "base": "main",
+            "fork": false,
+            "first": true,
+            "files": [
+              "service/fix.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "red",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_the_last_change_is_judged_against_main_health:112:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 7,
+            "head": "0007aaaa",
+            "branch": "branch-7",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_7.py"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "green",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_the_window_comes_back_once_the_culprit_is_out:119:1",
+    "root": "window_after",
+    "arguments": [
+      8,
+      8,
+      {
+        "tag": "Split",
+        "ordered": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "half": 2
+      },
+      {
+        "tag": "WindowPolicy",
+        "minimum": 2,
+        "maximum": 16,
+        "grow": 2
+      }
+    ]
+  },
+  {
+    "id": "test_the_window_comes_back_once_the_culprit_is_out:119:2",
+    "root": "window_after",
+    "arguments": [
+      4,
+      8,
+      {
+        "tag": "Split",
+        "ordered": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "half": 2
+      },
+      {
+        "tag": "WindowPolicy",
+        "minimum": 2,
+        "maximum": 16,
+        "grow": 2
+      }
+    ]
+  },
+  {
+    "id": "test_the_window_comes_back_once_the_culprit_is_out:119:3",
+    "root": "window_after",
+    "arguments": [
+      2,
+      8,
+      {
+        "tag": "Split",
+        "ordered": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          }
+        ],
+        "half": 2
+      },
+      {
+        "tag": "WindowPolicy",
+        "minimum": 2,
+        "maximum": 16,
+        "grow": 2
+      }
+    ]
+  },
+  {
+    "id": "test_the_window_comes_back_once_the_culprit_is_out:121:1",
+    "root": "window_after",
+    "arguments": [
+      2,
+      8,
+      {
+        "tag": "Reject",
+        "number": 7
+      },
+      {
+        "tag": "WindowPolicy",
+        "minimum": 2,
+        "maximum": 16,
+        "grow": 2
+      }
+    ]
+  },
+  {
+    "id": "test_the_window_comes_back_once_the_culprit_is_out:122:1",
+    "root": "window_after",
+    "arguments": [
+      8,
+      8,
+      {
+        "tag": "Pause",
+        "number": 7
+      },
+      {
+        "tag": "WindowPolicy",
+        "minimum": 2,
+        "maximum": 16,
+        "grow": 2
+      }
+    ]
+  },
+  {
+    "id": "test_blame_puts_the_change_that_touches_the_named_file_last:129:1",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 1,
+            "head": "0001aaaa",
+            "branch": "branch-1",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_1.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 2,
+            "head": "0002aaaa",
+            "branch": "branch-2",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_2.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 3,
+            "head": "0003aaaa",
+            "branch": "branch-3",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_3.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 4,
+            "head": "0004aaaa",
+            "branch": "branch-4",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_4.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 5,
+            "head": "0005aaaa",
+            "branch": "branch-5",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_5.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 6,
+            "head": "0006aaaa",
+            "branch": "branch-6",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_6.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 7,
+            "head": "0007aaaa",
+            "branch": "branch-7",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_7.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 8,
+            "head": "0008aaaa",
+            "branch": "branch-8",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_8.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 9,
+            "head": "0009aaaa",
+            "branch": "branch-9",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "service/module_9.py"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 10,
+            "head": "0010aaaa",
+            "branch": "branch-10",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "app/Screen10.swift"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": [
+          "app/Screen10.swift"
+        ]
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "green",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "test_blame_keeps_every_suspect_together_in_the_second_half:141:1",
+    "root": "blame_split",
+    "arguments": [
+      [
+        {
+          "tag": "Change",
+          "number": 1,
+          "head": "0001aaaa",
+          "branch": "branch-1",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "service/module_1.py"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 2,
+          "head": "0002aaaa",
+          "branch": "branch-2",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "service/shared.py"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 3,
+          "head": "0003aaaa",
+          "branch": "branch-3",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "service/module_3.py"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 4,
+          "head": "0004aaaa",
+          "branch": "branch-4",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "app/A.swift",
+            "service/shared.py"
+          ]
+        }
+      ],
+      [
+        "service/shared.py"
+      ]
+    ]
+  },
+  {
+    "id": "test_blame_falls_back_to_halving_when_everyone_or_no_one_is_named:145:1",
+    "root": "blame_split",
+    "arguments": [
+      [
+        {
+          "tag": "Change",
+          "number": 1,
+          "head": "0001aaaa",
+          "branch": "branch-1",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "service/module_1.py"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 2,
+          "head": "0002aaaa",
+          "branch": "branch-2",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "service/module_2.py"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 3,
+          "head": "0003aaaa",
+          "branch": "branch-3",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "service/module_3.py"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 4,
+          "head": "0004aaaa",
+          "branch": "branch-4",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "service/module_4.py"
+          ]
+        }
+      ],
+      []
+    ]
+  },
+  {
+    "id": "test_blame_falls_back_to_halving_when_everyone_or_no_one_is_named:147:1",
+    "root": "blame_split",
+    "arguments": [
+      [
+        {
+          "tag": "Change",
+          "number": 1,
+          "head": "0001aaaa",
+          "branch": "branch-1",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "service/module_1.py"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 2,
+          "head": "0002aaaa",
+          "branch": "branch-2",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "service/module_2.py"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 3,
+          "head": "0003aaaa",
+          "branch": "branch-3",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "service/module_3.py"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 4,
+          "head": "0004aaaa",
+          "branch": "branch-4",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "service/module_4.py"
+          ]
+        }
+      ],
+      [
+        "service/module_1.py",
+        "service/module_2.py",
+        "service/module_3.py",
+        "service/module_4.py"
+      ]
+    ]
+  },
+  {
+    "id": "test_a_round_lands_a_green_half_and_judges_the_first_of_two_reds:160:1",
+    "root": "halves_outcome",
+    "arguments": [
+      true,
+      false
+    ]
+  },
+  {
+    "id": "test_a_round_lands_a_green_half_and_judges_the_first_of_two_reds:161:1",
+    "root": "halves_outcome",
+    "arguments": [
+      false,
+      true
+    ]
+  },
+  {
+    "id": "test_a_round_lands_a_green_half_and_judges_the_first_of_two_reds:162:1",
+    "root": "halves_outcome",
+    "arguments": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "test_a_round_lands_a_green_half_and_judges_the_first_of_two_reds:163:1",
+    "root": "halves_outcome",
+    "arguments": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "test_the_other_half_keeps_a_red_verdict_only_when_it_chained_whole:169:1",
+    "root": "keep_other_verdict",
+    "arguments": [
+      false,
+      4,
+      4
+    ]
+  },
+  {
+    "id": "test_the_other_half_keeps_a_red_verdict_only_when_it_chained_whole:170:1",
+    "root": "keep_other_verdict",
+    "arguments": [
+      false,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "test_the_other_half_keeps_a_red_verdict_only_when_it_chained_whole:171:1",
+    "root": "keep_other_verdict",
+    "arguments": [
+      true,
+      4,
+      4
+    ]
+  }
+]

@@ -1,0 +1,256 @@
+namespace migrant.wire
+
+pub fn emit_00ded397b449989d(mut out: str, value: migrant.layout.PyHalvesOutcome_35ea01d1263c, mut cells: u64) -> bool {
+    match value {
+        .V_PyJudgeFirstHalf_d7023227af06 => {
+            if cells >= 256u64 { return false }
+            cells += 1u64
+            out.push("[\"r\",\"landq.core.bisect.JudgeFirstHalf\"]")
+            out.len() <= 4096u64
+        },
+        .V_PyLandHalf_a6e83e456eca(data) => emit_d2a6bf90f6e6d855(mut out, data, mut cells),
+    }
+}
+
+pub fn emit_0bfcc8502ff40b50(mut out: str, value: std.Set<i64>, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    if value.len() > 32u64 { return false }
+    let pieces: std.Vec<str> = std.Vec.with_capacity<str>(value.len())
+    for item in value.items_view() {
+        let fragment: str = ""
+        if !emit_2d092993fdeab866(mut fragment, item, mut cells) { return false }
+        pieces.push(move fragment)
+    }
+    pieces.sort()
+    out.push("[\"s\"")
+    for piece in pieces { out.push(","); out.push(piece); if out.len() > 4096u64 { return false } }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_2784cfe1db67835b(mut out: str, value: migrant.layout.PyChange_dc09dfa24d09, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    out.push("[\"r\",\"landq.core.model.Change\"")
+    out.push(",")
+    if !emit_2d092993fdeab866(mut out, value.f_number, mut cells) { return false }
+    out.push(",")
+    if !emit_7f7c1a87575a5f44(mut out, value.f_head, mut cells) { return false }
+    out.push(",")
+    if !emit_7f7c1a87575a5f44(mut out, value.f_branch, mut cells) { return false }
+    out.push(",")
+    if !emit_7f7c1a87575a5f44(mut out, value.f_base, mut cells) { return false }
+    out.push(",")
+    if !emit_429cad1b35216ae2(mut out, value.f_fork, mut cells) { return false }
+    out.push(",")
+    if !emit_429cad1b35216ae2(mut out, value.f_first, mut cells) { return false }
+    out.push(",")
+    if !emit_896a978e76b128e2(mut out, value.f_files, mut cells) { return false }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_2bf807ad6f9361b5(mut out: str, value: migrant.layout.PySuspectMain_92941b631b55, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    out.push("[\"r\",\"landq.core.settle.SuspectMain\"")
+    out.push(",")
+    if !emit_7f7c1a87575a5f44(mut out, value.f_test, mut cells) { return false }
+    out.push(",")
+    if !emit_0bfcc8502ff40b50(mut out, value.f_changes, mut cells) { return false }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_2c183847fce7598c(mut out: str, value: migrant.layout.PyDropPreRed_1c0a5ad81182, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    out.push("[\"r\",\"landq.core.settle.DropPreRed\"")
+    out.push(",")
+    if !emit_8ce3eb886fac2646(mut out, value.f_dropped, mut cells) { return false }
+    out.push(",")
+    if !emit_c8692aaf37801256(mut out, value.f_kept, mut cells) { return false }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_2d092993fdeab866(mut out: str, value: i64, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    if value < -2147483648i64 || value > 2147483647i64 { return false }
+    std.text.push_i64(mut out, value)
+    out.len() <= 4096u64
+}
+
+pub fn emit_3308dd4c723d378e(mut out: str, value: migrant.layout.PyPause_d326473b3cbe, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    out.push("[\"r\",\"landq.core.settle.Pause\"")
+    out.push(",")
+    if !emit_2d092993fdeab866(mut out, value.f_number, mut cells) { return false }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_429cad1b35216ae2(mut out: str, value: bool, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    out.push(if value { "true" } else { "false" })
+    out.len() <= 4096u64
+}
+
+pub fn emit_5deb0035df6d0aea(mut out: str, value: migrant.layout.PyAction_dcaf9deff706, mut cells: u64) -> bool {
+    match value {
+        .V_PyLand_4dbfd5e1aecb(data) => emit_90d5696302189eb9(mut out, data, mut cells),
+        .V_PyRetry_9df881a94be6 => {
+            if cells >= 256u64 { return false }
+            cells += 1u64
+            out.push("[\"r\",\"landq.core.settle.Retry\"]")
+            out.len() <= 4096u64
+        },
+        .V_PyHaltForInfra_7233c39d0ae1 => {
+            if cells >= 256u64 { return false }
+            cells += 1u64
+            out.push("[\"r\",\"landq.core.settle.HaltForInfra\"]")
+            out.len() <= 4096u64
+        },
+        .V_PyWaitForMain_afa2c094e094 => {
+            if cells >= 256u64 { return false }
+            cells += 1u64
+            out.push("[\"r\",\"landq.core.settle.WaitForMain\"]")
+            out.len() <= 4096u64
+        },
+        .V_PyDropPreRed_1c0a5ad81182(data) => emit_2c183847fce7598c(mut out, data, mut cells),
+        .V_PySuspectMain_92941b631b55(data) => emit_2bf807ad6f9361b5(mut out, data, mut cells),
+        .V_PyCheckMain_b4bc588f301b => {
+            if cells >= 256u64 { return false }
+            cells += 1u64
+            out.push("[\"r\",\"landq.core.settle.CheckMain\"]")
+            out.len() <= 4096u64
+        },
+        .V_PyPause_d326473b3cbe(data) => emit_3308dd4c723d378e(mut out, data, mut cells),
+        .V_PyReject_71092971bd8f(data) => emit_d8a4ddc114899748(mut out, data, mut cells),
+        .V_PySplit_3a8982fc7b5d(data) => emit_6a875df1ee965bbe(mut out, data, mut cells),
+    }
+}
+
+pub fn emit_6a875df1ee965bbe(mut out: str, value: migrant.layout.PySplit_3a8982fc7b5d, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    out.push("[\"r\",\"landq.core.settle.Split\"")
+    out.push(",")
+    if !emit_c8692aaf37801256(mut out, value.f_ordered, mut cells) { return false }
+    out.push(",")
+    if !emit_2d092993fdeab866(mut out, value.f_half, mut cells) { return false }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_7f7c1a87575a5f44(mut out: str, value: str, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    if value.len() > 128u64 { return false }
+    let bytes: [u8] = value
+    for b in bytes { if b < 32u8 || b > 126u8 { return false } }
+    std.text.push_quoted(mut out, value)
+    out.len() <= 4096u64
+}
+
+pub fn emit_896a978e76b128e2(mut out: str, value: std.Set<str>, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    if value.len() > 32u64 { return false }
+    let pieces: std.Vec<str> = std.Vec.with_capacity<str>(value.len())
+    for item in value.items_view() {
+        let fragment: str = ""
+        if !emit_7f7c1a87575a5f44(mut fragment, item, mut cells) { return false }
+        pieces.push(move fragment)
+    }
+    pieces.sort()
+    out.push("[\"s\"")
+    for piece in pieces { out.push(","); out.push(piece); if out.len() > 4096u64 { return false } }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_8ce3eb886fac2646(mut out: str, value: std.Vec<i64>, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    if value.len() > 32u64 { return false }
+    out.push("[\"t\"")
+    for item in value {
+        out.push(",")
+        if !emit_2d092993fdeab866(mut out, item, mut cells) { return false }
+    }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_90d5696302189eb9(mut out: str, value: migrant.layout.PyLand_4dbfd5e1aecb, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    out.push("[\"r\",\"landq.core.settle.Land\"")
+    out.push(",")
+    if !emit_c8692aaf37801256(mut out, value.f_members, mut cells) { return false }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_a60cc689f38bbb2c(mut out: str, value: std.Vec<migrant.layout.PyChange_dc09dfa24d09>, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    if value.len() > 32u64 { return false }
+    out.push("[\"t\"")
+    for item in value {
+        out.push(",")
+        if !emit_2784cfe1db67835b(mut out, item, mut cells) { return false }
+    }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_c8692aaf37801256(mut out: str, value: std.Vec<migrant.layout.PyChange_dc09dfa24d09>, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    if value.len() > 32u64 { return false }
+    out.push("[\"t\"")
+    for item in value {
+        out.push(",")
+        if !emit_2784cfe1db67835b(mut out, item, mut cells) { return false }
+    }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_d2a6bf90f6e6d855(mut out: str, value: migrant.layout.PyLandHalf_a6e83e456eca, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    out.push("[\"r\",\"landq.core.bisect.LandHalf\"")
+    out.push(",")
+    if !emit_429cad1b35216ae2(mut out, value.f_first, mut cells) { return false }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_d8a4ddc114899748(mut out: str, value: migrant.layout.PyReject_71092971bd8f, mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    out.push("[\"r\",\"landq.core.settle.Reject\"")
+    out.push(",")
+    if !emit_2d092993fdeab866(mut out, value.f_number, mut cells) { return false }
+    out.push("]")
+    out.len() <= 4096u64
+}
+
+pub fn emit_ed611173ed81f436(mut out: str, value: (std.Vec<migrant.layout.PyChange_dc09dfa24d09>, i64), mut cells: u64) -> bool {
+    if cells >= 256u64 { return false }
+    cells += 1u64
+    out.push("[\"t\"")
+    out.push(",")
+    if !emit_a60cc689f38bbb2c(mut out, value.0, mut cells) { return false }
+    out.push(",")
+    if !emit_2d092993fdeab866(mut out, value.1, mut cells) { return false }
+    out.push("]")
+    out.len() <= 4096u64
+}

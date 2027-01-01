@@ -1,0 +1,638 @@
+[
+  {
+    "id": "edge-green-before-infra",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 42,
+            "head": "aaa",
+            "branch": "branch-a",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "x/\"q\"\\path",
+              "z"
+            ]
+          }
+        ],
+        "green": true,
+        "infra": true,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "red",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 9
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "edge-infra-before-priority",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 44,
+            "head": "ddd",
+            "branch": "branch-c",
+            "base": "main",
+            "fork": false,
+            "first": true,
+            "files": [
+              "other"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": true,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "red",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 3
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "edge-red-before-drop",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 42,
+            "head": "aaa",
+            "branch": "branch-a",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "x/\"q\"\\path",
+              "z"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 43,
+            "head": "ccc",
+            "branch": "branch-c",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "other"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "red",
+        "pre_red": [
+          42
+        ],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "edge-duplicate-full-change",
+    "root": "blame_split",
+    "arguments": [
+      [
+        {
+          "tag": "Change",
+          "number": 42,
+          "head": "aaa",
+          "branch": "branch-a",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "x/\"q\"\\path",
+            "z"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 42,
+          "head": "bbb",
+          "branch": "diff-base",
+          "base": "a",
+          "fork": true,
+          "first": false,
+          "files": [
+            "hit"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 42,
+          "head": "bbb",
+          "branch": "diff-base",
+          "base": "a",
+          "fork": true,
+          "first": false,
+          "files": [
+            "hit"
+          ]
+        },
+        {
+          "tag": "Change",
+          "number": 43,
+          "head": "ccc",
+          "branch": "branch-c",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "other"
+          ]
+        }
+      ],
+      [
+        "hit"
+      ]
+    ]
+  },
+  {
+    "id": "edge-duplicate-dropped-id",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 42,
+            "head": "aaa",
+            "branch": "branch-a",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "x/\"q\"\\path",
+              "z"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 42,
+            "head": "bbb",
+            "branch": "diff-base",
+            "base": "a",
+            "fork": true,
+            "first": false,
+            "files": [
+              "hit"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 43,
+            "head": "ccc",
+            "branch": "branch-c",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "other"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "green",
+        "pre_red": [
+          42
+        ],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "edge-single-all-pre-red",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 42,
+            "head": "aaa",
+            "branch": "branch-a",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "x/\"q\"\\path",
+              "z"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "unknown",
+        "pre_red": [
+          42
+        ],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "edge-single-blame-fallback",
+    "root": "blame_split",
+    "arguments": [
+      [
+        {
+          "tag": "Change",
+          "number": 42,
+          "head": "aaa",
+          "branch": "branch-a",
+          "base": "main",
+          "fork": false,
+          "first": false,
+          "files": [
+            "x/\"q\"\\path",
+            "z"
+          ]
+        }
+      ],
+      [
+        "x/\"q\"\\path"
+      ]
+    ]
+  },
+  {
+    "id": "edge-window-maximum-add",
+    "root": "window_after",
+    "arguments": [
+      4096,
+      4096,
+      {
+        "tag": "Land",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 42,
+            "head": "aaa",
+            "branch": "branch-a",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "x/\"q\"\\path",
+              "z"
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "WindowPolicy",
+        "minimum": 1,
+        "maximum": 4096,
+        "grow": 4096
+      }
+    ]
+  },
+  {
+    "id": "edge-window-floor",
+    "root": "window_after",
+    "arguments": [
+      3,
+      3,
+      {
+        "tag": "Split",
+        "ordered": [
+          {
+            "tag": "Change",
+            "number": 42,
+            "head": "aaa",
+            "branch": "branch-a",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "x/\"q\"\\path",
+              "z"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 43,
+            "head": "ccc",
+            "branch": "branch-c",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "other"
+            ]
+          }
+        ],
+        "half": 1
+      },
+      {
+        "tag": "WindowPolicy",
+        "minimum": 2,
+        "maximum": 8,
+        "grow": 2
+      }
+    ]
+  },
+  {
+    "id": "edge-window-unchanged",
+    "root": "window_after",
+    "arguments": [
+      8,
+      8,
+      {
+        "tag": "DropPreRed",
+        "dropped": [
+          42
+        ],
+        "kept": [
+          {
+            "tag": "Change",
+            "number": 43,
+            "head": "ccc",
+            "branch": "branch-c",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "other"
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "WindowPolicy",
+        "minimum": 2,
+        "maximum": 4,
+        "grow": 0
+      }
+    ]
+  },
+  {
+    "id": "edge-verdict-zero-red",
+    "root": "keep_other_verdict",
+    "arguments": [
+      false,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "edge-verdict-zero-green",
+    "root": "keep_other_verdict",
+    "arguments": [
+      true,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "edge-suspect-missing-earlier-map-key",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 42,
+            "head": "aaa",
+            "branch": "branch-a",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "x/\"q\"\\path",
+              "z"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 42,
+            "head": "bbb",
+            "branch": "diff-base",
+            "base": "a",
+            "fork": true,
+            "first": false,
+            "files": [
+              "hit"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 43,
+            "head": "ccc",
+            "branch": "branch-c",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "other"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [
+          "unlisted",
+          "test/\"q\"\\case"
+        ],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "unknown",
+        "pre_red": [],
+        "lone_failures": {
+          "test/\"q\"\\case": [
+            42,
+            70,
+            71
+          ],
+          "later": [
+            72,
+            73
+          ]
+        },
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "edge-priority-single-red",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 44,
+            "head": "ddd",
+            "branch": "branch-c",
+            "base": "main",
+            "fork": false,
+            "first": true,
+            "files": [
+              "other"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [],
+        "named_files": []
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "red",
+        "pre_red": [],
+        "lone_failures": {},
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  },
+  {
+    "id": "edge-one-outside-duplicate-member",
+    "root": "decide",
+    "arguments": [
+      {
+        "tag": "BatchResult",
+        "members": [
+          {
+            "tag": "Change",
+            "number": 42,
+            "head": "aaa",
+            "branch": "branch-a",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "x/\"q\"\\path",
+              "z"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 42,
+            "head": "bbb",
+            "branch": "diff-base",
+            "base": "a",
+            "fork": true,
+            "first": false,
+            "files": [
+              "hit"
+            ]
+          },
+          {
+            "tag": "Change",
+            "number": 43,
+            "head": "ccc",
+            "branch": "branch-c",
+            "base": "main",
+            "fork": false,
+            "first": false,
+            "files": [
+              "other"
+            ]
+          }
+        ],
+        "green": false,
+        "infra": false,
+        "failed_tests": [
+          "test/\"q\"\\case"
+        ],
+        "named_files": [
+          "hit"
+        ]
+      },
+      {
+        "tag": "QueueFacts",
+        "main": "unknown",
+        "pre_red": [],
+        "lone_failures": {
+          "test/\"q\"\\case": [
+            42,
+            43,
+            71
+          ]
+        },
+        "infra_retries": 0
+      },
+      {
+        "tag": "SettlePolicy",
+        "max_infra_retries": 3
+      }
+    ]
+  }
+]

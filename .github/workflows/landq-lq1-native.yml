@@ -1,0 +1,113 @@
+name: LQ1 target-only conformance
+
+on:
+  push:
+    branches: [experiment/landq-lq1-native-20270101-f2]
+
+permissions:
+  contents: read
+
+jobs:
+  target-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      LQ_LOCK_SHA: 2a464532b0eda5a025e3b12bf669560b8fccdab9e70a088ed995be6b41b8cab1
+    steps:
+      - name: Check out the exact experiment push
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python for authored static checks only
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Bind exact experiment inventory before importing any experiment code
+        working-directory: experiments/landq-lq1
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - "$LQ_LOCK_SHA" <<'PY'
+          import hashlib, json, stat, sys
+          from pathlib import Path
+          lock = Path("native_harness/experiment-lock.json")
+          def need(ok):
+              if not ok: raise SystemExit("Exact reviewed experiment inventory mismatch")
+          need(stat.S_ISREG(lock.lstat().st_mode))
+          raw = lock.read_bytes()
+          need(hashlib.sha256(raw).hexdigest() == sys.argv[1])
+          data = json.loads(raw)
+          rows = data["host_files"]
+          paths = {r["path"] for r in rows}
+          need(len(rows) == len(paths))
+          expected = paths | {str(lock)}
+          expected_dirs = {str(d) for n in expected for d in Path(n).parents}
+          found = set()
+          pending = [Path(".")]
+          while pending:
+              d = pending.pop()
+              need(str(d) in expected_dirs and stat.S_ISDIR(d.lstat().st_mode))
+              for p in d.iterdir():
+                  mode = p.lstat().st_mode
+                  if stat.S_ISDIR(mode): pending.append(p)
+                  else:
+                      need(stat.S_ISREG(mode) and not(mode & 0o111))
+                      found.add(str(p))
+          need(found == expected)
+          for r in rows:
+              p = Path(r["path"])
+              need(not p.is_absolute() and ".." not in p.parts)
+              b = p.read_bytes()
+              need(len(b) == r["size"] and hashlib.sha256(b).hexdigest() == r["sha256"])
+          print(f"Exact experiment inventory verified: {len(rows)} host files plus lock")
+          PY
+      - name: Reproduce all authored static checks and native source candidates
+        working-directory: experiments/landq-lq1
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B native_harness/check_static.py "$LQ_LOCK_SHA" --strict-tree --work-root "$RUNNER_TEMP"
+      - name: Provision exact verified Linux x86_64 Blood and sealed standard library
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          clang_path="$(command -v clang-18 || command -v clang)"
+          clang_version="$("$clang_path" -dumpversion)"
+          clang_major="${clang_version%%.*}"
+          [[ "$clang_major" =~ ^[0-9]+$ ]] && (( clang_major >= 16 ))
+          download_dir="$(mktemp -d "$RUNNER_TEMP/lq1-blood.XXXXXX")"
+          archive="$download_dir/blood-0.0.28-linux-x86_64.tar.gz"
+          blood_root="$download_dir/unpacked"
+          mkdir "$blood_root"
+          curl --fail --silent --show-error --location \
+            --proto '=https' --proto-redir '=https' \
+            --connect-timeout 20 --max-time 180 --retry 2 \
+            --max-filesize 149681457 --output "$archive" \
+            https://github.com/anomalyco/blood/releases/download/v0.0.28/blood-0.0.28-linux-x86_64.tar.gz
+          test "$(wc -c < "$archive")" -eq 149681457
+          printf '%s  %s\n' 6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b "$archive" | sha256sum --check --strict --status -
+          python3 -I -S -B - "$archive" "$blood_root" <<'PY'
+          import sys, tarfile
+          with tarfile.open(sys.argv[1], "r:gz") as archive:
+              members = archive.getmembers()
+              if any(not (entry.isfile() or entry.isdir()) for entry in members):
+                  raise SystemExit("Pinned Blood archive contains unexpected entry type")
+              archive.extractall(sys.argv[2], filter="data")
+          PY
+          test -x "$blood_root/blood"
+          test -d "$blood_root/std-store"
+          {
+            printf 'LQ_BLOOD_ARCHIVE=%s\n' "$archive"
+            printf 'LQ_BLOOD_ROOT=%s\n' "$blood_root"
+            printf 'LQ_CLANG=%s\n' "$clang_path"
+          } >> "$GITHUB_ENV"
+      - name: Check, lint, build and run only the generated Blood target
+        working-directory: experiments/landq-lq1
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B native_harness/bundle.py run-approved-hosted "$LQ_LOCK_SHA" \
+            --archive "$LQ_BLOOD_ARCHIVE" --release-root "$LQ_BLOOD_ROOT" \
+            --clang "$LQ_CLANG" --work-root "$RUNNER_TEMP" \
+            --receipt "$RUNNER_TEMP/lq1-target-receipt.json"

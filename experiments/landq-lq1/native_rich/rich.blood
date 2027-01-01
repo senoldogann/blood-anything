@@ -1,0 +1,94 @@
+namespace migrant.logic
+
+fn rich_difference_b24162042497a353(a: std.Set<i64>, b: std.Set<i64>) -> std.Set<i64> {
+    let out = std.Set.with_capacity<i64>(a.len())
+    for x in a.items_view() { if !b.contains(x) { out.insert(x); } }
+    out
+}
+
+fn rich_eq_3379acb86552d4e4(a: migrant.layout.PyChange_dc09dfa24d09, b: migrant.layout.PyChange_dc09dfa24d09) -> bool {
+    (a.f_number == b.f_number) && (a.f_head == b.f_head) && (a.f_branch == b.f_branch) && (a.f_base == b.f_base) && (a.f_fork == b.f_fork) && (a.f_first == b.f_first) && (a.f_files == b.f_files)
+}
+
+fn rich_member_a8e2cdf4e0cfde66(items: std.Vec<migrant.layout.PyChange_dc09dfa24d09>, x: migrant.layout.PyChange_dc09dfa24d09) -> bool {
+    for y in items { if rich_eq_3379acb86552d4e4(x, y) { return true } }
+    false
+}
+
+fn rich_overlap_3b61181c580f7e64(a: std.Set<str>, b: std.Set<str>) -> bool {
+    for x in b.items_view() { if a.contains(x) { return true } }
+    false
+}
+
+fn rich_union_b24162042497a353(a: std.Set<i64>, b: std.Set<i64>) -> std.Set<i64> {
+    let out = std.Set.with_capacity<i64>(a.len() + b.len())
+    for x in a.items_view() { out.insert(x); }
+    for x in b.items_view() { out.insert(x); }
+    out
+}
+
+
+pub fn py_blame_split_f175b4df121d(p_members: std.Vec<migrant.layout.PyChange_dc09dfa24d09>, p_named: std.Set<str>) -> (std.Vec<migrant.layout.PyChange_dc09dfa24d09>, i64) {
+    let p_suspects: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = { let rich_t1 = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>((p_members).len()); for p_change in p_members { if (rich_overlap_3b61181c580f7e64(p_named, (p_change).f_files)) { rich_t1.push((p_change).clone()); } }; rich_t1 }
+    if (!((!(p_suspects).is_empty())) || ((p_suspects).len().to_i64() == (p_members).len().to_i64())) {
+        return ((p_members).clone(), ((p_members).len().to_i64() / 2))
+    }
+    let p_others: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = { let rich_t2 = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>((p_members).len()); for p_change in p_members { if (!(rich_member_a8e2cdf4e0cfde66(p_suspects, p_change))) { rich_t2.push((p_change).clone()); } }; rich_t2 }
+    return ({ let rich_t3 = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(32u64); for rich_t4 in p_others { rich_t3.push((rich_t4).clone()); }; for rich_t5 in p_suspects { rich_t3.push((rich_t5).clone()); }; rich_t3 }, (p_others).len().to_i64())
+}
+
+pub fn py_decide_c8c65b17a34c(p_result: migrant.layout.PyBatchResult_d9ce3ad8860f, p_facts: migrant.layout.PyQueueFacts_e67f81727e52, p_policy: migrant.layout.PySettlePolicy_01021fd8d004) -> migrant.layout.PyAction_dcaf9deff706 {
+    if (p_result).f_green {
+        return migrant.layout.PyAction_dcaf9deff706.V_PyLand_4dbfd5e1aecb(migrant.layout.PyLand_4dbfd5e1aecb { f_members: ((p_result).f_members).clone() })
+    }
+    return py_red_action_5fd904760b34(p_result, p_facts, p_policy)
+}
+
+pub fn py_main_suspect_c099948fe607(p_result: migrant.layout.PyBatchResult_d9ce3ad8860f, p_facts: migrant.layout.PyQueueFacts_e67f81727e52) -> std.Option<migrant.layout.PySuspectMain_92941b631b55> {
+    if ((p_facts).f_main != migrant.layout.PyMainHealth_b19a0d08a672.V_UNKNOWN) {
+        return std.Option.None
+    }
+    let p_members: std.Set<i64> = { let rich_t1 = std.Set.with_capacity<i64>(((p_result).f_members).len()); for p_change in (p_result).f_members { if true { rich_t1.insert((p_change).f_number); } }; rich_t1 }
+    for p_test in (p_result).f_failed_tests {
+        let p_outside: std.Set<i64> = rich_difference_b24162042497a353({ let rich_t2 = std.Set.new<i64>(); ((p_facts).f_lone_failures).lookup(p_test).unwrap_or(move rich_t2) }, p_members)
+        if ((p_outside).len().to_i64() >= 2) {
+            return std.Option.Some(migrant.layout.PySuspectMain_92941b631b55 { f_test: (p_test).clone(), f_changes: rich_union_b24162042497a353(p_outside, p_members) })
+        }
+    }
+    return std.Option.None
+}
+
+pub fn py_red_action_5fd904760b34(p_result: migrant.layout.PyBatchResult_d9ce3ad8860f, p_facts: migrant.layout.PyQueueFacts_e67f81727e52, p_policy: migrant.layout.PySettlePolicy_01021fd8d004) -> migrant.layout.PyAction_dcaf9deff706 {
+    if (p_result).f_infra {
+        return (if ((p_facts).f_infra_retries < (p_policy).f_max_infra_retries) { migrant.layout.PyAction_dcaf9deff706.V_PyRetry_9df881a94be6 } else { migrant.layout.PyAction_dcaf9deff706.V_PyHaltForInfra_7233c39d0ae1 })
+    }
+    if (((p_facts).f_main == migrant.layout.PyMainHealth_b19a0d08a672.V_RED) && !({ let rich_t1: bool = false; for p_change in (p_result).f_members { if true { if (p_change).f_first { rich_t1 = true; break } } }; rich_t1 })) {
+        return migrant.layout.PyAction_dcaf9deff706.V_PyWaitForMain_afa2c094e094
+    }
+    let p_dropped: std.Vec<i64> = { let rich_t2 = std.Vec.with_capacity<i64>(((p_result).f_members).len()); for p_change in (p_result).f_members { if (((p_facts).f_pre_red).contains((p_change).f_number)) { rich_t2.push((p_change).f_number); } }; rich_t2 }
+    if ((!(p_dropped).is_empty()) && ((p_dropped).len().to_i64() < ((p_result).f_members).len().to_i64())) {
+        let p_kept: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = { let rich_t3 = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(((p_result).f_members).len()); for p_change in (p_result).f_members { if (!(((p_facts).f_pre_red).contains((p_change).f_number))) { rich_t3.push((p_change).clone()); } }; rich_t3 }
+        return migrant.layout.PyAction_dcaf9deff706.V_PyDropPreRed_1c0a5ad81182(migrant.layout.PyDropPreRed_1c0a5ad81182 { f_dropped: (p_dropped).clone(), f_kept: (p_kept).clone() })
+    }
+    let p_suspect: std.Option<migrant.layout.PySuspectMain_92941b631b55> = py_main_suspect_c099948fe607(p_result, p_facts)
+    if p_suspect is .Some(rich_t4) {
+        return migrant.layout.PyAction_dcaf9deff706.V_PySuspectMain_92941b631b55((rich_t4).clone())
+    }
+    if (((p_result).f_members).len().to_i64() == 1) {
+        return py_single_red_action_ef4d0fa35964(((p_result).f_members)[0u64], (p_facts).f_main)
+    }
+    let rich_t5 = py_blame_split_f175b4df121d((p_result).f_members, (p_result).f_named_files)
+    let p_ordered: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = rich_t5.0
+    let p_half: i64 = rich_t5.1
+    return migrant.layout.PyAction_dcaf9deff706.V_PySplit_3a8982fc7b5d(migrant.layout.PySplit_3a8982fc7b5d { f_ordered: (p_ordered).clone(), f_half: p_half })
+}
+
+pub fn py_single_red_action_ef4d0fa35964(p_change: migrant.layout.PyChange_dc09dfa24d09, p_main: migrant.layout.PyMainHealth_b19a0d08a672) -> migrant.layout.PyAction_dcaf9deff706 {
+    if (p_main == migrant.layout.PyMainHealth_b19a0d08a672.V_UNKNOWN) {
+        return migrant.layout.PyAction_dcaf9deff706.V_PyCheckMain_b4bc588f301b
+    }
+    if (p_main == migrant.layout.PyMainHealth_b19a0d08a672.V_RED) {
+        return migrant.layout.PyAction_dcaf9deff706.V_PyPause_d326473b3cbe(migrant.layout.PyPause_d326473b3cbe { f_number: (p_change).f_number })
+    }
+    return migrant.layout.PyAction_dcaf9deff706.V_PyReject_71092971bd8f(migrant.layout.PyReject_71092971bd8f { f_number: (p_change).f_number })
+}
