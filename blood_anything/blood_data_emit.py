@@ -4,6 +4,7 @@ Pure function transport: nonnegative integer argv (including leading zeroes)
 and one schema-tagged JSON value on stdout. Not a source CLI emulation.
 """
 import json
+from .blood_decimal_emit import PARSE_ARG
 from .data_ir import (
     ASCII, BOOL, I32, Bits, Call, Chars, Cond, Digit, IsEmpty, Let, Lit,
     Map, MaxInt, Nonzero, Project, Ref, Reverse, Rows, Select, TupleOf,
@@ -56,17 +57,7 @@ def _owned_read(name: str, kind: _Type) -> str:
     return name if kind in (I32, BOOL) else f'{name}.clone()'
 
 
-_HELPERS = r'''
-priv fn parse_arg(raw: str) -> Option<i32> {
-    if raw.len() < 1 || raw.len() > 4 { return .None }
-    let n: i32 = 0
-    for i in 0..raw.len() {
-        let c = std.text.byte(raw, i)
-        if c < '0' || c > '9' { return .None }
-        n = n * 10 + (c - '0').to_i32()
-    }
-    .Some(n)
-}
+_HELPERS = "\n" + PARSE_ARG + r'''
 
 priv fn reverse_ascii(s: str) -> str fails { std.NotFound } {
     let output = ""

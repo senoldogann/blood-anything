@@ -1,20 +1,11 @@
 """Lower verified integer blocks to a standalone, dynamically evaluated Blood CLI."""
 
 from . import block_ir as ir
+from .blood_decimal_emit import PARSE_ARG
 from .python_source import I32_MIN
 
 
-_HELPERS = r'''
-priv fn decimal(raw: str) -> Option<i32> {
-    if raw.len() < 1 || raw.len() > 4 { return .None }
-    let n: i32 = 0
-    for i in 0..raw.len() {
-        let digit = std.text.byte(raw, i)
-        if digit < '0' || digit > '9' { return .None }
-        n = n * 10 + (digit - '0').to_i32()
-    }
-    .Some(n)
-}
+_HELPERS = "\n" + PARSE_ARG + r'''
 
 priv fn positive_div(n: i32, d: i32) -> i32 fails { std.NotFound } {
     if n < 0 || d <= 0 { fail std.NotFound {} }
@@ -173,7 +164,7 @@ def emit_blood_block(program: ir.Program) -> str:
     lines += ["}", "", "pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio } fails { std.sys.IoError } {",
               "    let argv = std.os.args()", f"    if argv.len() != {n} {{ return unsupported()? }}"]
     for i in range(n):
-        lines.extend((f"    let .Some(a{i}) = decimal(argv[{i}]) else {{ return unsupported()? }}",
+        lines.extend((f"    let .Some(a{i}) = parse_arg(argv[{i}]) else {{ return unsupported()? }}",
                       f"    if a{i} > {program.domain.max_arg_value}i32 {{ return unsupported()? }}"))
     args = ", ".join(f"a{i}" for i in range(n))
     lines.append("    try { " + f"run({args})?" + _MAIN_END)
