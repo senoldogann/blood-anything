@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "upstream": {
+    "repository": "https://github.com/toss/es-toolkit",
+    "version": "v1.39.10",
+    "commit": "b8fdd549a063400a49eb9183340519513fa6586c",
+    "license": "MIT"
+  },
+  "profile": "typescript/bounded-array-project/v2",
+  "prior_snapshot": {
+    "fixture": "v1",
+    "manifest_sha256": "1fb6493918a433247b1216eb1bb87e1d36dcf4cb9d6531d5c55d17b27228f02a"
+  },
+  "scope": {
+    "operation_modules_in_upstream_array_directory": 60,
+    "selected_operation_modules_across_v1_and_v2": 7,
+    "new_selected_operation_modules": 2,
+    "unique_source_modules_for_new_roots": 3,
+    "source_bytes_all_selected": 6191,
+    "source_bytes_added": 1766,
+    "root_argument_vector_count": 2,
+    "max_root_vector_length": 32,
+    "max_argument_value": 9999,
+    "max_intermediate_vector_length": 64,
+    "validation": "Immutable source identity, parse-only neutral syntax, bounded typed IR and static prediction. No original source runtime, upstream test execution, full package conversion, target runtime parity or performance claim in this manifest.",
+    "exclusions": "Non-integer/general generic values, mixed types, strings, NaN and signed zero are outside this bounded domain. All remaining es-toolkit sources are outside the selected-root proof."
+  },
+  "historical_root": {
+    "profile": "typescript/bounded-array-project/v1",
+    "entry_path": "src/array/xor.ts",
+    "selector": "xor",
+    "closure": [
+      "src/array/difference.ts",
+      "src/array/intersection.ts",
+      "src/array/union.ts",
+      "src/array/uniq.ts",
+      "src/array/xor.ts"
+    ]
+  },
+  "selected_roots": [
+    {
+      "entry_path": "src/array/isSubset.ts",
+      "selector": "isSubset",
+      "transport": "vectors",
+      "result_schema": "bool",
+      "closure": [
+        "src/array/difference.ts",
+        "src/array/isSubset.ts"
+      ]
+    },
+    {
+      "entry_path": "src/array/without.ts",
+      "selector": "without",
+      "transport": "vector-rest-i32",
+      "result_schema": {
+        "vector": "i32"
+      },
+      "closure": [
+        "src/array/difference.ts",
+        "src/array/without.ts"
+      ]
+    }
+  ],
+  "source_test_provenance": [
+    {
+      "path": "src/array/isSubset.spec.ts",
+      "url": "https://github.com/toss/es-toolkit/blob/b8fdd549a063400a49eb9183340519513fa6586c/src/array/isSubset.spec.ts",
+      "git_blob_sha1": "b9c2395914d467db78900943c9d066b6227bcd4c",
+      "size": 507,
+      "sha256": "8d636ab1ea8556748c1c4d42ce57f63c2735a4a3e2b224101e0202612167317e",
+      "total_assertions": 3,
+      "admitted_assertion_lines": [
+        11,
+        13
+      ],
+      "excluded_assertion_lines": [
+        14
+      ],
+      "execution": "not executed; selected expected values statically read"
+    },
+    {
+      "path": "src/array/without.spec.ts",
+      "url": "https://github.com/toss/es-toolkit/blob/b8fdd549a063400a49eb9183340519513fa6586c/src/array/without.spec.ts",
+      "git_blob_sha1": "d5da295c4b78912782b3c83525c2c071caaf9247",
+      "size": 1246,
+      "sha256": "1916f122a041e7719b97d78af2d64772e59a9721abc0eb209706495a425e8d7f",
+      "total_assertions": 10,
+      "admitted_assertion_lines": [
+        6,
+        10,
+        14,
+        19
+      ],
+      "excluded_assertion_lines": [
+        15,
+        23,
+        24,
+        28,
+        32,
+        33
+      ],
+      "execution": "not executed; selected expected values statically read"
+    }
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "url": "https://github.com/toss/es-toolkit/blob/b8fdd549a063400a49eb9183340519513fa6586c/LICENSE",
+      "git_blob_sha1": "4f8206b6a7189b76fc03e7aedaaf85c2baeaf9e3",
+      "size": 1424,
+      "sha256": "ed68888a2a28f32a05e88f24d4d4ee75075a1bda2b6372a1f2e00fa0576a5524",
+      "fixture": "v1"
+    },
+    {
+      "path": "src/array/difference.ts",
+      "kind": "source",
+      "url": "https://github.com/toss/es-toolkit/blob/b8fdd549a063400a49eb9183340519513fa6586c/src/array/difference.ts",
+      "git_blob_sha1": "4166992b12e3507459ba6e1d22c8d025b817218f",
+      "size": 1250,
+      "sha256": "4f5af5bccf0b21f78aad37ea76127d360df14849dd57df7ab88edf22745e5fa3",
+      "fixture": "v1"
+    },
+    {
+      "path": "src/array/intersection.ts",
+      "kind": "source",
+      "url": "https://github.com/toss/es-toolkit/blob/b8fdd549a063400a49eb9183340519513fa6586c/src/array/intersection.ts",
+      "git_blob_sha1": "840fae67aac61608c0ca6605206d0ea67f1741b6",
+      "size": 939,
+      "sha256": "3017dbf27334d9a32a7f4b97588bbe76dbe1de810bf643c8a478c605b668d23c",
+      "fixture": "v1"
+    },
+    {
+      "path": "src/array/isSubset.ts",
+      "kind": "source",
+      "url": "https://github.com/toss/es-toolkit/blob/b8fdd549a063400a49eb9183340519513fa6586c/src/array/isSubset.ts",
+      "git_blob_sha1": "1594cdbc2ca9b1a479deb6b85b270fbe210063bf",
+      "size": 921,
+      "sha256": "072bf5ff5f08a7964d7b8742a21dec79954e70b58b1f08953d000e76b2162255",
+      "fixture": "v2"
+    },
+    {
+      "path": "src/array/union.ts",
+      "kind": "source",
+      "url": "https://github.com/toss/es-toolkit/blob/b8fdd549a063400a49eb9183340519513fa6586c/src/array/union.ts",
+      "git_blob_sha1": "d3b3029bfb5a6526b17ea81b5ccadc100ebcb4ec",
+      "size": 777,
+      "sha256": "a4757b4758f63a07489568ab34a1e77d0707cc491cd0f0f49be0dc0a224727d7",
+      "fixture": "v1"
+    },
+    {
+      "path": "src/array/uniq.ts",
+      "kind": "source",
+      "url": "https://github.com/toss/es-toolkit/blob/b8fdd549a063400a49eb9183340519513fa6586c/src/array/uniq.ts",
+      "git_blob_sha1": "5e486338ee28312a83d4591f50dca60c077362f1",
+      "size": 608,
+      "sha256": "076fa42ac2587fe151018b3b01d2e159913ef574ea80b13cac5fd340dfe5f774",
+      "fixture": "v1"
+    },
+    {
+      "path": "src/array/without.ts",
+      "kind": "source",
+      "url": "https://github.com/toss/es-toolkit/blob/b8fdd549a063400a49eb9183340519513fa6586c/src/array/without.ts",
+      "git_blob_sha1": "50c3827ce91645c96a85342ad7e13efff2bc80bc",
+      "size": 845,
+      "sha256": "552c1673de8d3a246f2ae4d456001f823e6a0291cf654dde6114663ff89ed2de",
+      "fixture": "v2"
+    },
+    {
+      "path": "src/array/xor.ts",
+      "kind": "source",
+      "url": "https://github.com/toss/es-toolkit/blob/b8fdd549a063400a49eb9183340519513fa6586c/src/array/xor.ts",
+      "git_blob_sha1": "4978e2714b3200727cc98270c67e895bb2c03623",
+      "size": 851,
+      "sha256": "d411d96d975e15b053d10c8de6f8bdbe9485500f2e79522fa6fcce8d41b2e161",
+      "fixture": "v1"
+    }
+  ]
+}

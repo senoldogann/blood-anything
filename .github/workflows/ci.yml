@@ -127,9 +127,9 @@ jobs:
         run: |
           set -euo pipefail
           report="$(mktemp)"
-          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs tests/test_typescript_array_project_frontend.mjs | tee "$report"
-          if ! grep -Fxq '# tests 24' "$report" || ! grep -Fxq '# pass 24' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
-            echo "Both TypeScript frontend suites must pass all 17 tests without skips or cancellations." >&2
+          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs tests/test_typescript_array_project_frontend.mjs tests/test_typescript_array_project_v2_frontend.mjs | tee "$report"
+          if ! grep -Fxq '# tests 31' "$report" || ! grep -Fxq '# pass 31' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
+            echo "All four TypeScript frontend suites must pass all 31 tests without skips or cancellations." >&2
             exit 1
           fi
       - name: Run portable and Rust source conformance
@@ -151,6 +151,35 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_boolean_root_materializes_dependency_once_and_serializes_exact_bool",
+              "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_boolean_root_transport_is_bounded_and_all_helpers_use_qualified_indices",
+              "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_borrowed_and_nested_vector_operands_preserve_read_only_aliases",
+              "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_full_v2_proof_precedes_delegation_or_rendering",
+              "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_unadmitted_boolean_programs_and_domains_refused",
+              "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_vector_roots_delegate_exact_v1_bytes_and_original_xor_pin",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_bool_proof_charges_operand_then_scalar_without_vector_wire_requirement",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_bool_root_shape_rejects_other_nodes_helpers_and_borrowed_returns",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_empty_fact_and_borrowed_operand_are_allowed_but_not_escaped",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_fixed_upstream_derived_golds_and_exact_bool_wire",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_maximum_domain_asymmetry_preserves_duplicates_and_input_order",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_transport_refusals_and_transaction_local_immutable_domain",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_two_compositions_exhaustive_independent_oracle",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_v1_bool_array_project_gate_refuses_and_vector_output_remains_exact",
+              "test_typescript_array_project_v2.V2BinderTests.test_concrete_rest_and_manifest_root_empty_are_explicit",
+              "test_typescript_array_project_v2.V2BinderTests.test_exact_bool_root_has_tagged_schema_and_preserves_argument_order",
+              "test_typescript_array_project_v2.V2BinderTests.test_only_selected_root_may_be_rest_or_boolean_and_parameters_cannot_shadow",
+              "test_typescript_array_project_v2.V2BinderTests.test_path_identity_rejects_repeated_canonical_import_and_file_collisions",
+              "test_typescript_array_project_v2.V2BinderTests.test_path_resolution_canonical_cross_directory_and_exact_boundary",
+              "test_typescript_array_project_v2.V2BinderTests.test_raw_rest_and_boolean_tokens_cannot_be_forged_in_protocol",
+              "test_typescript_array_project_v2.V2BinderTests.test_receipt_domain_is_detached_from_caller_after_proof",
+              "test_typescript_array_project_v2.V2BinderTests.test_rest_root_explicit_packed_vector_invocation_and_receipt",
+              "test_typescript_array_project_v2.V2BinderTests.test_v2_raw_annotation_and_const_spelling_matches_versioned_sidecar",
+              "test_typescript_array_project_v2.V2BinderTests.test_version_envelopes_do_not_cross_admit",
+              "test_typescript_array_project_v2_integration.V2FixtureIdentityTests.test_exact_v2_sources_reuse_historical_license_and_modules",
+              "test_typescript_array_project_v2_integration.V2FixtureIdentityTests.test_manifest_and_each_file_identity_cannot_be_redefined",
+              "test_typescript_array_project_v2_integration.V2SelectedRootStaticTests.test_exact_is_subset_boolean_root_static_official_and_heldout_predictions",
+              "test_typescript_array_project_v2_integration.V2SelectedRootStaticTests.test_exact_without_rest_root_static_official_and_heldout_predictions",
+              "test_typescript_array_project_v2_integration.V2SelectedRootStaticTests.test_selected_roots_refuse_malformed_transport_before_prediction",
               "test_blood_ts_array_project_native.BloodArrayProjectHarnessTests.test_compiler_diagnostic_reports_fixed_markers_without_channel_text",
               "test_blood_ts_array_project_native.BloodArrayProjectHarnessTests.test_probe_composition_preserves_helpers_and_requires_canonical_entry",
               # Bounded TypeScript array-project static and pure proof gates.
@@ -442,9 +471,9 @@ jobs:
         run: |
           set -euo pipefail
           report="$(mktemp)"
-          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs tests/test_typescript_array_project_frontend.mjs | tee "$report"
-          if ! grep -Fxq '# tests 24' "$report" || ! grep -Fxq '# pass 24' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
-            echo "Both TypeScript frontend suites must pass all 17 tests without skips or cancellations." >&2
+          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs tests/test_typescript_array_project_frontend.mjs tests/test_typescript_array_project_v2_frontend.mjs | tee "$report"
+          if ! grep -Fxq '# tests 31' "$report" || ! grep -Fxq '# pass 31' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
+            echo "All four TypeScript frontend suites must pass all 31 tests without skips or cancellations." >&2
             exit 1
           fi
       - name: Fetch and verify the pinned Blood release
@@ -529,6 +558,36 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_boolean_root_materializes_dependency_once_and_serializes_exact_bool",
+              "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_boolean_root_transport_is_bounded_and_all_helpers_use_qualified_indices",
+              "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_borrowed_and_nested_vector_operands_preserve_read_only_aliases",
+              "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_full_v2_proof_precedes_delegation_or_rendering",
+              "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_unadmitted_boolean_programs_and_domains_refused",
+              "test_blood_ts_array_project_v2_emit.ArrayProjectV2EmitterTests.test_vector_roots_delegate_exact_v1_bytes_and_original_xor_pin",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_bool_proof_charges_operand_then_scalar_without_vector_wire_requirement",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_bool_root_shape_rejects_other_nodes_helpers_and_borrowed_returns",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_empty_fact_and_borrowed_operand_are_allowed_but_not_escaped",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_fixed_upstream_derived_golds_and_exact_bool_wire",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_maximum_domain_asymmetry_preserves_duplicates_and_input_order",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_transport_refusals_and_transaction_local_immutable_domain",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_two_compositions_exhaustive_independent_oracle",
+              "test_ts_array_project_v2_ir.TsArrayProjectV2ProofTests.test_v1_bool_array_project_gate_refuses_and_vector_output_remains_exact",
+              "test_typescript_array_project_v2.V2BinderTests.test_concrete_rest_and_manifest_root_empty_are_explicit",
+              "test_typescript_array_project_v2.V2BinderTests.test_exact_bool_root_has_tagged_schema_and_preserves_argument_order",
+              "test_typescript_array_project_v2.V2BinderTests.test_only_selected_root_may_be_rest_or_boolean_and_parameters_cannot_shadow",
+              "test_typescript_array_project_v2.V2BinderTests.test_path_identity_rejects_repeated_canonical_import_and_file_collisions",
+              "test_typescript_array_project_v2.V2BinderTests.test_path_resolution_canonical_cross_directory_and_exact_boundary",
+              "test_typescript_array_project_v2.V2BinderTests.test_raw_rest_and_boolean_tokens_cannot_be_forged_in_protocol",
+              "test_typescript_array_project_v2.V2BinderTests.test_receipt_domain_is_detached_from_caller_after_proof",
+              "test_typescript_array_project_v2.V2BinderTests.test_rest_root_explicit_packed_vector_invocation_and_receipt",
+              "test_typescript_array_project_v2.V2BinderTests.test_v2_raw_annotation_and_const_spelling_matches_versioned_sidecar",
+              "test_typescript_array_project_v2.V2BinderTests.test_version_envelopes_do_not_cross_admit",
+              "test_typescript_array_project_v2_integration.V2FixtureIdentityTests.test_exact_v2_sources_reuse_historical_license_and_modules",
+              "test_typescript_array_project_v2_integration.V2FixtureIdentityTests.test_manifest_and_each_file_identity_cannot_be_redefined",
+              "test_typescript_array_project_v2_integration.V2SelectedRootStaticTests.test_exact_is_subset_boolean_root_static_official_and_heldout_predictions",
+              "test_typescript_array_project_v2_integration.V2SelectedRootStaticTests.test_exact_without_rest_root_static_official_and_heldout_predictions",
+              "test_typescript_array_project_v2_integration.V2SelectedRootStaticTests.test_selected_roots_refuse_malformed_transport_before_prediction",
+              "test_blood_ts_array_project_v2_native.ArrayProjectV2NativeTests.test_native_selected_roots_match_official_and_independent_typed_gold",
               "test_blood_ts_array_project_native.BloodArrayProjectHarnessTests.test_compiler_diagnostic_reports_fixed_markers_without_channel_text",
               "test_blood_ts_array_project_native.BloodArrayProjectHarnessTests.test_probe_composition_preserves_helpers_and_requires_canonical_entry",
               # Bounded TypeScript array-project static, pure and authored native gates.
