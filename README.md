@@ -129,6 +129,11 @@ requires trusted rustc 1.85.1 and the explicitly built
 profiles do not handle arbitrary source, packages, frameworks, databases,
 network APIs or GUI applications.
 
+For larger Python codebases, the [static project inventory](docs/PROJECT_INVENTORY.md)
+and [Python project-plan diagnostic API](docs/PYTHON_PROJECT_PLAN.md) help
+inspect a captured source root and separately reviewed selected graph. Neither
+is a migration profile, CLI command, translator, or source/native runner.
+
 ## What does “verified” mean?
 
 The translator admits the whole source before emitting Blood. Expected cases
