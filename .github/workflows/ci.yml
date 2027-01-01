@@ -151,6 +151,13 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              "test_blood_ts_array_project_distinct8_emit.Distinct8EmitterTests.test_detached_domain_and_frozen_metadata",
+              "test_blood_ts_array_project_distinct8_emit.Distinct8EmitterTests.test_exact_opt_in_source_metadata_legacy_v1_v2_unchanged",
+              "test_blood_ts_array_project_distinct8_emit.Distinct8EmitterTests.test_expanded_distinct_count_counts_same_node_and_calls_not_alias_use",
+              "test_blood_ts_array_project_distinct8_emit.Distinct8EmitterTests.test_full_proof_precedes_reference_emission_and_template_mismatch_refused",
+              "test_blood_ts_array_project_distinct8_emit.Distinct8EmitterTests.test_ineligible_bool_no_distinct_bad_graph_and_forged_domains_fail_closed",
+              "test_blood_ts_array_project_distinct8_emit.Distinct8EmitterTests.test_six_nested_pass_seven_refuse_on_backend_budget_without_render",
+              "test_blood_ts_array_project_distinct8_native.Distinct8NativeHarnessTests.test_exact_native_harness_inventory_and_pinned_probes",
               "test_typescript_package_surface_fixture.PackageSurfaceFixtureIdentityTests.test_exact_reduced_capture_and_adjacent_mit_notice",
               "test_typescript_package_surface_fixture.PackageSurfaceFixtureIdentityTests.test_provenance_pins_license_and_captured_bytes_cannot_be_redefined",
               "test_typescript_package_surface_fixture.PackageSurfaceFixtureIdentityTests.test_seven_prior_array_sources_and_notice_match_exact_bytes",
@@ -561,6 +568,14 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              "test_blood_ts_array_project_distinct8_emit.Distinct8EmitterTests.test_detached_domain_and_frozen_metadata",
+              "test_blood_ts_array_project_distinct8_emit.Distinct8EmitterTests.test_exact_opt_in_source_metadata_legacy_v1_v2_unchanged",
+              "test_blood_ts_array_project_distinct8_emit.Distinct8EmitterTests.test_expanded_distinct_count_counts_same_node_and_calls_not_alias_use",
+              "test_blood_ts_array_project_distinct8_emit.Distinct8EmitterTests.test_full_proof_precedes_reference_emission_and_template_mismatch_refused",
+              "test_blood_ts_array_project_distinct8_emit.Distinct8EmitterTests.test_ineligible_bool_no_distinct_bad_graph_and_forged_domains_fail_closed",
+              "test_blood_ts_array_project_distinct8_emit.Distinct8EmitterTests.test_six_nested_pass_seven_refuse_on_backend_budget_without_render",
+              "test_blood_ts_array_project_distinct8_native.Distinct8NativeHarnessTests.test_exact_native_harness_inventory_and_pinned_probes",
+              "test_blood_ts_array_project_distinct8_native.Distinct8NativeTests.test_native_distinct8_exact_f5_and_multi_evaluation",
               "test_typescript_package_surface_fixture.PackageSurfaceFixtureIdentityTests.test_exact_reduced_capture_and_adjacent_mit_notice",
               "test_typescript_package_surface_fixture.PackageSurfaceFixtureIdentityTests.test_provenance_pins_license_and_captured_bytes_cannot_be_redefined",
               "test_typescript_package_surface_fixture.PackageSurfaceFixtureIdentityTests.test_seven_prior_array_sources_and_notice_match_exact_bytes",
