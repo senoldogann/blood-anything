@@ -151,6 +151,26 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              # Non-executing Python project inventory and regular-tree guards.
+              "test_project_inventory.InventoryTests.test_ambiguous_modules_namespace_and_ambiguous_entries_are_not_resolved",
+              "test_project_inventory.InventoryTests.test_blockers_preserve_external_missing_wildcard_dynamic_and_active_init",
+              "test_project_inventory.InventoryTests.test_conditional_initializer_cycle_is_only_a_possible_cycle",
+              "test_project_inventory.InventoryTests.test_encoding_blockers_keep_exact_full_file_spans",
+              "test_project_inventory.InventoryTests.test_exact_snapshot_and_import_graph_is_order_independent",
+              "test_project_inventory.InventoryTests.test_import_aliases_and_unverified_members_are_explicit",
+              "test_project_inventory.InventoryTests.test_initializer_cycle_and_conditional_class_import_hazard",
+              "test_project_inventory.InventoryTests.test_inventory_resource_caps_are_explicit",
+              "test_project_inventory.InventoryTests.test_lazy_import_cycle_is_not_initializer_cycle",
+              "test_project_inventory.InventoryTests.test_multiline_decorators_include_opening_physical_at_lines",
+              "test_project_inventory.InventoryTests.test_parse_refusal_non_python_asset_and_unknown_reachability",
+              "test_project_inventory.InventoryTests.test_regular_tree_guard_rejects_bad_file_sets_symlinks_and_fifo",
+              "test_project_inventory.InventoryTests.test_report_exact_canonical_byte_cap_checks_unicode_framing",
+              "test_project_inventory.InventoryTests.test_report_row_caps_refuse_instead_of_truncating",
+              "test_project_inventory.InventoryTests.test_root_selectors_are_syntactic_blocked_or_deferred",
+              "test_project_inventory.InventoryTests.test_same_line_span_hashes_bounded_per_immutable_source",
+              "test_project_inventory.InventoryTests.test_snapshot_identity_paths_and_bounds_refused_before_parse",
+              "test_project_inventory.InventoryTests.test_spans_bind_real_utf8_physical_lines_and_missing_entry",
+              "test_project_inventory.InventoryTests.test_unresolved_local_import_retains_known_package_ancestors",
               # TypeScript data profile, proof and independent observation gates.
               "test_blood_ts_data_emit.BloodTsDataEmitterTests.test_direct_invalid_domain_or_ir_is_rejected_before_rendering",
               "test_blood_ts_data_emit.BloodTsDataEmitterTests.test_empty_vector_and_scalar_transport_are_distinct",
@@ -475,6 +495,26 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              # Non-executing Python project inventory and regular-tree guards.
+              "test_project_inventory.InventoryTests.test_ambiguous_modules_namespace_and_ambiguous_entries_are_not_resolved",
+              "test_project_inventory.InventoryTests.test_blockers_preserve_external_missing_wildcard_dynamic_and_active_init",
+              "test_project_inventory.InventoryTests.test_conditional_initializer_cycle_is_only_a_possible_cycle",
+              "test_project_inventory.InventoryTests.test_encoding_blockers_keep_exact_full_file_spans",
+              "test_project_inventory.InventoryTests.test_exact_snapshot_and_import_graph_is_order_independent",
+              "test_project_inventory.InventoryTests.test_import_aliases_and_unverified_members_are_explicit",
+              "test_project_inventory.InventoryTests.test_initializer_cycle_and_conditional_class_import_hazard",
+              "test_project_inventory.InventoryTests.test_inventory_resource_caps_are_explicit",
+              "test_project_inventory.InventoryTests.test_lazy_import_cycle_is_not_initializer_cycle",
+              "test_project_inventory.InventoryTests.test_multiline_decorators_include_opening_physical_at_lines",
+              "test_project_inventory.InventoryTests.test_parse_refusal_non_python_asset_and_unknown_reachability",
+              "test_project_inventory.InventoryTests.test_regular_tree_guard_rejects_bad_file_sets_symlinks_and_fifo",
+              "test_project_inventory.InventoryTests.test_report_exact_canonical_byte_cap_checks_unicode_framing",
+              "test_project_inventory.InventoryTests.test_report_row_caps_refuse_instead_of_truncating",
+              "test_project_inventory.InventoryTests.test_root_selectors_are_syntactic_blocked_or_deferred",
+              "test_project_inventory.InventoryTests.test_same_line_span_hashes_bounded_per_immutable_source",
+              "test_project_inventory.InventoryTests.test_snapshot_identity_paths_and_bounds_refused_before_parse",
+              "test_project_inventory.InventoryTests.test_spans_bind_real_utf8_physical_lines_and_missing_entry",
+              "test_project_inventory.InventoryTests.test_unresolved_local_import_retains_known_package_ancestors",
               # TypeScript data profile, proof and independent observation gates.
               "test_blood_ts_data_emit.BloodTsDataEmitterTests.test_direct_invalid_domain_or_ir_is_rejected_before_rendering",
               "test_blood_ts_data_emit.BloodTsDataEmitterTests.test_empty_vector_and_scalar_transport_are_distinct",
