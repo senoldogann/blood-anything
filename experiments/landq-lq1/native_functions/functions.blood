@@ -1,0 +1,27 @@
+namespace migrant.logic
+
+pub fn py_halves_outcome_69262c228c4c(p_first_green: bool, p_second_green: bool) -> migrant.layout.PyHalvesOutcome_35ea01d1263c {
+    if p_first_green {
+        return migrant.layout.PyHalvesOutcome_35ea01d1263c.V_PyLandHalf_a6e83e456eca(migrant.layout.PyLandHalf_a6e83e456eca { f_first: true })
+    }
+    if p_second_green {
+        return migrant.layout.PyHalvesOutcome_35ea01d1263c.V_PyLandHalf_a6e83e456eca(migrant.layout.PyLandHalf_a6e83e456eca { f_first: false })
+    }
+    return migrant.layout.PyHalvesOutcome_35ea01d1263c.V_PyJudgeFirstHalf_d7023227af06
+}
+
+pub fn py_keep_other_verdict_14c421470117(p_other_green: bool, p_asked: i64, p_chained: i64) -> bool {
+    return (!(p_other_green) && (p_chained == p_asked))
+}
+
+pub fn py_window_after_fed5ef2bd68a(p_window: i64, p_before: i64, p_action: migrant.layout.PyAction_dcaf9deff706, p_policy: migrant.layout.PyWindowPolicy_d21714f27a4f) -> i64 {
+    if (p_action is .V_PyLand_4dbfd5e1aecb) {
+        return if (p_policy).f_maximum <= (p_window + (p_policy).f_grow) { (p_policy).f_maximum } else { (p_window + (p_policy).f_grow) }
+    } else if (p_action is .V_PySplit_3a8982fc7b5d) || (p_action is .V_PyPause_d326473b3cbe) {
+        return if (p_policy).f_minimum >= (p_window / 2) { (p_policy).f_minimum } else { (p_window / 2) }
+    } else if (p_action is .V_PyReject_71092971bd8f) {
+        return p_before
+    } else {
+        return p_window
+    }
+}

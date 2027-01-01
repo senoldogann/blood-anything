@@ -1,0 +1,1703 @@
+namespace migrant.driver
+
+priv fn case_000(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_15: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_16: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: true, f_infra: false, f_failed_tests: lit_14, f_named_files: lit_15 }
+    let lit_17: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_18: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_19: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_GREEN, f_pre_red: lit_17, f_lone_failures: lit_18, f_infra_retries: 0i64 }
+    let lit_20: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_16, lit_19, lit_20)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_a_green_batch_lands_and_widens_the_window:40:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_001(mut batch: str) -> bool {
+    let lit_1: i64 = 15i64
+    let lit_2: i64 = 15i64
+    let lit_3: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_4: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_5: str = "service/module_1.py"
+    if !lit_4.insert(move lit_5) { return false }
+    let lit_6: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_4 }
+    lit_3.push(move lit_6)
+    let lit_7: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_8: str = "service/module_2.py"
+    if !lit_7.insert(move lit_8) { return false }
+    let lit_9: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_7 }
+    lit_3.push(move lit_9)
+    let lit_10: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_11: str = "service/module_3.py"
+    if !lit_10.insert(move lit_11) { return false }
+    let lit_12: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_10 }
+    lit_3.push(move lit_12)
+    let lit_13: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_14: str = "service/module_4.py"
+    if !lit_13.insert(move lit_14) { return false }
+    let lit_15: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_13 }
+    lit_3.push(move lit_15)
+    let lit_16: migrant.layout.PyAction_dcaf9deff706 = migrant.layout.PyAction_dcaf9deff706.V_PyLand_4dbfd5e1aecb(migrant.layout.PyLand_4dbfd5e1aecb { f_members: lit_3 })
+    let lit_17: migrant.layout.PyWindowPolicy_d21714f27a4f = migrant.layout.PyWindowPolicy_d21714f27a4f { f_minimum: 2i64, f_maximum: 16i64, f_grow: 2i64 }
+    let result: i64 = migrant.logic.py_window_after_fed5ef2bd68a(lit_1, lit_2, lit_16, lit_17)
+    let out: str = "[\"LQ1\",\"02da13fd414d4f4004460f423f0fe31a651afd312f8db7de26f11b3d3e01ce25\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_2d092993fdeab866(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_a_green_batch_lands_and_widens_the_window:42:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_002(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_15: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_16: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: true, f_failed_tests: lit_14, f_named_files: lit_15 }
+    let lit_17: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_18: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_19: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_GREEN, f_pre_red: lit_17, f_lone_failures: lit_18, f_infra_retries: 0i64 }
+    let lit_20: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_16, lit_19, lit_20)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_an_infrastructure_red_blames_no_change_and_halts_after_the_cap:47:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_003(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_15: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_16: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: true, f_failed_tests: lit_14, f_named_files: lit_15 }
+    let lit_17: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_18: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_19: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_GREEN, f_pre_red: lit_17, f_lone_failures: lit_18, f_infra_retries: 3i64 }
+    let lit_20: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_16, lit_19, lit_20)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_an_infrastructure_red_blames_no_change_and_halts_after_the_cap:49:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_004(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Vec<str> = std.Vec.with_capacity<str>(1u64)
+    let lit_15: str = "tests/test_a.py::test_x"
+    lit_14.push(move lit_15)
+    let lit_16: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_17: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_14, f_named_files: lit_16 }
+    let lit_18: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_19: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_20: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_RED, f_pre_red: lit_18, f_lone_failures: lit_19, f_infra_retries: 0i64 }
+    let lit_21: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_17, lit_20, lit_21)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_a_red_main_burns_no_bisection_unless_a_priority_change_is_in:54:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_005(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(5u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/fix.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 9i64, f_head: "0009aaaa", f_branch: "branch-9", f_base: "main", f_fork: false, f_first: true, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_1.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_2.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_3.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_15: str = "service/module_4.py"
+    if !lit_14.insert(move lit_15) { return false }
+    let lit_16: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_14 }
+    lit_1.push(move lit_16)
+    let lit_17: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_18: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_19: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_17, f_named_files: lit_18 }
+    let lit_20: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_21: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_22: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_RED, f_pre_red: lit_20, f_lone_failures: lit_21, f_infra_retries: 0i64 }
+    let lit_23: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_19, lit_22, lit_23)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_a_red_main_burns_no_bisection_unless_a_priority_change_is_in:57:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_006(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_15: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_16: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_14, f_named_files: lit_15 }
+    let lit_17: std.Set<i64> = std.Set.with_capacity<i64>(2u64)
+    let lit_18: i64 = 2i64
+    if !lit_17.insert(move lit_18) { return false }
+    let lit_19: i64 = 4i64
+    if !lit_17.insert(move lit_19) { return false }
+    let lit_20: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_21: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_GREEN, f_pre_red: lit_17, f_lone_failures: lit_20, f_infra_retries: 0i64 }
+    let lit_22: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_16, lit_21, lit_22)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_members_with_a_red_pre_check_leave_before_bisection:63:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_007(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(5u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/fix.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 9i64, f_head: "0009aaaa", f_branch: "branch-9", f_base: "main", f_fork: false, f_first: true, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_1.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_2.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_3.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_15: str = "service/module_4.py"
+    if !lit_14.insert(move lit_15) { return false }
+    let lit_16: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_14 }
+    lit_1.push(move lit_16)
+    let lit_17: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_18: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_19: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_17, f_named_files: lit_18 }
+    let lit_20: std.Set<i64> = std.Set.with_capacity<i64>(1u64)
+    let lit_21: i64 = 9i64
+    if !lit_20.insert(move lit_21) { return false }
+    let lit_22: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_23: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_RED, f_pre_red: lit_20, f_lone_failures: lit_22, f_infra_retries: 0i64 }
+    let lit_24: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_19, lit_23, lit_24)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_a_pre_red_priority_change_leaves_like_any_other:70:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_008(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_15: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_16: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_14, f_named_files: lit_15 }
+    let lit_17: std.Set<i64> = std.Set.with_capacity<i64>(4u64)
+    let lit_18: i64 = 1i64
+    if !lit_17.insert(move lit_18) { return false }
+    let lit_19: i64 = 2i64
+    if !lit_17.insert(move lit_19) { return false }
+    let lit_20: i64 = 3i64
+    if !lit_17.insert(move lit_20) { return false }
+    let lit_21: i64 = 4i64
+    if !lit_17.insert(move lit_21) { return false }
+    let lit_22: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_23: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_GREEN, f_pre_red: lit_17, f_lone_failures: lit_22, f_infra_retries: 0i64 }
+    let lit_24: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_16, lit_23, lit_24)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_when_every_member_is_pre_red_the_batch_is_bisected_instead:76:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_009(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Vec<str> = std.Vec.with_capacity<str>(1u64)
+    let lit_15: str = "tests/test_catalog.py::test_keys"
+    lit_14.push(move lit_15)
+    let lit_16: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_17: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_14, f_named_files: lit_16 }
+    let lit_18: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_19: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(1u64)
+    let lit_20: str = "tests/test_catalog.py::test_keys"
+    let lit_21: std.Set<i64> = std.Set.with_capacity<i64>(2u64)
+    let lit_22: i64 = 1i64
+    if !lit_21.insert(move lit_22) { return false }
+    let lit_23: i64 = 70i64
+    if !lit_21.insert(move lit_23) { return false }
+    let lit_24: std.Set<i64> = lit_21
+    lit_19.insert(move lit_20, move lit_24)
+    let lit_25: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_UNKNOWN, f_pre_red: lit_18, f_lone_failures: lit_19, f_infra_retries: 0i64 }
+    let lit_26: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_17, lit_25, lit_26)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_one_outside_failure_is_not_enough_to_suspect_main:84:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_010(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Vec<str> = std.Vec.with_capacity<str>(1u64)
+    let lit_15: str = "tests/test_catalog.py::test_keys"
+    lit_14.push(move lit_15)
+    let lit_16: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_17: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_14, f_named_files: lit_16 }
+    let lit_18: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_19: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(1u64)
+    let lit_20: str = "tests/test_catalog.py::test_keys"
+    let lit_21: std.Set<i64> = std.Set.with_capacity<i64>(2u64)
+    let lit_22: i64 = 70i64
+    if !lit_21.insert(move lit_22) { return false }
+    let lit_23: i64 = 71i64
+    if !lit_21.insert(move lit_23) { return false }
+    let lit_24: std.Set<i64> = lit_21
+    lit_19.insert(move lit_20, move lit_24)
+    let lit_25: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_UNKNOWN, f_pre_red: lit_18, f_lone_failures: lit_19, f_infra_retries: 0i64 }
+    let lit_26: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_17, lit_25, lit_26)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_one_outside_failure_is_not_enough_to_suspect_main:86:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_011(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Vec<str> = std.Vec.with_capacity<str>(1u64)
+    let lit_15: str = "tests/test_catalog.py::test_keys"
+    lit_14.push(move lit_15)
+    let lit_16: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_17: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_14, f_named_files: lit_16 }
+    let lit_18: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_19: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(1u64)
+    let lit_20: str = "tests/test_catalog.py::test_keys"
+    let lit_21: std.Set<i64> = std.Set.with_capacity<i64>(2u64)
+    let lit_22: i64 = 70i64
+    if !lit_21.insert(move lit_22) { return false }
+    let lit_23: i64 = 71i64
+    if !lit_21.insert(move lit_23) { return false }
+    let lit_24: std.Set<i64> = lit_21
+    lit_19.insert(move lit_20, move lit_24)
+    let lit_25: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_GREEN, f_pre_red: lit_18, f_lone_failures: lit_19, f_infra_retries: 0i64 }
+    let lit_26: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_17, lit_25, lit_26)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_a_judged_main_is_never_suspected_again:94:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_012(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(5u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/fix.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 9i64, f_head: "0009aaaa", f_branch: "branch-9", f_base: "main", f_fork: false, f_first: true, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_1.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_2.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_3.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_15: str = "service/module_4.py"
+    if !lit_14.insert(move lit_15) { return false }
+    let lit_16: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_14 }
+    lit_1.push(move lit_16)
+    let lit_17: std.Vec<str> = std.Vec.with_capacity<str>(1u64)
+    let lit_18: str = "tests/test_catalog.py::test_keys"
+    lit_17.push(move lit_18)
+    let lit_19: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_20: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_17, f_named_files: lit_19 }
+    let lit_21: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_22: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(1u64)
+    let lit_23: str = "tests/test_catalog.py::test_keys"
+    let lit_24: std.Set<i64> = std.Set.with_capacity<i64>(2u64)
+    let lit_25: i64 = 70i64
+    if !lit_24.insert(move lit_25) { return false }
+    let lit_26: i64 = 71i64
+    if !lit_24.insert(move lit_26) { return false }
+    let lit_27: std.Set<i64> = lit_24
+    lit_22.insert(move lit_23, move lit_27)
+    let lit_28: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_RED, f_pre_red: lit_21, f_lone_failures: lit_22, f_infra_retries: 0i64 }
+    let lit_29: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_20, lit_28, lit_29)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_a_judged_main_is_never_suspected_again:96:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_013(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Vec<str> = std.Vec.with_capacity<str>(2u64)
+    let lit_15: str = "tests/test_b.py::test_b"
+    lit_14.push(move lit_15)
+    let lit_16: str = "tests/test_a.py::test_a"
+    lit_14.push(move lit_16)
+    let lit_17: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_18: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_14, f_named_files: lit_17 }
+    let lit_19: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_20: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(2u64)
+    let lit_21: str = "tests/test_a.py::test_a"
+    let lit_22: std.Set<i64> = std.Set.with_capacity<i64>(2u64)
+    let lit_23: i64 = 80i64
+    if !lit_22.insert(move lit_23) { return false }
+    let lit_24: i64 = 81i64
+    if !lit_22.insert(move lit_24) { return false }
+    let lit_25: std.Set<i64> = lit_22
+    lit_20.insert(move lit_21, move lit_25)
+    let lit_26: str = "tests/test_b.py::test_b"
+    let lit_27: std.Set<i64> = std.Set.with_capacity<i64>(2u64)
+    let lit_28: i64 = 70i64
+    if !lit_27.insert(move lit_28) { return false }
+    let lit_29: i64 = 71i64
+    if !lit_27.insert(move lit_29) { return false }
+    let lit_30: std.Set<i64> = lit_27
+    lit_20.insert(move lit_26, move lit_30)
+    let lit_31: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_UNKNOWN, f_pre_red: lit_19, f_lone_failures: lit_20, f_infra_retries: 0i64 }
+    let lit_32: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_18, lit_31, lit_32)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_first_suspect_test_in_report_order_is_named:102:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_014(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(1u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_7.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 7i64, f_head: "0007aaaa", f_branch: "branch-7", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_6: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_7: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_5, f_named_files: lit_6 }
+    let lit_8: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_9: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_10: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_UNKNOWN, f_pre_red: lit_8, f_lone_failures: lit_9, f_infra_retries: 0i64 }
+    let lit_11: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_7, lit_10, lit_11)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_last_change_is_judged_against_main_health:108:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_015(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(1u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_7.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 7i64, f_head: "0007aaaa", f_branch: "branch-7", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_6: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_7: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_5, f_named_files: lit_6 }
+    let lit_8: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_9: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_10: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_RED, f_pre_red: lit_8, f_lone_failures: lit_9, f_infra_retries: 0i64 }
+    let lit_11: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_7, lit_10, lit_11)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_last_change_is_judged_against_main_health:109:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_016(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(1u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/fix.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 7i64, f_head: "0007aaaa", f_branch: "branch-7", f_base: "main", f_fork: false, f_first: true, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_6: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_7: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_5, f_named_files: lit_6 }
+    let lit_8: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_9: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_10: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_RED, f_pre_red: lit_8, f_lone_failures: lit_9, f_infra_retries: 0i64 }
+    let lit_11: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_7, lit_10, lit_11)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_last_change_is_judged_against_main_health:111:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_017(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(1u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_7.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 7i64, f_head: "0007aaaa", f_branch: "branch-7", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_6: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_7: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_5, f_named_files: lit_6 }
+    let lit_8: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_9: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_10: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_GREEN, f_pre_red: lit_8, f_lone_failures: lit_9, f_infra_retries: 0i64 }
+    let lit_11: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_7, lit_10, lit_11)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_last_change_is_judged_against_main_health:112:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_018(mut batch: str) -> bool {
+    let lit_1: i64 = 8i64
+    let lit_2: i64 = 8i64
+    let lit_3: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_4: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_5: str = "service/module_1.py"
+    if !lit_4.insert(move lit_5) { return false }
+    let lit_6: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_4 }
+    lit_3.push(move lit_6)
+    let lit_7: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_8: str = "service/module_2.py"
+    if !lit_7.insert(move lit_8) { return false }
+    let lit_9: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_7 }
+    lit_3.push(move lit_9)
+    let lit_10: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_11: str = "service/module_3.py"
+    if !lit_10.insert(move lit_11) { return false }
+    let lit_12: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_10 }
+    lit_3.push(move lit_12)
+    let lit_13: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_14: str = "service/module_4.py"
+    if !lit_13.insert(move lit_14) { return false }
+    let lit_15: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_13 }
+    lit_3.push(move lit_15)
+    let lit_16: migrant.layout.PyAction_dcaf9deff706 = migrant.layout.PyAction_dcaf9deff706.V_PySplit_3a8982fc7b5d(migrant.layout.PySplit_3a8982fc7b5d { f_ordered: lit_3, f_half: 2i64 })
+    let lit_17: migrant.layout.PyWindowPolicy_d21714f27a4f = migrant.layout.PyWindowPolicy_d21714f27a4f { f_minimum: 2i64, f_maximum: 16i64, f_grow: 2i64 }
+    let result: i64 = migrant.logic.py_window_after_fed5ef2bd68a(lit_1, lit_2, lit_16, lit_17)
+    let out: str = "[\"LQ1\",\"02da13fd414d4f4004460f423f0fe31a651afd312f8db7de26f11b3d3e01ce25\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_2d092993fdeab866(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_window_comes_back_once_the_culprit_is_out:119:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_019(mut batch: str) -> bool {
+    let lit_1: i64 = 4i64
+    let lit_2: i64 = 8i64
+    let lit_3: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_4: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_5: str = "service/module_1.py"
+    if !lit_4.insert(move lit_5) { return false }
+    let lit_6: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_4 }
+    lit_3.push(move lit_6)
+    let lit_7: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_8: str = "service/module_2.py"
+    if !lit_7.insert(move lit_8) { return false }
+    let lit_9: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_7 }
+    lit_3.push(move lit_9)
+    let lit_10: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_11: str = "service/module_3.py"
+    if !lit_10.insert(move lit_11) { return false }
+    let lit_12: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_10 }
+    lit_3.push(move lit_12)
+    let lit_13: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_14: str = "service/module_4.py"
+    if !lit_13.insert(move lit_14) { return false }
+    let lit_15: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_13 }
+    lit_3.push(move lit_15)
+    let lit_16: migrant.layout.PyAction_dcaf9deff706 = migrant.layout.PyAction_dcaf9deff706.V_PySplit_3a8982fc7b5d(migrant.layout.PySplit_3a8982fc7b5d { f_ordered: lit_3, f_half: 2i64 })
+    let lit_17: migrant.layout.PyWindowPolicy_d21714f27a4f = migrant.layout.PyWindowPolicy_d21714f27a4f { f_minimum: 2i64, f_maximum: 16i64, f_grow: 2i64 }
+    let result: i64 = migrant.logic.py_window_after_fed5ef2bd68a(lit_1, lit_2, lit_16, lit_17)
+    let out: str = "[\"LQ1\",\"02da13fd414d4f4004460f423f0fe31a651afd312f8db7de26f11b3d3e01ce25\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_2d092993fdeab866(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_window_comes_back_once_the_culprit_is_out:119:2\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_020(mut batch: str) -> bool {
+    let lit_1: i64 = 2i64
+    let lit_2: i64 = 8i64
+    let lit_3: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_4: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_5: str = "service/module_1.py"
+    if !lit_4.insert(move lit_5) { return false }
+    let lit_6: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_4 }
+    lit_3.push(move lit_6)
+    let lit_7: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_8: str = "service/module_2.py"
+    if !lit_7.insert(move lit_8) { return false }
+    let lit_9: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_7 }
+    lit_3.push(move lit_9)
+    let lit_10: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_11: str = "service/module_3.py"
+    if !lit_10.insert(move lit_11) { return false }
+    let lit_12: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_10 }
+    lit_3.push(move lit_12)
+    let lit_13: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_14: str = "service/module_4.py"
+    if !lit_13.insert(move lit_14) { return false }
+    let lit_15: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_13 }
+    lit_3.push(move lit_15)
+    let lit_16: migrant.layout.PyAction_dcaf9deff706 = migrant.layout.PyAction_dcaf9deff706.V_PySplit_3a8982fc7b5d(migrant.layout.PySplit_3a8982fc7b5d { f_ordered: lit_3, f_half: 2i64 })
+    let lit_17: migrant.layout.PyWindowPolicy_d21714f27a4f = migrant.layout.PyWindowPolicy_d21714f27a4f { f_minimum: 2i64, f_maximum: 16i64, f_grow: 2i64 }
+    let result: i64 = migrant.logic.py_window_after_fed5ef2bd68a(lit_1, lit_2, lit_16, lit_17)
+    let out: str = "[\"LQ1\",\"02da13fd414d4f4004460f423f0fe31a651afd312f8db7de26f11b3d3e01ce25\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_2d092993fdeab866(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_window_comes_back_once_the_culprit_is_out:119:3\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_021(mut batch: str) -> bool {
+    let lit_1: i64 = 2i64
+    let lit_2: i64 = 8i64
+    let lit_3: migrant.layout.PyAction_dcaf9deff706 = migrant.layout.PyAction_dcaf9deff706.V_PyReject_71092971bd8f(migrant.layout.PyReject_71092971bd8f { f_number: 7i64 })
+    let lit_4: migrant.layout.PyWindowPolicy_d21714f27a4f = migrant.layout.PyWindowPolicy_d21714f27a4f { f_minimum: 2i64, f_maximum: 16i64, f_grow: 2i64 }
+    let result: i64 = migrant.logic.py_window_after_fed5ef2bd68a(lit_1, lit_2, lit_3, lit_4)
+    let out: str = "[\"LQ1\",\"02da13fd414d4f4004460f423f0fe31a651afd312f8db7de26f11b3d3e01ce25\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_2d092993fdeab866(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_window_comes_back_once_the_culprit_is_out:121:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_022(mut batch: str) -> bool {
+    let lit_1: i64 = 8i64
+    let lit_2: i64 = 8i64
+    let lit_3: migrant.layout.PyAction_dcaf9deff706 = migrant.layout.PyAction_dcaf9deff706.V_PyPause_d326473b3cbe(migrant.layout.PyPause_d326473b3cbe { f_number: 7i64 })
+    let lit_4: migrant.layout.PyWindowPolicy_d21714f27a4f = migrant.layout.PyWindowPolicy_d21714f27a4f { f_minimum: 2i64, f_maximum: 16i64, f_grow: 2i64 }
+    let result: i64 = migrant.logic.py_window_after_fed5ef2bd68a(lit_1, lit_2, lit_3, lit_4)
+    let out: str = "[\"LQ1\",\"02da13fd414d4f4004460f423f0fe31a651afd312f8db7de26f11b3d3e01ce25\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_2d092993fdeab866(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_window_comes_back_once_the_culprit_is_out:122:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_023(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(10u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_15: str = "service/module_5.py"
+    if !lit_14.insert(move lit_15) { return false }
+    let lit_16: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 5i64, f_head: "0005aaaa", f_branch: "branch-5", f_base: "main", f_fork: false, f_first: false, f_files: lit_14 }
+    lit_1.push(move lit_16)
+    let lit_17: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_18: str = "service/module_6.py"
+    if !lit_17.insert(move lit_18) { return false }
+    let lit_19: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 6i64, f_head: "0006aaaa", f_branch: "branch-6", f_base: "main", f_fork: false, f_first: false, f_files: lit_17 }
+    lit_1.push(move lit_19)
+    let lit_20: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_21: str = "service/module_7.py"
+    if !lit_20.insert(move lit_21) { return false }
+    let lit_22: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 7i64, f_head: "0007aaaa", f_branch: "branch-7", f_base: "main", f_fork: false, f_first: false, f_files: lit_20 }
+    lit_1.push(move lit_22)
+    let lit_23: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_24: str = "service/module_8.py"
+    if !lit_23.insert(move lit_24) { return false }
+    let lit_25: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 8i64, f_head: "0008aaaa", f_branch: "branch-8", f_base: "main", f_fork: false, f_first: false, f_files: lit_23 }
+    lit_1.push(move lit_25)
+    let lit_26: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_27: str = "service/module_9.py"
+    if !lit_26.insert(move lit_27) { return false }
+    let lit_28: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 9i64, f_head: "0009aaaa", f_branch: "branch-9", f_base: "main", f_fork: false, f_first: false, f_files: lit_26 }
+    lit_1.push(move lit_28)
+    let lit_29: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_30: str = "app/Screen10.swift"
+    if !lit_29.insert(move lit_30) { return false }
+    let lit_31: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 10i64, f_head: "0010aaaa", f_branch: "branch-10", f_base: "main", f_fork: false, f_first: false, f_files: lit_29 }
+    lit_1.push(move lit_31)
+    let lit_32: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_33: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_34: str = "app/Screen10.swift"
+    if !lit_33.insert(move lit_34) { return false }
+    let lit_35: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_32, f_named_files: lit_33 }
+    let lit_36: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_37: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_38: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_GREEN, f_pre_red: lit_36, f_lone_failures: lit_37, f_infra_retries: 0i64 }
+    let lit_39: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_35, lit_38, lit_39)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_blame_puts_the_change_that_touches_the_named_file_last:129:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_024(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/shared.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(2u64)
+    let lit_12: str = "app/A.swift"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: str = "service/shared.py"
+    if !lit_11.insert(move lit_13) { return false }
+    let lit_14: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_14)
+    let lit_15: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = lit_1
+    let lit_16: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_17: str = "service/shared.py"
+    if !lit_16.insert(move lit_17) { return false }
+    let lit_18: std.Set<str> = lit_16
+    let result: (std.Vec<migrant.layout.PyChange_dc09dfa24d09>, i64) = migrant.logic.py_blame_split_f175b4df121d(lit_15, lit_18)
+    let out: str = "[\"LQ1\",\"ac49b90c1ccc32edcef315285e56b4b496936b01f3f6ceaaa580aeb4c313bddd\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_ed611173ed81f436(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_blame_keeps_every_suspect_together_in_the_second_half:141:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_025(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = lit_1
+    let lit_15: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_16: std.Set<str> = lit_15
+    let result: (std.Vec<migrant.layout.PyChange_dc09dfa24d09>, i64) = migrant.logic.py_blame_split_f175b4df121d(lit_14, lit_16)
+    let out: str = "[\"LQ1\",\"ac49b90c1ccc32edcef315285e56b4b496936b01f3f6ceaaa580aeb4c313bddd\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_ed611173ed81f436(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_blame_falls_back_to_halving_when_everyone_or_no_one_is_named:145:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_026(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "service/module_1.py"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 1i64, f_head: "0001aaaa", f_branch: "branch-1", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_6: str = "service/module_2.py"
+    if !lit_5.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 2i64, f_head: "0002aaaa", f_branch: "branch-2", f_base: "main", f_fork: false, f_first: false, f_files: lit_5 }
+    lit_1.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "service/module_3.py"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 3i64, f_head: "0003aaaa", f_branch: "branch-3", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_1.push(move lit_10)
+    let lit_11: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_12: str = "service/module_4.py"
+    if !lit_11.insert(move lit_12) { return false }
+    let lit_13: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 4i64, f_head: "0004aaaa", f_branch: "branch-4", f_base: "main", f_fork: false, f_first: false, f_files: lit_11 }
+    lit_1.push(move lit_13)
+    let lit_14: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = lit_1
+    let lit_15: std.Set<str> = std.Set.with_capacity<str>(4u64)
+    let lit_16: str = "service/module_1.py"
+    if !lit_15.insert(move lit_16) { return false }
+    let lit_17: str = "service/module_2.py"
+    if !lit_15.insert(move lit_17) { return false }
+    let lit_18: str = "service/module_3.py"
+    if !lit_15.insert(move lit_18) { return false }
+    let lit_19: str = "service/module_4.py"
+    if !lit_15.insert(move lit_19) { return false }
+    let lit_20: std.Set<str> = lit_15
+    let result: (std.Vec<migrant.layout.PyChange_dc09dfa24d09>, i64) = migrant.logic.py_blame_split_f175b4df121d(lit_14, lit_20)
+    let out: str = "[\"LQ1\",\"ac49b90c1ccc32edcef315285e56b4b496936b01f3f6ceaaa580aeb4c313bddd\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_ed611173ed81f436(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_blame_falls_back_to_halving_when_everyone_or_no_one_is_named:147:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_027(mut batch: str) -> bool {
+    let lit_1: bool = true
+    let lit_2: bool = false
+    let result: migrant.layout.PyHalvesOutcome_35ea01d1263c = migrant.logic.py_halves_outcome_69262c228c4c(lit_1, lit_2)
+    let out: str = "[\"LQ1\",\"224ee5d2e785d76021b37c029e472a181b820de046ceaa35043204b897bf5c2d\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_00ded397b449989d(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_a_round_lands_a_green_half_and_judges_the_first_of_two_reds:160:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_028(mut batch: str) -> bool {
+    let lit_1: bool = false
+    let lit_2: bool = true
+    let result: migrant.layout.PyHalvesOutcome_35ea01d1263c = migrant.logic.py_halves_outcome_69262c228c4c(lit_1, lit_2)
+    let out: str = "[\"LQ1\",\"224ee5d2e785d76021b37c029e472a181b820de046ceaa35043204b897bf5c2d\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_00ded397b449989d(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_a_round_lands_a_green_half_and_judges_the_first_of_two_reds:161:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_029(mut batch: str) -> bool {
+    let lit_1: bool = true
+    let lit_2: bool = true
+    let result: migrant.layout.PyHalvesOutcome_35ea01d1263c = migrant.logic.py_halves_outcome_69262c228c4c(lit_1, lit_2)
+    let out: str = "[\"LQ1\",\"224ee5d2e785d76021b37c029e472a181b820de046ceaa35043204b897bf5c2d\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_00ded397b449989d(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_a_round_lands_a_green_half_and_judges_the_first_of_two_reds:162:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_030(mut batch: str) -> bool {
+    let lit_1: bool = false
+    let lit_2: bool = false
+    let result: migrant.layout.PyHalvesOutcome_35ea01d1263c = migrant.logic.py_halves_outcome_69262c228c4c(lit_1, lit_2)
+    let out: str = "[\"LQ1\",\"224ee5d2e785d76021b37c029e472a181b820de046ceaa35043204b897bf5c2d\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_00ded397b449989d(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_a_round_lands_a_green_half_and_judges_the_first_of_two_reds:163:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_031(mut batch: str) -> bool {
+    let lit_1: bool = false
+    let lit_2: i64 = 4i64
+    let lit_3: i64 = 4i64
+    let result: bool = migrant.logic.py_keep_other_verdict_14c421470117(lit_1, lit_2, lit_3)
+    let out: str = "[\"LQ1\",\"7ca932837043e9d8846c31c7e68a955be54d53e0d5a2443b9a571906c800a9d8\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_429cad1b35216ae2(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_other_half_keeps_a_red_verdict_only_when_it_chained_whole:169:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_032(mut batch: str) -> bool {
+    let lit_1: bool = false
+    let lit_2: i64 = 4i64
+    let lit_3: i64 = 3i64
+    let result: bool = migrant.logic.py_keep_other_verdict_14c421470117(lit_1, lit_2, lit_3)
+    let out: str = "[\"LQ1\",\"7ca932837043e9d8846c31c7e68a955be54d53e0d5a2443b9a571906c800a9d8\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_429cad1b35216ae2(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_other_half_keeps_a_red_verdict_only_when_it_chained_whole:170:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_033(mut batch: str) -> bool {
+    let lit_1: bool = true
+    let lit_2: i64 = 4i64
+    let lit_3: i64 = 4i64
+    let result: bool = migrant.logic.py_keep_other_verdict_14c421470117(lit_1, lit_2, lit_3)
+    let out: str = "[\"LQ1\",\"7ca932837043e9d8846c31c7e68a955be54d53e0d5a2443b9a571906c800a9d8\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_429cad1b35216ae2(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("test_the_other_half_keeps_a_red_verdict_only_when_it_chained_whole:171:1\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_034(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(1u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(2u64)
+    let lit_3: str = "x/\"q\"\\path"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: str = "z"
+    if !lit_2.insert(move lit_4) { return false }
+    let lit_5: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "aaa", f_branch: "branch-a", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_5)
+    let lit_6: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_7: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_8: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: true, f_infra: true, f_failed_tests: lit_6, f_named_files: lit_7 }
+    let lit_9: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_10: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_11: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_RED, f_pre_red: lit_9, f_lone_failures: lit_10, f_infra_retries: 9i64 }
+    let lit_12: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_8, lit_11, lit_12)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-green-before-infra\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_035(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(1u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "other"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 44i64, f_head: "ddd", f_branch: "branch-c", f_base: "main", f_fork: false, f_first: true, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_6: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_7: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: true, f_failed_tests: lit_5, f_named_files: lit_6 }
+    let lit_8: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_9: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_10: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_RED, f_pre_red: lit_8, f_lone_failures: lit_9, f_infra_retries: 3i64 }
+    let lit_11: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_7, lit_10, lit_11)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-infra-before-priority\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_036(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(2u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(2u64)
+    let lit_3: str = "x/\"q\"\\path"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: str = "z"
+    if !lit_2.insert(move lit_4) { return false }
+    let lit_5: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "aaa", f_branch: "branch-a", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_5)
+    let lit_6: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_7: str = "other"
+    if !lit_6.insert(move lit_7) { return false }
+    let lit_8: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 43i64, f_head: "ccc", f_branch: "branch-c", f_base: "main", f_fork: false, f_first: false, f_files: lit_6 }
+    lit_1.push(move lit_8)
+    let lit_9: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_10: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_11: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_9, f_named_files: lit_10 }
+    let lit_12: std.Set<i64> = std.Set.with_capacity<i64>(1u64)
+    let lit_13: i64 = 42i64
+    if !lit_12.insert(move lit_13) { return false }
+    let lit_14: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_15: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_RED, f_pre_red: lit_12, f_lone_failures: lit_14, f_infra_retries: 0i64 }
+    let lit_16: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_11, lit_15, lit_16)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-red-before-drop\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_037(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(4u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(2u64)
+    let lit_3: str = "x/\"q\"\\path"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: str = "z"
+    if !lit_2.insert(move lit_4) { return false }
+    let lit_5: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "aaa", f_branch: "branch-a", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_5)
+    let lit_6: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_7: str = "hit"
+    if !lit_6.insert(move lit_7) { return false }
+    let lit_8: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "bbb", f_branch: "diff-base", f_base: "a", f_fork: true, f_first: false, f_files: lit_6 }
+    lit_1.push(move lit_8)
+    let lit_9: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_10: str = "hit"
+    if !lit_9.insert(move lit_10) { return false }
+    let lit_11: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "bbb", f_branch: "diff-base", f_base: "a", f_fork: true, f_first: false, f_files: lit_9 }
+    lit_1.push(move lit_11)
+    let lit_12: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_13: str = "other"
+    if !lit_12.insert(move lit_13) { return false }
+    let lit_14: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 43i64, f_head: "ccc", f_branch: "branch-c", f_base: "main", f_fork: false, f_first: false, f_files: lit_12 }
+    lit_1.push(move lit_14)
+    let lit_15: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = lit_1
+    let lit_16: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_17: str = "hit"
+    if !lit_16.insert(move lit_17) { return false }
+    let lit_18: std.Set<str> = lit_16
+    let result: (std.Vec<migrant.layout.PyChange_dc09dfa24d09>, i64) = migrant.logic.py_blame_split_f175b4df121d(lit_15, lit_18)
+    let out: str = "[\"LQ1\",\"ac49b90c1ccc32edcef315285e56b4b496936b01f3f6ceaaa580aeb4c313bddd\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_ed611173ed81f436(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-duplicate-full-change\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_038(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(3u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(2u64)
+    let lit_3: str = "x/\"q\"\\path"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: str = "z"
+    if !lit_2.insert(move lit_4) { return false }
+    let lit_5: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "aaa", f_branch: "branch-a", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_5)
+    let lit_6: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_7: str = "hit"
+    if !lit_6.insert(move lit_7) { return false }
+    let lit_8: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "bbb", f_branch: "diff-base", f_base: "a", f_fork: true, f_first: false, f_files: lit_6 }
+    lit_1.push(move lit_8)
+    let lit_9: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_10: str = "other"
+    if !lit_9.insert(move lit_10) { return false }
+    let lit_11: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 43i64, f_head: "ccc", f_branch: "branch-c", f_base: "main", f_fork: false, f_first: false, f_files: lit_9 }
+    lit_1.push(move lit_11)
+    let lit_12: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_13: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_14: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_12, f_named_files: lit_13 }
+    let lit_15: std.Set<i64> = std.Set.with_capacity<i64>(1u64)
+    let lit_16: i64 = 42i64
+    if !lit_15.insert(move lit_16) { return false }
+    let lit_17: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_18: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_GREEN, f_pre_red: lit_15, f_lone_failures: lit_17, f_infra_retries: 0i64 }
+    let lit_19: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_14, lit_18, lit_19)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-duplicate-dropped-id\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_039(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(1u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(2u64)
+    let lit_3: str = "x/\"q\"\\path"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: str = "z"
+    if !lit_2.insert(move lit_4) { return false }
+    let lit_5: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "aaa", f_branch: "branch-a", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_5)
+    let lit_6: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_7: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_8: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_6, f_named_files: lit_7 }
+    let lit_9: std.Set<i64> = std.Set.with_capacity<i64>(1u64)
+    let lit_10: i64 = 42i64
+    if !lit_9.insert(move lit_10) { return false }
+    let lit_11: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_12: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_UNKNOWN, f_pre_red: lit_9, f_lone_failures: lit_11, f_infra_retries: 0i64 }
+    let lit_13: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_8, lit_12, lit_13)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-single-all-pre-red\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_040(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(1u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(2u64)
+    let lit_3: str = "x/\"q\"\\path"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: str = "z"
+    if !lit_2.insert(move lit_4) { return false }
+    let lit_5: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "aaa", f_branch: "branch-a", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_5)
+    let lit_6: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = lit_1
+    let lit_7: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_8: str = "x/\"q\"\\path"
+    if !lit_7.insert(move lit_8) { return false }
+    let lit_9: std.Set<str> = lit_7
+    let result: (std.Vec<migrant.layout.PyChange_dc09dfa24d09>, i64) = migrant.logic.py_blame_split_f175b4df121d(lit_6, lit_9)
+    let out: str = "[\"LQ1\",\"ac49b90c1ccc32edcef315285e56b4b496936b01f3f6ceaaa580aeb4c313bddd\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_ed611173ed81f436(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-single-blame-fallback\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_041(mut batch: str) -> bool {
+    let lit_1: i64 = 4096i64
+    let lit_2: i64 = 4096i64
+    let lit_3: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(1u64)
+    let lit_4: std.Set<str> = std.Set.with_capacity<str>(2u64)
+    let lit_5: str = "x/\"q\"\\path"
+    if !lit_4.insert(move lit_5) { return false }
+    let lit_6: str = "z"
+    if !lit_4.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "aaa", f_branch: "branch-a", f_base: "main", f_fork: false, f_first: false, f_files: lit_4 }
+    lit_3.push(move lit_7)
+    let lit_8: migrant.layout.PyAction_dcaf9deff706 = migrant.layout.PyAction_dcaf9deff706.V_PyLand_4dbfd5e1aecb(migrant.layout.PyLand_4dbfd5e1aecb { f_members: lit_3 })
+    let lit_9: migrant.layout.PyWindowPolicy_d21714f27a4f = migrant.layout.PyWindowPolicy_d21714f27a4f { f_minimum: 1i64, f_maximum: 4096i64, f_grow: 4096i64 }
+    let result: i64 = migrant.logic.py_window_after_fed5ef2bd68a(lit_1, lit_2, lit_8, lit_9)
+    let out: str = "[\"LQ1\",\"02da13fd414d4f4004460f423f0fe31a651afd312f8db7de26f11b3d3e01ce25\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_2d092993fdeab866(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-window-maximum-add\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_042(mut batch: str) -> bool {
+    let lit_1: i64 = 3i64
+    let lit_2: i64 = 3i64
+    let lit_3: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(2u64)
+    let lit_4: std.Set<str> = std.Set.with_capacity<str>(2u64)
+    let lit_5: str = "x/\"q\"\\path"
+    if !lit_4.insert(move lit_5) { return false }
+    let lit_6: str = "z"
+    if !lit_4.insert(move lit_6) { return false }
+    let lit_7: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "aaa", f_branch: "branch-a", f_base: "main", f_fork: false, f_first: false, f_files: lit_4 }
+    lit_3.push(move lit_7)
+    let lit_8: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_9: str = "other"
+    if !lit_8.insert(move lit_9) { return false }
+    let lit_10: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 43i64, f_head: "ccc", f_branch: "branch-c", f_base: "main", f_fork: false, f_first: false, f_files: lit_8 }
+    lit_3.push(move lit_10)
+    let lit_11: migrant.layout.PyAction_dcaf9deff706 = migrant.layout.PyAction_dcaf9deff706.V_PySplit_3a8982fc7b5d(migrant.layout.PySplit_3a8982fc7b5d { f_ordered: lit_3, f_half: 1i64 })
+    let lit_12: migrant.layout.PyWindowPolicy_d21714f27a4f = migrant.layout.PyWindowPolicy_d21714f27a4f { f_minimum: 2i64, f_maximum: 8i64, f_grow: 2i64 }
+    let result: i64 = migrant.logic.py_window_after_fed5ef2bd68a(lit_1, lit_2, lit_11, lit_12)
+    let out: str = "[\"LQ1\",\"02da13fd414d4f4004460f423f0fe31a651afd312f8db7de26f11b3d3e01ce25\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_2d092993fdeab866(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-window-floor\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_043(mut batch: str) -> bool {
+    let lit_1: i64 = 8i64
+    let lit_2: i64 = 8i64
+    let lit_3: std.Vec<i64> = std.Vec.with_capacity<i64>(1u64)
+    let lit_4: i64 = 42i64
+    lit_3.push(move lit_4)
+    let lit_5: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(1u64)
+    let lit_6: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_7: str = "other"
+    if !lit_6.insert(move lit_7) { return false }
+    let lit_8: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 43i64, f_head: "ccc", f_branch: "branch-c", f_base: "main", f_fork: false, f_first: false, f_files: lit_6 }
+    lit_5.push(move lit_8)
+    let lit_9: migrant.layout.PyAction_dcaf9deff706 = migrant.layout.PyAction_dcaf9deff706.V_PyDropPreRed_1c0a5ad81182(migrant.layout.PyDropPreRed_1c0a5ad81182 { f_dropped: lit_3, f_kept: lit_5 })
+    let lit_10: migrant.layout.PyWindowPolicy_d21714f27a4f = migrant.layout.PyWindowPolicy_d21714f27a4f { f_minimum: 2i64, f_maximum: 4i64, f_grow: 0i64 }
+    let result: i64 = migrant.logic.py_window_after_fed5ef2bd68a(lit_1, lit_2, lit_9, lit_10)
+    let out: str = "[\"LQ1\",\"02da13fd414d4f4004460f423f0fe31a651afd312f8db7de26f11b3d3e01ce25\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_2d092993fdeab866(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-window-unchanged\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_044(mut batch: str) -> bool {
+    let lit_1: bool = false
+    let lit_2: i64 = 0i64
+    let lit_3: i64 = 0i64
+    let result: bool = migrant.logic.py_keep_other_verdict_14c421470117(lit_1, lit_2, lit_3)
+    let out: str = "[\"LQ1\",\"7ca932837043e9d8846c31c7e68a955be54d53e0d5a2443b9a571906c800a9d8\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_429cad1b35216ae2(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-verdict-zero-red\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_045(mut batch: str) -> bool {
+    let lit_1: bool = true
+    let lit_2: i64 = 0i64
+    let lit_3: i64 = 0i64
+    let result: bool = migrant.logic.py_keep_other_verdict_14c421470117(lit_1, lit_2, lit_3)
+    let out: str = "[\"LQ1\",\"7ca932837043e9d8846c31c7e68a955be54d53e0d5a2443b9a571906c800a9d8\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_429cad1b35216ae2(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-verdict-zero-green\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_046(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(3u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(2u64)
+    let lit_3: str = "x/\"q\"\\path"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: str = "z"
+    if !lit_2.insert(move lit_4) { return false }
+    let lit_5: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "aaa", f_branch: "branch-a", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_5)
+    let lit_6: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_7: str = "hit"
+    if !lit_6.insert(move lit_7) { return false }
+    let lit_8: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "bbb", f_branch: "diff-base", f_base: "a", f_fork: true, f_first: false, f_files: lit_6 }
+    lit_1.push(move lit_8)
+    let lit_9: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_10: str = "other"
+    if !lit_9.insert(move lit_10) { return false }
+    let lit_11: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 43i64, f_head: "ccc", f_branch: "branch-c", f_base: "main", f_fork: false, f_first: false, f_files: lit_9 }
+    lit_1.push(move lit_11)
+    let lit_12: std.Vec<str> = std.Vec.with_capacity<str>(2u64)
+    let lit_13: str = "unlisted"
+    lit_12.push(move lit_13)
+    let lit_14: str = "test/\"q\"\\case"
+    lit_12.push(move lit_14)
+    let lit_15: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_16: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_12, f_named_files: lit_15 }
+    let lit_17: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_18: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(2u64)
+    let lit_19: str = "later"
+    let lit_20: std.Set<i64> = std.Set.with_capacity<i64>(2u64)
+    let lit_21: i64 = 72i64
+    if !lit_20.insert(move lit_21) { return false }
+    let lit_22: i64 = 73i64
+    if !lit_20.insert(move lit_22) { return false }
+    let lit_23: std.Set<i64> = lit_20
+    lit_18.insert(move lit_19, move lit_23)
+    let lit_24: str = "test/\"q\"\\case"
+    let lit_25: std.Set<i64> = std.Set.with_capacity<i64>(3u64)
+    let lit_26: i64 = 42i64
+    if !lit_25.insert(move lit_26) { return false }
+    let lit_27: i64 = 70i64
+    if !lit_25.insert(move lit_27) { return false }
+    let lit_28: i64 = 71i64
+    if !lit_25.insert(move lit_28) { return false }
+    let lit_29: std.Set<i64> = lit_25
+    lit_18.insert(move lit_24, move lit_29)
+    let lit_30: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_UNKNOWN, f_pre_red: lit_17, f_lone_failures: lit_18, f_infra_retries: 0i64 }
+    let lit_31: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_16, lit_30, lit_31)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-suspect-missing-earlier-map-key\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_047(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(1u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_3: str = "other"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 44i64, f_head: "ddd", f_branch: "branch-c", f_base: "main", f_fork: false, f_first: true, f_files: lit_2 }
+    lit_1.push(move lit_4)
+    let lit_5: std.Vec<str> = std.Vec.with_capacity<str>(0u64)
+    let lit_6: std.Set<str> = std.Set.with_capacity<str>(0u64)
+    let lit_7: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_5, f_named_files: lit_6 }
+    let lit_8: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_9: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(0u64)
+    let lit_10: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_RED, f_pre_red: lit_8, f_lone_failures: lit_9, f_infra_retries: 0i64 }
+    let lit_11: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_7, lit_10, lit_11)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-priority-single-red\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+priv fn case_048(mut batch: str) -> bool {
+    let lit_1: std.Vec<migrant.layout.PyChange_dc09dfa24d09> = std.Vec.with_capacity<migrant.layout.PyChange_dc09dfa24d09>(3u64)
+    let lit_2: std.Set<str> = std.Set.with_capacity<str>(2u64)
+    let lit_3: str = "x/\"q\"\\path"
+    if !lit_2.insert(move lit_3) { return false }
+    let lit_4: str = "z"
+    if !lit_2.insert(move lit_4) { return false }
+    let lit_5: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "aaa", f_branch: "branch-a", f_base: "main", f_fork: false, f_first: false, f_files: lit_2 }
+    lit_1.push(move lit_5)
+    let lit_6: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_7: str = "hit"
+    if !lit_6.insert(move lit_7) { return false }
+    let lit_8: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 42i64, f_head: "bbb", f_branch: "diff-base", f_base: "a", f_fork: true, f_first: false, f_files: lit_6 }
+    lit_1.push(move lit_8)
+    let lit_9: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_10: str = "other"
+    if !lit_9.insert(move lit_10) { return false }
+    let lit_11: migrant.layout.PyChange_dc09dfa24d09 = migrant.layout.PyChange_dc09dfa24d09 { f_number: 43i64, f_head: "ccc", f_branch: "branch-c", f_base: "main", f_fork: false, f_first: false, f_files: lit_9 }
+    lit_1.push(move lit_11)
+    let lit_12: std.Vec<str> = std.Vec.with_capacity<str>(1u64)
+    let lit_13: str = "test/\"q\"\\case"
+    lit_12.push(move lit_13)
+    let lit_14: std.Set<str> = std.Set.with_capacity<str>(1u64)
+    let lit_15: str = "hit"
+    if !lit_14.insert(move lit_15) { return false }
+    let lit_16: migrant.layout.PyBatchResult_d9ce3ad8860f = migrant.layout.PyBatchResult_d9ce3ad8860f { f_members: lit_1, f_green: false, f_infra: false, f_failed_tests: lit_12, f_named_files: lit_14 }
+    let lit_17: std.Set<i64> = std.Set.with_capacity<i64>(0u64)
+    let lit_18: std.Map<str, std.Set<i64>> = std.Map.with_capacity<str, std.Set<i64>>(1u64)
+    let lit_19: str = "test/\"q\"\\case"
+    let lit_20: std.Set<i64> = std.Set.with_capacity<i64>(3u64)
+    let lit_21: i64 = 42i64
+    if !lit_20.insert(move lit_21) { return false }
+    let lit_22: i64 = 43i64
+    if !lit_20.insert(move lit_22) { return false }
+    let lit_23: i64 = 71i64
+    if !lit_20.insert(move lit_23) { return false }
+    let lit_24: std.Set<i64> = lit_20
+    lit_18.insert(move lit_19, move lit_24)
+    let lit_25: migrant.layout.PyQueueFacts_e67f81727e52 = migrant.layout.PyQueueFacts_e67f81727e52 { f_main: migrant.layout.PyMainHealth_b19a0d08a672.V_UNKNOWN, f_pre_red: lit_17, f_lone_failures: lit_18, f_infra_retries: 0i64 }
+    let lit_26: migrant.layout.PySettlePolicy_01021fd8d004 = migrant.layout.PySettlePolicy_01021fd8d004 { f_max_infra_retries: 3i64 }
+    let result: migrant.layout.PyAction_dcaf9deff706 = migrant.logic.py_decide_c8c65b17a34c(lit_16, lit_25, lit_26)
+    let out: str = "[\"LQ1\",\"24943a2cd61dc9fb9575517dd1f903dea407b00c5f78c0c5350c3b813f05097e\","
+    let cells: u64 = 0u64
+    if !migrant.wire.emit_5deb0035df6d0aea(mut out, result, mut cells) { return false }
+    out.push("]\n")
+    if out.len() > 4096u64 { return false }
+    batch.push("edge-one-outside-duplicate-member\t")
+    batch.push(out)
+    batch.len() <= 540800u64
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    if std.sys.Env.arg(0) is .Some(_) { return 64 }
+    let batch: str = ""
+    if !case_000(mut batch) { return 65 }
+    if !case_001(mut batch) { return 65 }
+    if !case_002(mut batch) { return 65 }
+    if !case_003(mut batch) { return 65 }
+    if !case_004(mut batch) { return 65 }
+    if !case_005(mut batch) { return 65 }
+    if !case_006(mut batch) { return 65 }
+    if !case_007(mut batch) { return 65 }
+    if !case_008(mut batch) { return 65 }
+    if !case_009(mut batch) { return 65 }
+    if !case_010(mut batch) { return 65 }
+    if !case_011(mut batch) { return 65 }
+    if !case_012(mut batch) { return 65 }
+    if !case_013(mut batch) { return 65 }
+    if !case_014(mut batch) { return 65 }
+    if !case_015(mut batch) { return 65 }
+    if !case_016(mut batch) { return 65 }
+    if !case_017(mut batch) { return 65 }
+    if !case_018(mut batch) { return 65 }
+    if !case_019(mut batch) { return 65 }
+    if !case_020(mut batch) { return 65 }
+    if !case_021(mut batch) { return 65 }
+    if !case_022(mut batch) { return 65 }
+    if !case_023(mut batch) { return 65 }
+    if !case_024(mut batch) { return 65 }
+    if !case_025(mut batch) { return 65 }
+    if !case_026(mut batch) { return 65 }
+    if !case_027(mut batch) { return 65 }
+    if !case_028(mut batch) { return 65 }
+    if !case_029(mut batch) { return 65 }
+    if !case_030(mut batch) { return 65 }
+    if !case_031(mut batch) { return 65 }
+    if !case_032(mut batch) { return 65 }
+    if !case_033(mut batch) { return 65 }
+    if !case_034(mut batch) { return 65 }
+    if !case_035(mut batch) { return 65 }
+    if !case_036(mut batch) { return 65 }
+    if !case_037(mut batch) { return 65 }
+    if !case_038(mut batch) { return 65 }
+    if !case_039(mut batch) { return 65 }
+    if !case_040(mut batch) { return 65 }
+    if !case_041(mut batch) { return 65 }
+    if !case_042(mut batch) { return 65 }
+    if !case_043(mut batch) { return 65 }
+    if !case_044(mut batch) { return 65 }
+    if !case_045(mut batch) { return 65 }
+    if !case_046(mut batch) { return 65 }
+    if !case_047(mut batch) { return 65 }
+    if !case_048(mut batch) { return 65 }
+    std.sys.Stdio.write_out(batch)?
+    0
+}

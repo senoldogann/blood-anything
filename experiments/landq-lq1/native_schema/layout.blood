@@ -1,0 +1,102 @@
+namespace migrant.layout
+
+pub struct PyJudgeFirstHalf_d7023227af06 {}
+
+pub struct PyLandHalf_a6e83e456eca {
+    f_first: bool,
+}
+
+pub enum PyHalvesOutcome_35ea01d1263c {
+    V_PyJudgeFirstHalf_d7023227af06,
+    V_PyLandHalf_a6e83e456eca { data: PyLandHalf_a6e83e456eca },
+}
+
+pub struct PySettlePolicy_01021fd8d004 {
+    f_max_infra_retries: i64,
+}
+
+pub struct PyWindowPolicy_d21714f27a4f {
+    f_minimum: i64,
+    f_maximum: i64,
+    f_grow: i64,
+}
+
+pub struct PyChange_dc09dfa24d09 {
+    f_number: i64,
+    f_head: str,
+    f_branch: str,
+    f_base: str,
+    f_fork: bool,
+    f_first: bool,
+    f_files: std.Set<str>,
+}
+
+pub struct PyLand_4dbfd5e1aecb {
+    f_members: std.Vec<PyChange_dc09dfa24d09>,
+}
+
+pub struct PyRetry_9df881a94be6 {}
+
+pub struct PyHaltForInfra_7233c39d0ae1 {}
+
+pub struct PyWaitForMain_afa2c094e094 {}
+
+pub struct PyDropPreRed_1c0a5ad81182 {
+    f_dropped: std.Vec<i64>,
+    f_kept: std.Vec<PyChange_dc09dfa24d09>,
+}
+
+pub struct PySuspectMain_92941b631b55 {
+    f_test: str,
+    f_changes: std.Set<i64>,
+}
+
+pub struct PyCheckMain_b4bc588f301b {}
+
+pub struct PyPause_d326473b3cbe {
+    f_number: i64,
+}
+
+pub struct PyReject_71092971bd8f {
+    f_number: i64,
+}
+
+pub struct PySplit_3a8982fc7b5d {
+    f_ordered: std.Vec<PyChange_dc09dfa24d09>,
+    f_half: i64,
+}
+
+pub enum PyAction_dcaf9deff706 {
+    V_PyLand_4dbfd5e1aecb { data: PyLand_4dbfd5e1aecb },
+    V_PyRetry_9df881a94be6,
+    V_PyHaltForInfra_7233c39d0ae1,
+    V_PyWaitForMain_afa2c094e094,
+    V_PyDropPreRed_1c0a5ad81182 { data: PyDropPreRed_1c0a5ad81182 },
+    V_PySuspectMain_92941b631b55 { data: PySuspectMain_92941b631b55 },
+    V_PyCheckMain_b4bc588f301b,
+    V_PyPause_d326473b3cbe { data: PyPause_d326473b3cbe },
+    V_PyReject_71092971bd8f { data: PyReject_71092971bd8f },
+    V_PySplit_3a8982fc7b5d { data: PySplit_3a8982fc7b5d },
+}
+
+pub struct PyBatchResult_d9ce3ad8860f {
+    f_members: std.Vec<PyChange_dc09dfa24d09>,
+    f_green: bool,
+    f_infra: bool,
+    f_failed_tests: std.Vec<str>,
+    f_named_files: std.Set<str>,
+}
+
+@derive(Copy, Eq)
+pub enum PyMainHealth_b19a0d08a672 {
+    V_GREEN,
+    V_RED,
+    V_UNKNOWN,
+}
+
+pub struct PyQueueFacts_e67f81727e52 {
+    f_main: PyMainHealth_b19a0d08a672,
+    f_pre_red: std.Set<i64>,
+    f_lone_failures: std.Map<str, std.Set<i64>>,
+    f_infra_retries: i64,
+}

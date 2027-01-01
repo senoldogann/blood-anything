@@ -1,0 +1,7 @@
+Package {
+    name: "migrant"
+    entry: "migrant.driver.main"
+    caps: [.Stdio, .Env]
+    test_caps: []
+    toolchain: "0.0.28"
+}

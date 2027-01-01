@@ -1,0 +1,3036 @@
+{
+  "schema": "landq-static-expected-observations-v1",
+  "commit": "50a1921b5702da0e5eadf7767ff9c0642e196942",
+  "upstream_test_path": "tests/test_settle.py",
+  "evidence_kind": "static expectations; not executed source outputs or target outputs",
+  "representation": "tag denotes a named record. Positional argument order and tuple order are preserved by JSON arrays. Fields named files, named_files, pre_red, changes and lone_failures values are sets sorted canonically. The second positional argument of blame_split is also a sorted set. main values are the value of the MainHealth enum. A two-element array returned by blame_split is (ordered changes, half). JSON primitives retain their distinct types. No generated domain or behavior is implied beyond these observations.",
+  "tests": [
+    {
+      "name": "test_a_green_batch_lands_and_widens_the_window",
+      "test_span": [
+        39,
+        42
+      ],
+      "assert_lines": [
+        41,
+        42
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 40,
+          "column": 13,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": true,
+              "infra": false,
+              "failed_tests": [],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "green",
+              "pre_red": [],
+              "lone_failures": {},
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "Land",
+            "members": [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_2.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_4.py"
+                ]
+              }
+            ]
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        },
+        {
+          "line": 42,
+          "column": 11,
+          "occurrence": 1,
+          "root": "window_after",
+          "arguments": [
+            15,
+            15,
+            {
+              "tag": "Land",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "WindowPolicy",
+              "minimum": 2,
+              "maximum": 16,
+              "grow": 2
+            }
+          ],
+          "expected": 16,
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        }
+      ]
+    },
+    {
+      "name": "test_an_infrastructure_red_blames_no_change_and_halts_after_the_cap",
+      "test_span": [
+        45,
+        49
+      ],
+      "assert_lines": [
+        47,
+        49
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 47,
+          "column": 11,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": true,
+              "failed_tests": [],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "green",
+              "pre_red": [],
+              "lone_failures": {},
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "Retry"
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        },
+        {
+          "line": 49,
+          "column": 11,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": true,
+              "failed_tests": [],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "green",
+              "pre_red": [],
+              "lone_failures": {},
+              "infra_retries": 3
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "HaltForInfra"
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        }
+      ]
+    },
+    {
+      "name": "test_a_red_main_burns_no_bisection_unless_a_priority_change_is_in",
+      "test_span": [
+        52,
+        57
+      ],
+      "assert_lines": [
+        54,
+        57
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 54,
+          "column": 11,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [
+                "tests/test_a.py::test_x"
+              ],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "red",
+              "pre_red": [],
+              "lone_failures": {},
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "WaitForMain"
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        },
+        {
+          "line": 57,
+          "column": 22,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 9,
+                  "head": "0009aaaa",
+                  "branch": "branch-9",
+                  "base": "main",
+                  "fork": false,
+                  "first": true,
+                  "files": [
+                    "service/fix.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "red",
+              "pre_red": [],
+              "lone_failures": {},
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "Split",
+            "ordered": [
+              {
+                "tag": "Change",
+                "number": 9,
+                "head": "0009aaaa",
+                "branch": "branch-9",
+                "base": "main",
+                "fork": false,
+                "first": true,
+                "files": [
+                  "service/fix.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_2.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_4.py"
+                ]
+              }
+            ],
+            "half": 2
+          },
+          "assertion_scope": "Upstream asserts only the action's class; ordered members and split point are independent source-derived expectations."
+        }
+      ]
+    },
+    {
+      "name": "test_members_with_a_red_pre_check_leave_before_bisection",
+      "test_span": [
+        60,
+        63
+      ],
+      "assert_lines": [
+        63
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 63,
+          "column": 11,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "green",
+              "pre_red": [
+                2,
+                4
+              ],
+              "lone_failures": {},
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "DropPreRed",
+            "dropped": [
+              2,
+              4
+            ],
+            "kept": [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              }
+            ]
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        }
+      ]
+    },
+    {
+      "name": "test_a_pre_red_priority_change_leaves_like_any_other",
+      "test_span": [
+        66,
+        70
+      ],
+      "assert_lines": [
+        70
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 70,
+          "column": 11,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 9,
+                  "head": "0009aaaa",
+                  "branch": "branch-9",
+                  "base": "main",
+                  "fork": false,
+                  "first": true,
+                  "files": [
+                    "service/fix.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "red",
+              "pre_red": [
+                9
+              ],
+              "lone_failures": {},
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "DropPreRed",
+            "dropped": [
+              9
+            ],
+            "kept": [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_2.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_4.py"
+                ]
+              }
+            ]
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        }
+      ]
+    },
+    {
+      "name": "test_when_every_member_is_pre_red_the_batch_is_bisected_instead",
+      "test_span": [
+        73,
+        76
+      ],
+      "assert_lines": [
+        76
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 76,
+          "column": 22,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "green",
+              "pre_red": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "lone_failures": {},
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "Split",
+            "ordered": [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_2.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_4.py"
+                ]
+              }
+            ],
+            "half": 2
+          },
+          "assertion_scope": "Upstream asserts only the action's class; ordered members and split point are independent source-derived expectations."
+        }
+      ]
+    },
+    {
+      "name": "test_one_outside_failure_is_not_enough_to_suspect_main",
+      "test_span": [
+        79,
+        86
+      ],
+      "assert_lines": [
+        84,
+        86
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 84,
+          "column": 22,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [
+                "tests/test_catalog.py::test_keys"
+              ],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "unknown",
+              "pre_red": [],
+              "lone_failures": {
+                "tests/test_catalog.py::test_keys": [
+                  1,
+                  70
+                ]
+              },
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "Split",
+            "ordered": [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_2.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_4.py"
+                ]
+              }
+            ],
+            "half": 2
+          },
+          "assertion_scope": "Upstream asserts only the action's class; ordered members and split point are independent source-derived expectations."
+        },
+        {
+          "line": 86,
+          "column": 11,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [
+                "tests/test_catalog.py::test_keys"
+              ],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "unknown",
+              "pre_red": [],
+              "lone_failures": {
+                "tests/test_catalog.py::test_keys": [
+                  70,
+                  71
+                ]
+              },
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "SuspectMain",
+            "test": "tests/test_catalog.py::test_keys",
+            "changes": [
+              1,
+              2,
+              3,
+              4,
+              70,
+              71
+            ]
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        }
+      ]
+    },
+    {
+      "name": "test_a_judged_main_is_never_suspected_again",
+      "test_span": [
+        89,
+        96
+      ],
+      "assert_lines": [
+        94,
+        96
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 94,
+          "column": 22,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [
+                "tests/test_catalog.py::test_keys"
+              ],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "green",
+              "pre_red": [],
+              "lone_failures": {
+                "tests/test_catalog.py::test_keys": [
+                  70,
+                  71
+                ]
+              },
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "Split",
+            "ordered": [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_2.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_4.py"
+                ]
+              }
+            ],
+            "half": 2
+          },
+          "assertion_scope": "Upstream asserts only the action's class; ordered members and split point are independent source-derived expectations."
+        },
+        {
+          "line": 96,
+          "column": 22,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 9,
+                  "head": "0009aaaa",
+                  "branch": "branch-9",
+                  "base": "main",
+                  "fork": false,
+                  "first": true,
+                  "files": [
+                    "service/fix.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [
+                "tests/test_catalog.py::test_keys"
+              ],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "red",
+              "pre_red": [],
+              "lone_failures": {
+                "tests/test_catalog.py::test_keys": [
+                  70,
+                  71
+                ]
+              },
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "Split",
+            "ordered": [
+              {
+                "tag": "Change",
+                "number": 9,
+                "head": "0009aaaa",
+                "branch": "branch-9",
+                "base": "main",
+                "fork": false,
+                "first": true,
+                "files": [
+                  "service/fix.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_2.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_4.py"
+                ]
+              }
+            ],
+            "half": 2
+          },
+          "assertion_scope": "Upstream asserts only the action's class; ordered members and split point are independent source-derived expectations."
+        }
+      ]
+    },
+    {
+      "name": "test_the_first_suspect_test_in_report_order_is_named",
+      "test_span": [
+        99,
+        103
+      ],
+      "assert_lines": [
+        103
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 102,
+          "column": 13,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [
+                "tests/test_b.py::test_b",
+                "tests/test_a.py::test_a"
+              ],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "unknown",
+              "pre_red": [],
+              "lone_failures": {
+                "tests/test_b.py::test_b": [
+                  70,
+                  71
+                ],
+                "tests/test_a.py::test_a": [
+                  80,
+                  81
+                ]
+              },
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "SuspectMain",
+            "test": "tests/test_b.py::test_b",
+            "changes": [
+              1,
+              2,
+              3,
+              4,
+              70,
+              71
+            ]
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        }
+      ]
+    },
+    {
+      "name": "test_the_last_change_is_judged_against_main_health",
+      "test_span": [
+        106,
+        112
+      ],
+      "assert_lines": [
+        108,
+        109,
+        111,
+        112
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 108,
+          "column": 11,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 7,
+                  "head": "0007aaaa",
+                  "branch": "branch-7",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_7.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "unknown",
+              "pre_red": [],
+              "lone_failures": {},
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "CheckMain"
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        },
+        {
+          "line": 109,
+          "column": 11,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 7,
+                  "head": "0007aaaa",
+                  "branch": "branch-7",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_7.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "red",
+              "pre_red": [],
+              "lone_failures": {},
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "WaitForMain"
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        },
+        {
+          "line": 111,
+          "column": 11,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 7,
+                  "head": "0007aaaa",
+                  "branch": "branch-7",
+                  "base": "main",
+                  "fork": false,
+                  "first": true,
+                  "files": [
+                    "service/fix.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "red",
+              "pre_red": [],
+              "lone_failures": {},
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "Pause",
+            "number": 7
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        },
+        {
+          "line": 112,
+          "column": 11,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 7,
+                  "head": "0007aaaa",
+                  "branch": "branch-7",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_7.py"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [],
+              "named_files": []
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "green",
+              "pre_red": [],
+              "lone_failures": {},
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "Reject",
+            "number": 7
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        }
+      ]
+    },
+    {
+      "name": "test_the_window_comes_back_once_the_culprit_is_out",
+      "test_span": [
+        115,
+        122
+      ],
+      "assert_lines": [
+        120,
+        121,
+        122
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 119,
+          "column": 17,
+          "occurrence": 1,
+          "root": "window_after",
+          "arguments": [
+            8,
+            8,
+            {
+              "tag": "Split",
+              "ordered": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "half": 2
+            },
+            {
+              "tag": "WindowPolicy",
+              "minimum": 2,
+              "maximum": 16,
+              "grow": 2
+            }
+          ],
+          "expected": 4,
+          "assertion_scope": "Upstream checks the terminal loop result, not intermediate values; per-iteration fixtures include independent expectations."
+        },
+        {
+          "line": 119,
+          "column": 17,
+          "occurrence": 2,
+          "root": "window_after",
+          "arguments": [
+            4,
+            8,
+            {
+              "tag": "Split",
+              "ordered": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "half": 2
+            },
+            {
+              "tag": "WindowPolicy",
+              "minimum": 2,
+              "maximum": 16,
+              "grow": 2
+            }
+          ],
+          "expected": 2,
+          "assertion_scope": "Upstream checks the terminal loop result, not intermediate values; per-iteration fixtures include independent expectations."
+        },
+        {
+          "line": 119,
+          "column": 17,
+          "occurrence": 3,
+          "root": "window_after",
+          "arguments": [
+            2,
+            8,
+            {
+              "tag": "Split",
+              "ordered": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                }
+              ],
+              "half": 2
+            },
+            {
+              "tag": "WindowPolicy",
+              "minimum": 2,
+              "maximum": 16,
+              "grow": 2
+            }
+          ],
+          "expected": 2,
+          "assertion_scope": "Upstream checks the terminal loop result, not intermediate values; per-iteration fixtures include independent expectations."
+        },
+        {
+          "line": 121,
+          "column": 11,
+          "occurrence": 1,
+          "root": "window_after",
+          "arguments": [
+            2,
+            8,
+            {
+              "tag": "Reject",
+              "number": 7
+            },
+            {
+              "tag": "WindowPolicy",
+              "minimum": 2,
+              "maximum": 16,
+              "grow": 2
+            }
+          ],
+          "expected": 8,
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        },
+        {
+          "line": 122,
+          "column": 11,
+          "occurrence": 1,
+          "root": "window_after",
+          "arguments": [
+            8,
+            8,
+            {
+              "tag": "Pause",
+              "number": 7
+            },
+            {
+              "tag": "WindowPolicy",
+              "minimum": 2,
+              "maximum": 16,
+              "grow": 2
+            }
+          ],
+          "expected": 4,
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        }
+      ]
+    },
+    {
+      "name": "test_blame_puts_the_change_that_touches_the_named_file_last",
+      "test_span": [
+        125,
+        130
+      ],
+      "assert_lines": [
+        130
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 129,
+          "column": 13,
+          "occurrence": 1,
+          "root": "decide",
+          "arguments": [
+            {
+              "tag": "BatchResult",
+              "members": [
+                {
+                  "tag": "Change",
+                  "number": 1,
+                  "head": "0001aaaa",
+                  "branch": "branch-1",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_1.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 2,
+                  "head": "0002aaaa",
+                  "branch": "branch-2",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_2.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 3,
+                  "head": "0003aaaa",
+                  "branch": "branch-3",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_3.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 4,
+                  "head": "0004aaaa",
+                  "branch": "branch-4",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_4.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 5,
+                  "head": "0005aaaa",
+                  "branch": "branch-5",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_5.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 6,
+                  "head": "0006aaaa",
+                  "branch": "branch-6",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_6.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 7,
+                  "head": "0007aaaa",
+                  "branch": "branch-7",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_7.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 8,
+                  "head": "0008aaaa",
+                  "branch": "branch-8",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_8.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 9,
+                  "head": "0009aaaa",
+                  "branch": "branch-9",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "service/module_9.py"
+                  ]
+                },
+                {
+                  "tag": "Change",
+                  "number": 10,
+                  "head": "0010aaaa",
+                  "branch": "branch-10",
+                  "base": "main",
+                  "fork": false,
+                  "first": false,
+                  "files": [
+                    "app/Screen10.swift"
+                  ]
+                }
+              ],
+              "green": false,
+              "infra": false,
+              "failed_tests": [],
+              "named_files": [
+                "app/Screen10.swift"
+              ]
+            },
+            {
+              "tag": "QueueFacts",
+              "main": "green",
+              "pre_red": [],
+              "lone_failures": {},
+              "infra_retries": 0
+            },
+            {
+              "tag": "SettlePolicy",
+              "max_infra_retries": 3
+            }
+          ],
+          "expected": {
+            "tag": "Split",
+            "ordered": [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_2.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_4.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 5,
+                "head": "0005aaaa",
+                "branch": "branch-5",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_5.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 6,
+                "head": "0006aaaa",
+                "branch": "branch-6",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_6.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 7,
+                "head": "0007aaaa",
+                "branch": "branch-7",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_7.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 8,
+                "head": "0008aaaa",
+                "branch": "branch-8",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_8.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 9,
+                "head": "0009aaaa",
+                "branch": "branch-9",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_9.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 10,
+                "head": "0010aaaa",
+                "branch": "branch-10",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "app/Screen10.swift"
+                ]
+              }
+            ],
+            "half": 9
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        }
+      ]
+    },
+    {
+      "name": "test_blame_keeps_every_suspect_together_in_the_second_half",
+      "test_span": [
+        133,
+        141
+      ],
+      "assert_lines": [
+        141
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 141,
+          "column": 11,
+          "occurrence": 1,
+          "root": "blame_split",
+          "arguments": [
+            [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/shared.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "app/A.swift",
+                  "service/shared.py"
+                ]
+              }
+            ],
+            [
+              "service/shared.py"
+            ]
+          ],
+          "expected": [
+            [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/shared.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "app/A.swift",
+                  "service/shared.py"
+                ]
+              }
+            ],
+            2
+          ],
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        }
+      ]
+    },
+    {
+      "name": "test_blame_falls_back_to_halving_when_everyone_or_no_one_is_named",
+      "test_span": [
+        144,
+        147
+      ],
+      "assert_lines": [
+        145,
+        147
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 145,
+          "column": 11,
+          "occurrence": 1,
+          "root": "blame_split",
+          "arguments": [
+            [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_2.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_4.py"
+                ]
+              }
+            ],
+            []
+          ],
+          "expected": [
+            [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_2.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_4.py"
+                ]
+              }
+            ],
+            2
+          ],
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        },
+        {
+          "line": 147,
+          "column": 11,
+          "occurrence": 1,
+          "root": "blame_split",
+          "arguments": [
+            [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_2.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_4.py"
+                ]
+              }
+            ],
+            [
+              "service/module_1.py",
+              "service/module_2.py",
+              "service/module_3.py",
+              "service/module_4.py"
+            ]
+          ],
+          "expected": [
+            [
+              {
+                "tag": "Change",
+                "number": 1,
+                "head": "0001aaaa",
+                "branch": "branch-1",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_1.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 2,
+                "head": "0002aaaa",
+                "branch": "branch-2",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_2.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 3,
+                "head": "0003aaaa",
+                "branch": "branch-3",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_3.py"
+                ]
+              },
+              {
+                "tag": "Change",
+                "number": 4,
+                "head": "0004aaaa",
+                "branch": "branch-4",
+                "base": "main",
+                "fork": false,
+                "first": false,
+                "files": [
+                  "service/module_4.py"
+                ]
+              }
+            ],
+            2
+          ],
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        }
+      ]
+    },
+    {
+      "name": "test_named_files_add_the_runner_prefix",
+      "test_span": [
+        150,
+        156
+      ],
+      "assert_lines": [
+        156
+      ],
+      "selected": false,
+      "observations": [],
+      "excluded_reason": "The free-form named_files regular-expression parser is not part of the bounded LQ1 fixture."
+    },
+    {
+      "name": "test_a_round_lands_a_green_half_and_judges_the_first_of_two_reds",
+      "test_span": [
+        159,
+        163
+      ],
+      "assert_lines": [
+        160,
+        161,
+        162,
+        163
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 160,
+          "column": 11,
+          "occurrence": 1,
+          "root": "halves_outcome",
+          "arguments": [
+            true,
+            false
+          ],
+          "expected": {
+            "tag": "LandHalf",
+            "first": true
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        },
+        {
+          "line": 161,
+          "column": 11,
+          "occurrence": 1,
+          "root": "halves_outcome",
+          "arguments": [
+            false,
+            true
+          ],
+          "expected": {
+            "tag": "LandHalf",
+            "first": false
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        },
+        {
+          "line": 162,
+          "column": 11,
+          "occurrence": 1,
+          "root": "halves_outcome",
+          "arguments": [
+            true,
+            true
+          ],
+          "expected": {
+            "tag": "LandHalf",
+            "first": true
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        },
+        {
+          "line": 163,
+          "column": 11,
+          "occurrence": 1,
+          "root": "halves_outcome",
+          "arguments": [
+            false,
+            false
+          ],
+          "expected": {
+            "tag": "JudgeFirstHalf"
+          },
+          "assertion_scope": "Upstream asserts equality with the expected value."
+        }
+      ]
+    },
+    {
+      "name": "test_the_other_half_keeps_a_red_verdict_only_when_it_chained_whole",
+      "test_span": [
+        166,
+        171
+      ],
+      "assert_lines": [
+        169,
+        170,
+        171
+      ],
+      "selected": true,
+      "observations": [
+        {
+          "line": 169,
+          "column": 11,
+          "occurrence": 1,
+          "root": "keep_other_verdict",
+          "arguments": [
+            false,
+            4,
+            4
+          ],
+          "expected": true,
+          "assertion_scope": "Upstream asserts truthiness; the declared bool result is pinned as an exact boolean."
+        },
+        {
+          "line": 170,
+          "column": 15,
+          "occurrence": 1,
+          "root": "keep_other_verdict",
+          "arguments": [
+            false,
+            4,
+            3
+          ],
+          "expected": false,
+          "assertion_scope": "Upstream asserts truthiness; the declared bool result is pinned as an exact boolean."
+        },
+        {
+          "line": 171,
+          "column": 15,
+          "occurrence": 1,
+          "root": "keep_other_verdict",
+          "arguments": [
+            true,
+            4,
+            4
+          ],
+          "expected": false,
+          "assertion_scope": "Upstream asserts truthiness; the declared bool result is pinned as an exact boolean."
+        }
+      ]
+    }
+  ]
+}
