@@ -1,0 +1,166 @@
+namespace migrant
+
+// Experiment-only: same exact driver for both variants. Opaque scalar writes
+// prevent loop-invariant hoisting of actual nonempty borrowed input vectors.
+priv fn m1_bench_call(mode: i32, mut left: Vec<i32>, mut right: Vec<i32>) -> Vec<i32> fails { std.NotFound } {
+    if left.len() > 0u64 {
+        let x = std.i32.black_box(left[0u64])
+        left.set(0u64, x)?
+    }
+    if right.len() > 0u64 {
+        let x = std.i32.black_box(right[0u64])
+        right.set(0u64, x)?
+    }
+    if mode == 0i32 { return f4(left, right)? }
+    if mode == 1i32 { return f3(left)? }
+    if mode == 2i32 { return f1(left, right)? }
+    if mode == 3i32 { return f0(left, right)? }
+    if mode == 4i32 { return m1_concat(left, right)? }
+    fail std.NotFound {}
+}
+
+// Independent host checks exact vectors before timing and recomputes this
+// order-sensitive bounded checksum for both variants. It is not collision-free.
+priv fn m1_bench_score(values: Vec<i32>) -> u64 fails { std.NotFound } {
+    if values.len() > 64u64 { fail std.NotFound {} }
+    let sum: u64 = values.len() * 100000000u64
+    let i: u64 = 1u64
+    for v in values {
+        if v < 0i32 || v > 9999i32 { fail std.NotFound {} }
+        sum += i * v.to_u64()
+        i += 1u64
+    }
+    sum
+}
+
+priv fn m1_bench_repeat(mode: i32, count: u64,
+    mut a0: Vec<i32>, mut b0: Vec<i32>, mut a1: Vec<i32>, mut b1: Vec<i32>) -> u64 fails { std.NotFound } {
+    let total: u64 = 0u64
+    for i in 0u64..count {
+        let choice = std.u64.black_box(i & 1u64)
+        let result = if choice == 0u64 { m1_bench_call(mode, mut a0, mut b0)? }
+                     else { m1_bench_call(mode, mut a1, mut b1)? }
+        total += std.u64.black_box(m1_bench_score(result)?)
+    }
+    total
+}
+
+priv fn m1_bench_expect(g0: Vec<i32>, g1: Vec<i32>, n: u64) -> u64 fails { std.NotFound } {
+    let half = n / 2u64
+    (half + (n & 1u64)) * m1_bench_score(g0)? + half * m1_bench_score(g1)?
+}
+
+priv fn m1_bench_optional(value: Option<u64>) -> str {
+    match value {
+        .Some(x) => "$x",
+        .None => "none",
+    }
+}
+
+// Benchmark-only finite canonical controls. The generated user argv parser
+// parse_arg and its 1-4 ASCII-digit vector domain remain unchanged.
+priv fn m1_bench_iterations(token: str) -> Option<i32> {
+    if token == "64" { return .Some(64i32) }
+    if token == "2000" { return .Some(2000i32) }
+    if token == "64000" { return .Some(64000i32) }
+    if token == "128000" { return .Some(128000i32) }
+    if token == "160000" { return .Some(160000i32) }
+    if token == "192000" { return .Some(192000i32) }
+    if token == "256000" { return .Some(256000i32) }
+    if token == "512000" { return .Some(512000i32) }
+    .None
+}
+
+priv fn m1_bench_warmup(token: str) -> Option<i32> {
+    if token == "0" { return .Some(0i32) }
+    if token == "200" { return .Some(200i32) }
+    if token == "1000" { return .Some(1000i32) }
+    .None
+}
+
+pub fn main() -> u8 needs {std.sys.Env,std.sys.Stdio} fails {std.sys.IoError} {
+    let argv = std.os.args()
+    if argv.len() < 3u64 || argv.len() > 329u64 { return m1_refused()? }
+    let .Some(mode) = parse_arg(argv[0u64]) else { return m1_refused()? }
+    let .Some(warm) = m1_bench_warmup(argv[1u64]) else { return m1_refused()? }
+    let .Some(n) = m1_bench_iterations(argv[2u64]) else { return m1_refused()? }
+    if mode > 4i32 { return m1_refused()? }
+    let tiny = n == 256000i32 || n == 512000i32
+    if !((warm == 0i32 && n == 64i32) || (warm == 200i32 && n == 2000i32)
+       || (warm == 1000i32 && (n == 64000i32 || n == 128000i32 || n == 160000i32 || n == 192000i32))
+       || (warm == 1000i32 && tiny && mode == 1i32)) { return m1_refused()? }
+    let max_a: i32 = if tiny { 10i32 } else if mode == 1i32 || mode == 3i32 { 64i32 } else { 32i32 }
+    let max_b: i32 = if mode == 1i32 { 0i32 } else { 32i32 }
+    let cursor: u64 = 3u64
+    let .Some(a0) = m1_parse_vector(argv, mut cursor, max_a, 9999i32) else { return m1_refused()? }
+    let .Some(b0) = m1_parse_vector(argv, mut cursor, max_b, 9999i32) else { return m1_refused()? }
+    let .Some(a1) = m1_parse_vector(argv, mut cursor, max_a, 9999i32) else { return m1_refused()? }
+    let .Some(b1) = m1_parse_vector(argv, mut cursor, max_b, 9999i32) else { return m1_refused()? }
+    let max_gold: i32 = if tiny { 10i32 } else { 64i32 }
+    let .Some(g0) = m1_parse_vector(argv, mut cursor, max_gold, 9999i32) else { return m1_refused()? }
+    let .Some(g1) = m1_parse_vector(argv, mut cursor, max_gold, 9999i32) else { return m1_refused()? }
+    if cursor != argv.len() { return m1_refused()? }
+
+    try {
+        // State snapshots, parsing, correctness and serialization are outside
+        // all measured counter/timer windows. These are harness-only clones.
+        let s0 = a0.clone(); let t0 = b0.clone()
+        let s1 = a1.clone(); let t1 = b1.clone()
+        if warm == 0i32 {
+            for i in 0u64..64u64 {
+                let v = if (i & 1u64) == 0u64 { m1_bench_call(mode, mut a0, mut b0)? }
+                        else { m1_bench_call(mode, mut a1, mut b1)? }
+                if (i & 1u64) == 0u64 {
+                    if v != g0 { return 124 }
+                } else {
+                    if v != g1 { return 124 }
+                }
+                if a0 != s0 || b0 != t0 || a1 != s1 || b1 != t1 { return 124 }
+            }
+            std.sys.Stdio.write_out("M1CHECK\t64\n")?
+            return 0
+        }
+
+        let w = m1_bench_repeat(mode, warm.to_u64(), mut a0, mut b0, mut a1, mut b1)?
+        if w != m1_bench_expect(g0, g1, warm.to_u64())? { return 124 }
+
+        let tid = std.perf.thread_id()
+        let sa0 = std.perf.heap_allocs()
+        let sb0 = std.perf.heap_bytes()
+        let sc0 = std.perf.buffer_copies()
+        let v0 = m1_bench_call(mode, mut a0, mut b0)?
+        let da0 = std.perf.heap_allocs() - sa0
+        let db0 = std.perf.heap_bytes() - sb0
+        let dc0 = std.perf.buffer_copies() - sc0
+        if v0 != g0 { return 124 }
+
+        let sa1 = std.perf.heap_allocs()
+        let sb1 = std.perf.heap_bytes()
+        let sc1 = std.perf.buffer_copies()
+        let v1 = m1_bench_call(mode, mut a1, mut b1)?
+        let da1 = std.perf.heap_allocs() - sa1
+        let db1 = std.perf.heap_bytes() - sb1
+        let dc1 = std.perf.buffer_copies() - sc1
+        if v1 != g1 { return 124 }
+
+        let ah = std.perf.heap_allocs()
+        let bh = std.perf.heap_bytes()
+        let ch = std.perf.buffer_copies()
+        let begin = std.perf.now_ns()
+        let result = m1_bench_repeat(mode, n.to_u64(), mut a0, mut b0, mut a1, mut b1)?
+        let elapsed = std.perf.now_ns() - begin
+        let ad = std.perf.heap_allocs() - ah
+        let bd = std.perf.heap_bytes() - bh
+        let cd = std.perf.buffer_copies() - ch
+        if tid != std.perf.thread_id() || elapsed == 0u64 { return 124 }
+        if result != m1_bench_expect(g0, g1, n.to_u64())? { return 124 }
+        if a0 != s0 || b0 != t0 || a1 != s1 || b1 != t1 { return 124 }
+        let rss = m1_bench_optional(std.perf.rss_bytes())
+        let peak = m1_bench_optional(std.perf.peak_rss_bytes())
+        std.sys.Stdio.write_out("M1BENCH\t$mode\t$warm\t$n\t$result\t$elapsed\t$ad\t$bd\t$cd\t$da0\t$db0\t$dc0\t$da1\t$db1\t$dc1\t$rss\t$peak\n")?
+        0
+    } catch {
+        std.NotFound {} => 127,
+        _ => ?,
+    }
+}

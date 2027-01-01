@@ -1,0 +1,93 @@
+name: M1 authored native distinct tiny guard final timing experiment (two scoped refs)
+
+on:
+  push:
+    branches:
+      - experiment/m1-distinct-tiny-guard-timing-20270101-a
+      - experiment/m1-distinct-tiny-guard-timing-20270101-b
+
+permissions:
+  contents: read
+
+jobs:
+  authored-native:
+    if: github.repository == 'senoldogann/blood-anything' && github.event_name == 'push' && (github.ref == 'refs/heads/experiment/m1-distinct-tiny-guard-timing-20270101-a' || github.ref == 'refs/heads/experiment/m1-distinct-tiny-guard-timing-20270101-b') && github.event.created == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out immutable experiment event
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          path: experiment
+          persist-credentials: false
+      - name: Check out exact released M1 base separately
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 9687baf8b32549b01d846e4607d84d80da7040a9
+          path: base
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify the two checkout identities and run pure harness gates
+        shell: bash
+        env:
+          EXPERIMENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$(uname -m)" == x86_64 ]]
+          [[ "$(git -C experiment rev-parse HEAD)" == "$EXPERIMENT_SHA" ]]
+          [[ "$(git -C base rev-parse HEAD)" == 9687baf8b32549b01d846e4607d84d80da7040a9 ]]
+          [[ "$(git -C base rev-parse 'HEAD^{tree}')" == 66419e85c523ac51458d12ef63f1464679a21824 ]]
+          [[ -z "$(git -C experiment status --porcelain --untracked-files=all --ignored)" ]]
+          python3 -I -S -B experiment/experiments/m1-distinct-tiny-guard-timing/selftest.py "$PWD/base"
+      - name: Provision reviewed Blood 0.0.28 artifact as in native CI
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(uname -m)" == x86_64 ]]
+          clang_path="$(command -v clang-18 || command -v clang)"
+          clang_version="$("$clang_path" -dumpversion)"
+          clang_major="${clang_version%%.*}"
+          [[ "$clang_major" =~ ^[0-9]+$ ]] && (( clang_major >= 16 ))
+          "$clang_path" --version
+          download_dir="$(mktemp -d "$RUNNER_TEMP/m1-distinct-tiny-guard-timing-download.XXXXXX")"
+          archive="$download_dir/blood-0.0.28-linux-x86_64.tar.gz"
+          blood_root="$download_dir/unpacked"
+          mkdir "$blood_root"
+          curl --fail --silent --show-error --location \
+            --proto '=https' --proto-redir '=https' \
+            --connect-timeout 20 --max-time 120 --max-filesize 149681457 \
+            --output "$archive" \
+            https://github.com/anomalyco/blood/releases/download/v0.0.28/blood-0.0.28-linux-x86_64.tar.gz
+          [[ "$(wc -c < "$archive")" -eq 149681457 ]]
+          printf '%s  %s\n' 6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b "$archive" | sha256sum --check --strict -
+          python3 - "$archive" "$blood_root" <<'PY'
+          import sys
+          import tarfile
+          with tarfile.open(sys.argv[1], "r:gz") as archive:
+              members = archive.getmembers()
+              if any(not (entry.isfile() or entry.isdir()) for entry in members):
+                  raise SystemExit("Pinned Blood archive contains an unexpected entry type")
+              archive.extractall(sys.argv[2], filter="data")
+          PY
+          test -x "$blood_root/blood"
+          test -d "$blood_root/std-store"
+          [[ "$("$blood_root/blood" --version)" == 'blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)' ]]
+          mkdir -p "$HOME/.cache/blood-anything-ci"
+          cache_dir="$(mktemp -d "$HOME/.cache/blood-anything-ci/m1-distinct-tiny-guard-timing.XXXXXX")"
+          {
+            printf 'BLOOD_ANYTHING_REAL_COMPILER=%s\n' "$blood_root/blood"
+            printf 'BLOOD_STD_STORE=%s\n' "$blood_root/std-store"
+            printf 'BLOOD_CC=%s\n' "$clang_path"
+            printf 'BLOOD_CACHE_DIR=%s\n' "$cache_dir"
+            printf 'BLOOD_OFFLINE=1\n'
+          } >> "$GITHUB_ENV"
+      - name: Compare exact authored native variants
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -x /usr/bin/time
+          python3 -I -S -B experiment/experiments/m1-distinct-tiny-guard-timing/measure.py "$PWD/base"
