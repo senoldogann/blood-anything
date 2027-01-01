@@ -28,6 +28,8 @@ class RustNativeSource:
 
 def rust_environment(loader_path: str | None, *, compiler: bool) -> dict[str, str]:
     """Do not inherit wrappers, injected flags, private homes or preloads."""
+    if loader_path and not compiler:
+        raise FrontendUnavailable("Rust loader path is only valid for the compiler environment")
     env = runtime_environment()
     if compiler:
         env["PATH"] = "/usr/bin:/bin"

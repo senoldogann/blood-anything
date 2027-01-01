@@ -187,9 +187,14 @@ class RustProtocolSemanticsTests(unittest.TestCase):
                     self.assertEqual(env["LC_ALL"], "C")
             verified = str(Path.cwd() / "verified-rust-lib")
             compiler_env = rust_environment(verified, compiler=True)
-            runtime_env = rust_environment(verified, compiler=False)
             self.assertEqual(compiler_env.get("LD_LIBRARY_PATH"), verified)
-            self.assertNotIn("LD_LIBRARY_PATH", runtime_env)
+            # A loader path for a non-compiler environment is a caller error:
+            # reject it explicitly instead of silently ignoring it.
+            for loader_path in (verified, "relative"):
+                with self.subTest(loader_path=loader_path), self.assertRaises(FrontendUnavailable):
+                    rust_environment(loader_path, compiler=False)
+            # An empty loader path means "unset" in both modes.
+            self.assertNotIn("LD_LIBRARY_PATH", rust_environment("", compiler=False))
 
 
 if __name__ == "__main__":
