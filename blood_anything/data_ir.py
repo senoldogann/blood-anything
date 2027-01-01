@@ -134,6 +134,21 @@ class VecAppend:
     element: object
 
 @dataclass(frozen=True,slots=True)
+class VecConcat:
+    left: object
+    right: object
+
+@dataclass(frozen=True,slots=True)
+class StableDistinct:
+    value: object
+
+@dataclass(frozen=True,slots=True)
+class MembershipFilter:
+    value: object
+    keys: object
+    keep_present: bool
+
+@dataclass(frozen=True,slots=True)
 class Concat:
     left: object
     right: object
@@ -182,6 +197,19 @@ class TsDomain:
     max_arg_value: int
     max_vector_length: int | None=None
 
+@dataclass(frozen=True,slots=True)
+class TsArrayDomain:
+    arg_count: int
+    max_vector_length: int
+    max_arg_value: int
+
+@dataclass(frozen=True,slots=True)
+class TsArrayCertificate:
+    max_work: int
+    max_result_cells: int
+    max_output_bytes: int
+    max_materialized_cells: int
+
 def require(condition,message):
     if not condition:
         raise Unsupported(message)
@@ -212,8 +240,9 @@ def literal_type(value):
 
 class Shape:
     """Whole graph, every node and branch, exact lexical typing."""
-    def __init__(self,program):
+    def __init__(self,program,*,array_project=False):
         self.program=program
+        self._array_project=array_project
         self.nodes=0
         self.edges=[set() for _ in program.functions]
         self.sorts={}
@@ -290,6 +319,15 @@ class Shape:
             case VecAppend(value,element) if type(expr) is VecAppend:
                 kind=vector(value)
                 take(element,kind.item)
+            case VecConcat(left,right) if self._array_project and type(expr) is VecConcat:
+                kind=VectorT(I32)
+                take(left,kind);take(right,kind)
+            case StableDistinct(value) if self._array_project and type(expr) is StableDistinct:
+                kind=VectorT(I32)
+                take(value,kind)
+            case MembershipFilter(value,keys,keep) if self._array_project and type(expr) is MembershipFilter and type(keep) is bool:
+                kind=VectorT(I32)
+                take(value,kind);take(keys,kind)
             case Concat(left,right) if type(expr) is Concat:
                 take(left,ASCII);take(right,ASCII);kind=ASCII
             case I32Binary(op,left,right) if type(expr) is I32Binary and type(op) is str and op in ("+","-","*"):
@@ -338,11 +376,15 @@ class Shape:
         visit(self.program.root)
         require(len(complete)==len(self.program.functions),"function outside declared closure")
 
-def checked_shape(program):
+def _checked_shape(program,*,array_project=False):
     require(type(program) is Program and type(program.functions) is tuple
             and 1<=len(program.functions)<=16 and index(program.root,len(program.functions)),
             "invalid function closure")
-    shape=Shape(program); shape.check(); return shape
+    shape=Shape(program,array_project=array_project); shape.check(); return shape
+
+def checked_shape(program):
+    # The existing typed profiles must not admit new array-project-only nodes.
+    return _checked_shape(program)
 
 @dataclass(frozen=True,slots=True)
 class Fact:
@@ -830,3 +872,188 @@ def predict_schema_cli(program,internal_domains,args):
 
 def validate_state_argv(program,domains,argv):
     return validate_argv(program,domains,argv)
+
+
+def _ts_array_domain(domain):
+    require(type(domain) is TsArrayDomain,"invalid TypeScript array-project domain")
+    arity,length,maximum=domain.arg_count,domain.max_vector_length,domain.max_arg_value
+    require(type(arity) is int and 1<=arity<=2 and type(length) is int
+            and 0<=length<=MAX_VECTOR//2 and type(maximum) is int and 0<=maximum<=9999,
+            "invalid TypeScript array-project domain")
+    return arity,length,maximum
+
+
+def _array_fresh(expr,scope):
+    """Whitelist every node and track new vectors relative to borrowed params."""
+    match expr:
+        case Ref(slot) if type(expr) is Ref:
+            return scope[slot]
+        case Let(value,body) if type(expr) is Let:
+            return _array_fresh(body,scope+(_array_fresh(value,scope),))
+        case Call(_,args) if type(expr) is Call:
+            for arg in args: _array_fresh(arg,scope)
+            # Every callee is independently required to have a fresh result
+            # below, and the complete call graph has already been checked.
+            return True
+        case VecConcat(left,right) if type(expr) is VecConcat:
+            _array_fresh(left,scope);_array_fresh(right,scope)
+            return True
+        case StableDistinct(value) if type(expr) is StableDistinct:
+            _array_fresh(value,scope)
+            return True
+        case MembershipFilter(value,keys,keep) if type(expr) is MembershipFilter and type(keep) is bool:
+            _array_fresh(value,scope);_array_fresh(keys,scope)
+            return True
+        case _:
+            raise Unsupported("IR node outside TypeScript array-project profile")
+
+
+def _ts_array_project_shape(program,arity):
+    shape=_checked_shape(program,array_project=True)
+    vector_kind=VectorT(I32)
+    for i,fn in enumerate(program.functions):
+        require(fn.result==vector_kind and 1<=len(fn.parameters)<=2
+                and all(kind==vector_kind for kind in fn.parameters),
+                "TypeScript array-project requires i32 vector signatures")
+        if i==program.root:
+            require(len(fn.parameters)==arity,"array-project root signature differs from declared domain")
+        require(_array_fresh(fn.body,(False,)*len(fn.parameters)),"array-project result must be fresh")
+    return shape
+
+
+class _ArrayProjectAnalysis:
+    """Bound logical vector values, cumulative materialization and linear scans.
+
+    This is not native heap/RSS, argv-string, allocator or wall-clock accounting.
+    Include possible argument copies, a full logical helper result reserve and
+    fixed scalar scratch. Count scan comparisons as work, not new vectors.
+    """
+    def __init__(self,shape,state):
+        self.shape=shape
+        self.visits=0
+        # Root input payload plus conservative function entry copies and slots.
+        self.initial_cells=2*sum(map(cells,state))+4
+        self.materialized_cells=0
+        self.charge(self.initial_cells)
+
+    def charge(self,size):
+        self.materialized_cells+=size
+        require(self.materialized_cells<=MAX_VALUE_CELLS,"array-project aggregate materialization exceeds bound")
+
+    def expression(self,expr,state):
+        self.visits+=1
+        require(self.visits<=MAX_VISITS,"array-project analysis work exceeds bound")
+        kind=self.shape.sorts[id(expr),tuple(f.kind for f in state)]
+        def take(part,env=state): return self.expression(part,env)
+        extra=hidden=0
+        match expr:
+            case Ref(slot):
+                fact=state[slot]
+            case Let(value,body):
+                a,ca=take(value)
+                fact,cb=take(body,state+(a,))
+                extra=ca+cb
+            case Call(function,args):
+                parts=tuple(take(arg) for arg in args)
+                called=self.shape.program.functions[function]
+                values=tuple(v for v,_ in parts)
+                hidden=sum(map(cells,values))+4
+                fact,work=take(called.body,values)
+                extra=work+sum(c for _,c in parts)
+            case VecConcat(left,right):
+                a,ca=take(left);b,cb=take(right)
+                lo,hi=a.low+b.low,a.high+b.high
+                fact=vector(kind,lo,hi,combine(a.element,b.element))
+                hidden=cells(a)+cells(b)+1+MAX_VECTOR+8
+                extra=ca+cb+2*hi
+            case StableDistinct(value):
+                a,ca=take(value)
+                hi=min(a.high,a.element.high-a.element.low+1) if a.high else 0
+                fact=vector(kind,int(a.low>0),hi,a.element)
+                hidden=cells(a)+1+MAX_VECTOR+8
+                extra=ca+2*a.high*a.high+3*a.high
+            case MembershipFilter(value,keys,keep):
+                a,ca=take(value);b,cb=take(keys)
+                lo,hi=0,a.high
+                if b.high==0:
+                    lo,hi=(0,0) if keep else (a.low,a.high)
+                fact=vector(kind,lo,hi,a.element)
+                hidden=cells(a)+cells(b)+1+MAX_VECTOR+8
+                extra=ca+cb+2*a.high*b.high+3*a.high+b.high
+            case _:
+                raise Unsupported("unknown checked array-project expression")
+        require(fact.kind==VectorT(I32) and (not fact.high or
+                (fact.element.kind is I32 and 0<=fact.element.low<=fact.element.high<=MAX_I32)),
+                "array-project element fact outside nonnegative i32")
+        footprint=cells(fact)
+        self.charge(footprint+hidden)
+        work=1+footprint+hidden+extra
+        require(work<=MAX_WORK,"array-project materialization and scan work exceeds bound")
+        return fact,work
+
+
+def _prove_ts_array_project(program,domain):
+    arity,length,maximum=_ts_array_domain(domain)
+    shape=_ts_array_project_shape(program,arity)
+    state=(vector(VectorT(I32),0,length,Fact(I32,0,maximum)),)*arity
+    analysis=_ArrayProjectAnalysis(shape,state)
+    fact,work=analysis.expression(program.functions[program.root].body,state)
+    work+=analysis.initial_cells
+    require(work<=MAX_WORK,"array-project root work exceeds bound")
+    schema=json.dumps(type_schema(fact.kind),ensure_ascii=True,separators=(",",":"))
+    output=len('{"schema":'+schema+',"value":')+json_bytes(fact)+2
+    require(output<=MAX_OUTPUT_BYTES,"typed result wire exceeds output bound")
+    return shape,TsArrayCertificate(work,cells(fact),output,analysis.materialized_cells)
+
+
+def check_ts_array_project(program,domain):
+    return _prove_ts_array_project(program,domain)[1]
+
+
+def _validate_ts_array_admitted(arity,length,maximum,argv):
+    require(type(argv) is tuple and len(argv)<=arity*(1+length),"wrong array-project argument count")
+    result=[];offset=0
+    for _ in range(arity):
+        count=_validate_admitted_argv(((0,length),),argv[offset:offset+1])[0]
+        offset+=1
+        values=_validate_admitted_argv(((0,maximum),)*count,argv[offset:offset+count])
+        result.append(values)
+        offset+=count
+    require(offset==len(argv),"wrong array-project argument count")
+    return tuple(result)
+
+
+def _admit_ts_array_case_argv(program,domain):
+    """One full proof, a validator carrying only the immutable proved domain."""
+    transport=_ts_array_domain(domain)
+    certificate=check_ts_array_project(program,TsArrayDomain(*transport))
+    def validate(argv):
+        return _validate_ts_array_admitted(*transport,argv)
+    return certificate,validate
+
+
+def validate_ts_array_project_argv(program,domain,argv):
+    return _admit_ts_array_case_argv(program,domain)[1](argv)
+
+
+class _ArrayProjectRuntime(Runtime):
+    def expression(self,expr,scope):
+        def run(part): return self.expression(part,scope)
+        match expr:
+            case VecConcat(left,right):
+                a,b=run(left),run(right)
+                return [*a,*b]
+            case StableDistinct(value):
+                output=[]
+                for item in run(value):
+                    if item not in output: output.append(item)
+                return output
+            case MembershipFilter(value,keys,keep):
+                a,b=run(value),run(keys)
+                return [item for item in a if (item in b)==keep]
+        return super().expression(expr,scope)
+
+
+def predict_ts_array_project(program,domain,argv):
+    args=validate_ts_array_project_argv(program,domain,argv)
+    return _ArrayProjectRuntime(program).expression(program.functions[program.root].body,args)
