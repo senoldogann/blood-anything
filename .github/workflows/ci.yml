@@ -151,6 +151,8 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              "test_blood_ts_array_project_native.BloodArrayProjectHarnessTests.test_compiler_diagnostic_reports_fixed_markers_without_channel_text",
+              "test_blood_ts_array_project_native.BloodArrayProjectHarnessTests.test_probe_composition_preserves_helpers_and_requires_canonical_entry",
               # Bounded TypeScript array-project static and pure proof gates.
               "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_concat_checks_sum_before_reserving_and_keeps_alias_inputs_untouched",
               "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_dependency_calls_materialized_once_left_to_right_no_input_clones",
@@ -527,6 +529,8 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              "test_blood_ts_array_project_native.BloodArrayProjectHarnessTests.test_compiler_diagnostic_reports_fixed_markers_without_channel_text",
+              "test_blood_ts_array_project_native.BloodArrayProjectHarnessTests.test_probe_composition_preserves_helpers_and_requires_canonical_entry",
               # Bounded TypeScript array-project static, pure and authored native gates.
               "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_concat_checks_sum_before_reserving_and_keeps_alias_inputs_untouched",
               "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_dependency_calls_materialized_once_left_to_right_no_input_clones",
