@@ -1,0 +1,25 @@
+priv fn m1_distinct(values: Vec<i32>) -> Vec<i32> fails { std.NotFound } {
+    if values.len() > ARRAY_MAX_VECTOR { fail std.NotFound {} }
+    let out = Vec.with_capacity<i32>(values.len())
+    if values.len() <= 8u64 {
+        for x in values {
+            if !out.contains(x) { out.push(x) }
+        }
+        return out
+    }
+    let seen: [u64; 157] = [0u64; 157]
+    for x in values {
+        if x < 0i32 || x > 9999i32 { fail std.NotFound {} }
+        let key = x.to_u64()
+        let word = key >> 6u64
+        if word >= 157u64 { fail std.NotFound {} }
+        let mask = 1u64 << (key & 63u64)
+        let previous = seen[word]
+        if (previous & mask) == 0u64 {
+            seen[word] = previous | mask
+            out.push(x)
+        }
+    }
+    out
+}
+
