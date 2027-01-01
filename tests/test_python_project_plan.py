@@ -129,6 +129,92 @@ class PlanTests(unittest.TestCase):
         self.assertIn('unresolved-deferred-import',{x.code for x in p.blockers})
         self.assertIsNone(p.coverage.selected_closure_total)
 
+    def test_local_class_initializer_import_cannot_be_omitted(self):
+        raw,src,g,proofs=self.make({'demo.py':b'def run():\n    class C:\n        import other\n    return 1\n',
+                                   'other.py':b'__import__("unknown")\n'},calls={'demo.run':[]})
+        inv=json.loads(raw);v=json.loads(g)
+        from blood_anything.python_project.plan import row_digest
+        entry=next(x for x in inv['imports'] if x['requested']=='other')
+        self.assertEqual((entry['owner'],entry['phase'],entry['targets']),('run.C','deferred',['other']))
+        notice=next(x for x in inv['blockers'] if x['code']=='class_initializer')
+        v['reviewed_inventory_rows']=[{'row_sha256':row_digest(notice),'proof':H}]
+        v['nodes']=[x for x in v['nodes'] if x['id']!='module:other']
+        p=self.plan(raw,src,canonical_bytes(v),proofs)
+        self.assertEqual(p.status,'blocked')
+        self.assertIn(('unresolved-deferred-import','decl:demo:run:other'),{(b.code,b.subject) for b in p.blockers})
+
+    def test_local_class_initializer_import_carries_target_blockers(self):
+        raw,src,g,proofs=self.make({'demo.py':b'def run():\n    class C:\n        import other\n    return 1\n',
+                                   'other.py':b'__import__("unknown")\n'},calls={'demo.run':[]})
+        inv=json.loads(raw);v=json.loads(g)
+        from blood_anything.python_project.plan import row_digest
+        notice=next(x for x in inv['blockers'] if x['code']=='class_initializer')
+        v['reviewed_inventory_rows']=[{'row_sha256':row_digest(notice),'proof':H}]
+        p=self.plan(raw,src,canonical_bytes(v),proofs)
+        self.assertEqual(p.status,'blocked')
+        self.assertIn('module:other',p.required_nodes)
+        self.assertIn(('inventory:dynamic_import','other.py'),{(b.code,b.subject) for b in p.blockers})
+        self.assertEqual(p.coverage.outside_scope_inventory_unique_blockers,0)
+
+    def test_nested_class_initializer_import_stops_at_function_boundary(self):
+        raw,src,g,proofs=self.make({'demo.py':b'def helper():\n    class C:\n        class D:\n            import other\n        def method(self):\n            import unused_method\n    def inner():\n        class Hidden:\n            import unused_inner\n    return 1\ndef run(): return helper()\n',
+                                   'other.py':b'', 'unused_method.py':b'', 'unused_inner.py':b''},
+                                  calls={'demo.run':['demo.helper'],'demo.helper':[]})
+        inv=json.loads(raw);v=json.loads(g)
+        from blood_anything.python_project.plan import row_digest
+        v['reviewed_inventory_rows']=[{'row_sha256':row_digest(x),'proof':H}
+                                     for x in inv['blockers'] if x['code']=='class_initializer']
+        p=self.plan(raw,src,canonical_bytes(v),proofs)
+        self.assertEqual(p.status,'static_candidate')
+        self.assertIn('module:other',p.required_nodes)
+        self.assertNotIn('module:unused_method',p.required_nodes)
+        self.assertNotIn('module:unused_inner',p.required_nodes)
+
+    def test_local_class_external_import_requires_enclosing_interface_edge(self):
+        raw,src,g,proofs=self.make({'demo.py':b'def run():\n    class C:\n        import math\n    return 1\n'},calls={'demo.run':[]})
+        inv=json.loads(raw);v=json.loads(g)
+        from blood_anything.python_project.plan import row_digest
+        v['reviewed_inventory_rows']=[{'row_sha256':row_digest(x),'proof':H}
+                                     for x in inv['blockers'] if x['code'] in ('class_initializer','external_dependency')]
+        entry=next(x for x in inv['imports'] if x['requested']=='math');s=entry['span']
+        did='interface:demo:math:'+s['sha256']
+        v['nodes'].append({'id':did,'role':'interface','path':entry['path'],
+                           'span':[s['byte_start'],s['byte_end'],s['sha256']],'proof':H})
+        v['edges'].append({'from':'decl:demo:run','to':did,'kind':'interface'})
+        p=self.plan(raw,src,canonical_bytes(v),proofs)
+        self.assertEqual(p.status,'static_candidate')
+        self.assertIn(did,p.required_nodes)
+        v['edges'].pop()
+        with self.assertRaisesRegex(PlanError,'external dependency review lacks bound interface edge'):
+            self.plan(raw,src,canonical_bytes(v),proofs)
+
+    def test_ambiguous_deferred_import_owner_is_refused(self):
+        raw,src,g,proofs=self.make({'demo.py':b'def run():\n    class C:\n        import other\n    def C(): pass\n    return 1\n',
+                                   'other.py':b''},calls={'demo.run':[]})
+        inv=json.loads(raw);v=json.loads(g)
+        from blood_anything.python_project.plan import row_digest
+        v['reviewed_inventory_rows']=[{'row_sha256':row_digest(x),'proof':H}
+                                     for x in inv['blockers'] if x['code']=='class_initializer']
+        with self.assertRaisesRegex(PlanError,'deferred import owner missing or ambiguous'):
+            self.plan(raw,src,canonical_bytes(v),proofs)
+
+    def test_expanded_deferred_import_owner_index_is_bounded(self):
+        files={'dep'+str(i)+'.py':b'' for i in range(6)}
+        files['demo.py']=(b'def run():\n    class C:\n'+
+                          b''.join(('        import dep'+str(i)+'\n').encode() for i in range(6))+
+                          b'    return 1\n')
+        raw,src,g,proofs=self.make(files,calls={'demo.run':['demo.run.C'],'demo.run.C':[]})
+        from blood_anything.python_project.plan import row_digest
+        v=json.loads(g)
+        v['reviewed_inventory_rows']=[{'row_sha256':row_digest(x),'proof':H}
+                                     for x in json.loads(raw)['blockers'] if x['code']=='class_initializer']
+        from unittest.mock import patch
+        # Six imports, two reviewed owners each; all original graph/report
+        # sections are smaller than the ten-row limit.
+        with patch('blood_anything.python_project.plan.MAX_ROWS',10):
+            with self.assertRaisesRegex(PlanError,'deferred import owner index cap exceeded'):
+                self.plan(raw,src,canonical_bytes(v),proofs)
+
     def test_omitted_reviewed_helper_edge_and_recursive_closure(self):
         raw,src,g,proofs=self.make({'demo.py':b'def helper(): return 1\ndef run(): return helper()\n'},
                                    calls={'demo.helper':[],'demo.run':['demo.helper']})

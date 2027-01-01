@@ -55,6 +55,10 @@ is an immutable ProjectPlan and to_bytes() emits canonical JSON.
   interface identity and source import edge. Known resource and effect
   limitations stay visible. Missing initializer/module ownership or unknown
   declarations remain blockers.
+  Deferred imports in local class bodies are attributed to the enclosing
+  function and any reviewed enclosing classes, without treating nested
+  function definitions as executed. Missing or ambiguous owner identities
+  are refused, and the expanded owner index shares the report row limit.
 
 A valid result status is static_candidate or blocked. Invalid identity,
 malformed structure or exceeded limits raise PlanError. These are separate
@@ -86,7 +90,7 @@ selected scope and nine files outside selected scope. The whole request is
 blocked. Those figures are diagnostics, not migration coverage percentages.
 No original source/test/initializer or generated program is run.
 
-Reproduce the 14 adapted synthetic/adversarial tests and three real-fixture
+Reproduce the 20 synthetic/adversarial tests and three real-fixture
 tests with the production module imports, without Blood:
 
 ```sh

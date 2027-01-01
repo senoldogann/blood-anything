@@ -307,6 +307,33 @@ def verify_member_import(entry,modules,declarations,dupes):
         resolved_module=child in modules and child in entry["targets"]
         need(resolved_decl != resolved_module,"unknown or ambiguous imported member")
 
+
+def import_execution_owners(entry,declarations,dupes):
+    if entry["phase"]=="initializer":
+        return ("module:"+entry["module"],)
+    name=entry["owner"]
+    need(entry["phase"]=="deferred" and valid_selector(name) and ":" not in name,
+         "deferred import owner missing or ambiguous")
+    owners=[]
+    # A local class body runs in its enclosing execution context. Climb
+    # through class declarations, but never through a function body: merely
+    # defining a nested function does not execute its deferred imports.
+    while True:
+        key="decl:"+entry["module"]+":"+name
+        decl=declarations.get(key)
+        need(decl is not None and key not in dupes and decl["path"]==entry["path"],
+             "deferred import owner missing or ambiguous")
+        span=decl["span"];origin=entry["span"]
+        need(span["byte_start"]<=origin["byte_start"]<origin["byte_end"]<=span["byte_end"],
+             "deferred import outside owner origin")
+        owners.append(key)
+        if decl["kind"] in ("function","async_function"):
+            return tuple(owners)
+        need(decl["kind"]=="class" and decl["phase"]=="deferred" and "." in name,
+             "deferred import owner missing or ambiguous")
+        name=name.rpartition(".")[0]
+
+
 def _build(inventory:dict, graph:dict, files:dict[str,bytes], request:ScopeRequest,
            inventory_sha256:str,graph_sha256:str,proof_bytes:dict[str,bytes],
            expected_proofs:tuple[str,...])->ProjectPlan:
@@ -445,12 +472,18 @@ def _build(inventory:dict, graph:dict, files:dict[str,bytes], request:ScopeReque
     need(type(dispositions) is dict and set(dispositions)<=set(indexed)
          and all(x in DISPOSITIONS for x in dispositions.values()),"invalid file dispositions")
     imports_by_owner={}
+    import_owner_rows=0
     external_imports_by_origin={}
     local_members_by_origin={}
     for entry in inventory["imports"]:
-        if entry["phase"]=="deferred" and entry["owner"] is not None:
-            owner="decl:"+entry["module"]+":"+entry["owner"]
-            imports_by_owner.setdefault(owner,[]).append(entry)
+        if entry["phase"]=="deferred":
+            need(entry["path"] in indexed and verify_origin(entry["path"],inv_origin(entry)),
+                 "deferred import origin mismatch")
+            for owner in import_execution_owners(entry,declarations,dupes):
+                if owner in by_id:
+                    import_owner_rows+=1
+                    need(import_owner_rows<=MAX_ROWS,"deferred import owner index cap exceeded")
+                    imports_by_owner.setdefault(owner,[]).append(entry)
         if entry["resolution"]=="external_dependency":
             key=(entry["path"],row_digest(entry["span"]))
             external_imports_by_origin.setdefault(key,[]).append(entry)
@@ -531,8 +564,7 @@ def _build(inventory:dict, graph:dict, files:dict[str,bytes], request:ScopeReque
             for entry in matches:
                 origin=inv_origin(entry)
                 did="interface:"+entry["module"]+":"+entry["requested"]+":"+entry["span"]["sha256"]
-                owner=("decl:"+entry["module"]+":"+entry["owner"] if entry["phase"]=="deferred" and entry["owner"]
-                       else "module:"+entry["module"])
+                owner=import_execution_owners(entry,declarations,dupes)[-1]
                 n=by_id.get(did)
                 need(n is not None and n["role"]=="interface" and n["path"]==entry["path"]
                      and n["span"]==origin and did in adjacency.get(owner,()),
