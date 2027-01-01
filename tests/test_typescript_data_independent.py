@@ -7,6 +7,7 @@ fixture. All other inputs are exercised directly against the exported binary.
 This is bounded function-result evidence, not whole-project or speed evidence.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -155,6 +156,21 @@ def node_observe(fixture, row, directory):
     return observe([NODE, str(directory / "observe.mjs"), fixture["function"], mode, *row[0]], directory)
 
 
+def run_concurrently(function, items):
+    """Overlap independent fresh-process observations, preserving input order.
+
+    Every item still gets exactly the same subprocess invocation as the
+    serial loop (one fresh Node process per gold row); only wall-clock
+    overlap changes. ``pool.map`` returns results in input order, so the
+    assertions and subTest reporting below match the serial version.
+    """
+    workers = min(8, os.cpu_count() or 1, len(items))
+    if workers <= 1:
+        return [function(item) for item in items]
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return list(pool.map(function, items))
+
+
 class IndependentTypeScriptDataTests(unittest.TestCase):
     def test_frozen_gold_and_independent_formula(self):
         fixtures = load_gold()
@@ -201,9 +217,11 @@ class IndependentTypeScriptDataTests(unittest.TestCase):
                 raw = frozen_source(fixture)
                 directory = root / str(i)
                 prepare_independent_node(directory, raw)
-                for row in fixture["rows"]:
+                observed = run_concurrently(
+                    lambda row: node_observe(fixture, row, directory), fixture["rows"])
+                for row, actual in zip(fixture["rows"], observed, strict=True):
                     with self.subTest(program=fixture["file"], argv=row[0]):
-                        self.assertEqual(node_observe(fixture, row, directory), expected(row))
+                        self.assertEqual(actual, expected(row))
                 # Mutants are deliberately authored pure arithmetic changes,
                 # independent of admission; a real Node result must disagree.
                 old, new, argv = MUTATIONS[fixture["file"]]

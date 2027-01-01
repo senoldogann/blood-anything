@@ -4,6 +4,7 @@ Only local synthetic sources authored for this test are executed. The valid
 transport domain is intentionally smaller than arbitrary CPython argparse.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -82,6 +83,17 @@ def expected(row):
     return row["stdout"].encode("ascii"), row["stderr"].encode("ascii"), row["exit_code"]
 
 
+def run_concurrently(function,items):
+    # Every item still gets exactly the same fresh-process invocation as
+    # the serial loop; only wall-clock overlap changes. pool.map returns
+    # results in input order, so assertions/subTests match the serial run.
+    workers=min(8,os.cpu_count() or 1,len(items))
+    if workers<=1:
+        return [function(item) for item in items]
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return list(pool.map(function,items))
+
+
 def manifest_case(index, row):
     return {"id":f"case-{index}","argv":row["argv"],"expected":{
         key:row[key] for key in ("stdout","stderr","exit_code")}}
@@ -109,10 +121,12 @@ class IndependentArgparseStateTests(unittest.TestCase):
             source = program[0]
             rows = load_gold(program)
             with self.subTest(program=source.name), tempfile.TemporaryDirectory() as work:
-                for row in rows:
+                def run_row(row):
+                    args=[sys.executable,"-I","-S","-B",str(source),*row["argv"]]
+                    return observe(args,work)
+                for row,actual in zip(rows,run_concurrently(run_row,rows),strict=True):
                     with self.subTest(argv=row["argv"]):
-                        args=[sys.executable,"-I","-S","-B",str(source),*row["argv"]]
-                        self.assertEqual(observe(args,work),expected(row))
+                        self.assertEqual(actual,expected(row))
                 raw=source.read_bytes()
                 for original,replacement,key in MUTATIONS[source.name]:
                     with self.subTest(mutation=original):
