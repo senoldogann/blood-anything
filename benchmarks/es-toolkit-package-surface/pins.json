@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "path": "package.json",
+      "sha256": "c7c1a19d0548cf5213c179b0e438a5147df147800ebd79551b607b539d769020",
+      "size": 6572
+    },
+    {
+      "path": "src/array/at.ts",
+      "sha256": "bfd1d412752ad34fbd783532ec4694b18cf1dd986109d9cf150f827564750856",
+      "size": 953
+    },
+    {
+      "path": "src/array/chunk.ts",
+      "sha256": "a3dca7c6406806d5e21951c1917f0884ff26967ec41a41d0d8cd31c92672bffa",
+      "size": 1459
+    },
+    {
+      "path": "src/array/compact.ts",
+      "sha256": "ae0f3feb9bbaf89cf7e2b548c9a4bbcb6c238d329686b79ff4c4fe79a8dbfdff",
+      "size": 783
+    },
+    {
+      "path": "src/array/countBy.ts",
+      "sha256": "ef25cbbd00f90b232d47bab6306e91c38ca6bd7ef03a642bbcb9057309722da4",
+      "size": 1356
+    },
+    {
+      "path": "src/array/difference.ts",
+      "sha256": "4f5af5bccf0b21f78aad37ea76127d360df14849dd57df7ab88edf22745e5fa3",
+      "size": 1250
+    },
+    {
+      "path": "src/array/differenceBy.ts",
+      "sha256": "b7b06c278c2e87694fb285507a482b415a2720b572c90d27c253a1f483c93e87",
+      "size": 2025
+    },
+    {
+      "path": "src/array/differenceWith.ts",
+      "sha256": "2f6cb84f7b8605e11ee773add24975d183be459ce338d4eca821cc86d9e7d6d7",
+      "size": 1835
+    },
+    {
+      "path": "src/array/drop.ts",
+      "sha256": "1b63bb36664eaa2e9feff62e1985756a97a63a14f82413682e12aa6f4161f4d4",
+      "size": 846
+    },
+    {
+      "path": "src/array/dropRight.ts",
+      "sha256": "e26e7123424466456b1d1c763e11aca1eafa3b991977a0c31e5e508e82b7fc79",
+      "size": 898
+    },
+    {
+      "path": "src/array/dropRightWhile.ts",
+      "sha256": "1042ec22ed5db56288bec686d342ac91853ca597144743b5e3c65b3e15fd7b98",
+      "size": 1239
+    },
+    {
+      "path": "src/array/dropWhile.ts",
+      "sha256": "e67ab96736c89f1eff6cbdf11e4c6f4a0750b379c744211d4575ad09c926b962",
+      "size": 1240
+    },
+    {
+      "path": "src/array/fill.ts",
+      "sha256": "b729c9d20e6f93d8df6c2229f922bd09af939663016bb05663a53db647a8c4d0",
+      "size": 4848
+    },
+    {
+      "path": "src/array/flatMap.ts",
+      "sha256": "1921df1daf5ceb37f553c44b65a3adac2eb6adb010a19ef6c901dc1920f41032",
+      "size": 1149
+    },
+    {
+      "path": "src/array/flatMapDeep.ts",
+      "sha256": "c1c3e7939150229206875fbc67243e32ee477170038b0b577c04844730279d0a",
+      "size": 854
+    },
+    {
+      "path": "src/array/flatten.ts",
+      "sha256": "13315d90c5cfc4105d025770d8cba4565e36fbffac8f11134d8ed2165cf6a980",
+      "size": 1184
+    },
+    {
+      "path": "src/array/flattenDeep.ts",
+      "sha256": "722c700f81eacbd00304d9737941f744be69ee983f5a7c442970c34296687970",
+      "size": 949
+    },
+    {
+      "path": "src/array/forEachRight.ts",
+      "sha256": "f5e03129744a6c179398849bec8ea6bcc0e583cec12fd09b7f8acdaa12570823",
+      "size": 3036
+    },
+    {
+      "path": "src/array/groupBy.ts",
+      "sha256": "33f7b28345e721b3423c69ca50e7a6fea66d411837e9b3594c13f9c956853ea2",
+      "size": 1511
+    },
+    {
+      "path": "src/array/head.ts",
+      "sha256": "d8065f4c56b958b3ee8dc952a858ef44a2fe7a95a6284f1cf9e4e82d8941a30a",
+      "size": 1813
+    },
+    {
+      "path": "src/array/index.ts",
+      "sha256": "c0db03aabd41b185c86eae24826fe7fcf6e3029cc199e05504565848cdc584fd",
+      "size": 2470
+    },
+    {
+      "path": "src/array/initial.ts",
+      "sha256": "3c0aac57067a512808788eb9e63fba89ecb84b703d17ff3376c03bbd1f6d177b",
+      "size": 2377
+    },
+    {
+      "path": "src/array/intersection.ts",
+      "sha256": "3017dbf27334d9a32a7f4b97588bbe76dbe1de810bf643c8a478c605b668d23c",
+      "size": 939
+    },
+    {
+      "path": "src/array/intersectionBy.ts",
+      "sha256": "823f5f9641070201f64dbaa9c7d866a2b5f8b843ce6bf489a37146d7a9c4d532",
+      "size": 1892
+    },
+    {
+      "path": "src/array/intersectionWith.ts",
+      "sha256": "2fa67b7d132ca2c116cc58d13a0d7291a89f46c6ab5fa35af6f1aceda0f53587",
+      "size": 2139
+    },
+    {
+      "path": "src/array/isSubset.ts",
+      "sha256": "072bf5ff5f08a7964d7b8742a21dec79954e70b58b1f08953d000e76b2162255",
+      "size": 921
+    },
+    {
+      "path": "src/array/isSubsetWith.ts",
+      "sha256": "191e526bcc117472bad93b97728c47e58b48337956b30b981266a67e613b83ad",
+      "size": 1595
+    },
+    {
+      "path": "src/array/keyBy.ts",
+      "sha256": "e2a4850d074becf13599116df6a87da9ba6810743341732bfd9d89ccbe065743",
+      "size": 1413
+    },
+    {
+      "path": "src/array/last.ts",
+      "sha256": "83f1e6f5cf5ce29bbf0e3690f33ec8476ac573d0575e8d8347735de77f822aeb",
+      "size": 2454
+    },
+    {
+      "path": "src/array/maxBy.ts",
+      "sha256": "6c120d2d6b95ecbee69f8a6d6697f81393137ab687960557e2382ad832066508",
+      "size": 2988
+    },
+    {
+      "path": "src/array/minBy.ts",
+      "sha256": "2f7b625673a8a7dcf3571509142bf967a5c308213645cd13b99b0cbe664accf2",
+      "size": 2985
+    },
+    {
+      "path": "src/array/orderBy.ts",
+      "sha256": "459c181f177df32581fb6852d63f192e5346cf41731a995f9ea18a19575c4d75",
+      "size": 2395
+    },
+    {
+      "path": "src/array/partition.ts",
+      "sha256": "05967b8459b6af0603344c1aa73874163586287dff3944ce2cacf31ed1bd819f",
+      "size": 1406
+    },
+    {
+      "path": "src/array/pull.ts",
+      "sha256": "ebabf08b34af9faad107286a1c0b63fefb0e3b24309f6d7cd96ca9ad10414766",
+      "size": 970
+    },
+    {
+      "path": "src/array/pullAt.ts",
+      "sha256": "e47bdf9bba0fdd0f61e848e7e0113f537249297219fd6bfb15b1ee92879c2af3",
+      "size": 973
+    },
+    {
+      "path": "src/array/remove.ts",
+      "sha256": "16bbf53c1b2b932c5abcfe2342af2f967aa5a2516e75ad25250cac7a2bf4ac0d",
+      "size": 1194
+    },
+    {
+      "path": "src/array/sample.ts",
+      "sha256": "dc4fd837a069095c6817d658e8d5315f742a8e271ef7d2f8a5a2c12827230b3e",
+      "size": 614
+    },
+    {
+      "path": "src/array/sampleSize.ts",
+      "sha256": "2e0c794dafa9b8862f6c9ae99d0dabdc963935b96287e326ea50b87502747fb6",
+      "size": 1356
+    },
+    {
+      "path": "src/array/shuffle.ts",
+      "sha256": "565e78153759fb3f63e06bd0a063a32469858d6185d083a5b44e622066c6dd8d",
+      "size": 918
+    },
+    {
+      "path": "src/array/sortBy.ts",
+      "sha256": "6d103ee9af04dfcb4a52814af835a9475b993b00d8fc68a4f6f6c668744f5f68",
+      "size": 1377
+    },
+    {
+      "path": "src/array/tail.ts",
+      "sha256": "094cbe8788c322090d822e3a0f3e0a5d603aa71d4358ea99769ae19b09466cc3",
+      "size": 2865
+    },
+    {
+      "path": "src/array/take.ts",
+      "sha256": "6b69d2fe6565de8b3ca91366ab2d94fa65bf74d29e07ed95105be592716fbf98",
+      "size": 1078
+    },
+    {
+      "path": "src/array/takeRight.ts",
+      "sha256": "6cc4228b6a9a64a41f11eaa38842a709956de2c15268b0de1e7015361f5e774b",
+      "size": 948
+    },
+    {
+      "path": "src/array/takeRightWhile.ts",
+      "sha256": "36cde02ae4833255d5174670a139607c072fbea10416b6c444bf969a3c19c04b",
+      "size": 829
+    },
+    {
+      "path": "src/array/takeWhile.ts",
+      "sha256": "431ddd51fefe319b16fc7906d6fa3018e3a6f22e79bb0e2fb64345872787d919",
+      "size": 1045
+    },
+    {
+      "path": "src/array/toFilled.ts",
+      "sha256": "4579d3a388692478d2914c0b6b049f2ae15885790bb7183c404071a973b597c0",
+      "size": 4820
+    },
+    {
+      "path": "src/array/union.ts",
+      "sha256": "a4757b4758f63a07489568ab34a1e77d0707cc491cd0f0f49be0dc0a224727d7",
+      "size": 777
+    },
+    {
+      "path": "src/array/unionBy.ts",
+      "sha256": "1d876e78b788058fe23cfb9d9285a00048cfb7f94ac69ab750f2c7bd233152f9",
+      "size": 1165
+    },
+    {
+      "path": "src/array/unionWith.ts",
+      "sha256": "4d56961bc1d246d72b6bda1637a1b53847a553fca8caba8c5d77b4efc7c4ec36",
+      "size": 1367
+    },
+    {
+      "path": "src/array/uniq.ts",
+      "sha256": "076fa42ac2587fe151018b3b01d2e159913ef574ea80b13cac5fd340dfe5f774",
+      "size": 608
+    },
+    {
+      "path": "src/array/uniqBy.ts",
+      "sha256": "169d3faee28b09a143c7bdbcd97cad152bde035df52ed88b3c548e8e6225dfb2",
+      "size": 1191
+    },
+    {
+      "path": "src/array/uniqWith.ts",
+      "sha256": "be4f27e0438da369cb21678fe85ac7fc3bcdedbdb1161c4f14b271e10a441482",
+      "size": 981
+    },
+    {
+      "path": "src/array/unzip.ts",
+      "sha256": "0e96ea80ae4c6da30c4d94cc84140a74b3b7056cad57c85ae6cdc47d1b9c85c1",
+      "size": 1143
+    },
+    {
+      "path": "src/array/unzipWith.ts",
+      "sha256": "48d6415bbd27b6be1e2a2653629874f5a454f58776c36d68528ec184b096834f",
+      "size": 1041
+    },
+    {
+      "path": "src/array/windowed.ts",
+      "sha256": "a5205e7fa1f099f3564a61007a7dd1452d7d59a2e0d086f0ff0844e41135faad",
+      "size": 2656
+    },
+    {
+      "path": "src/array/without.ts",
+      "sha256": "552c1673de8d3a246f2ae4d456001f823e6a0291cf654dde6114663ff89ed2de",
+      "size": 845
+    },
+    {
+      "path": "src/array/xor.ts",
+      "sha256": "d411d96d975e15b053d10c8de6f8bdbe9485500f2e79522fa6fcce8d41b2e161",
+      "size": 851
+    },
+    {
+      "path": "src/array/xorBy.ts",
+      "sha256": "c9ec91eac9a8997c303f23a2d00cdfb5627c38651c46850b1b33e8f308517652",
+      "size": 1360
+    },
+    {
+      "path": "src/array/xorWith.ts",
+      "sha256": "a2a6d00d8f501610e5973b920e9fbb4e2b3f7fd79f5fa607c7cc0ff31335e23e",
+      "size": 1355
+    },
+    {
+      "path": "src/array/zip.ts",
+      "sha256": "5b93b08d91e88a56c08a46587018d6c02a7fc823e549fa2a76e7090d0b319ed7",
+      "size": 6022
+    },
+    {
+      "path": "src/array/zipObject.ts",
+      "sha256": "8c8b54b7e9b90dba033864fb9745dc10c8dbdffde6490523f8fb1633c58f0f4f",
+      "size": 1534
+    },
+    {
+      "path": "src/array/zipWith.ts",
+      "sha256": "445daace76d7e985bda936ac6b9ab870bd36434c78df01bad06375a864a86bd8",
+      "size": 5679
+    },
+    {
+      "path": "src/compat/index.ts",
+      "sha256": "3378821525baad1952733aa906e246897bb7bd6ad55b4a8310534cf9580034e7",
+      "size": 994
+    },
+    {
+      "path": "src/error/index.ts",
+      "sha256": "e2e6124d322e5a4581681f75cda2cae1989d786f0bbdfb2f38f647bca25d1051",
+      "size": 96
+    },
+    {
+      "path": "src/function/index.ts",
+      "sha256": "5dee4cdddfb6ab4639da7924f7ebb1a28721d0d204bd15dc9e06679593197598",
+      "size": 883
+    },
+    {
+      "path": "src/index.ts",
+      "sha256": "fbdaaff5f31196eadcc88c9e14571ed5f248d4c813af565abd8b92609b52cb53",
+      "size": 3539
+    },
+    {
+      "path": "src/math/index.ts",
+      "sha256": "2e17bd2c97658bfb53361228af0f77ae49fafdb438584b481c7b3eac472195ad",
+      "size": 496
+    },
+    {
+      "path": "src/object/index.ts",
+      "sha256": "9c010c27558d5d93392dd86ff94ca73d9fe29e04f2bef800b7e61c30dfec7b04",
+      "size": 724
+    },
+    {
+      "path": "src/predicate/index.ts",
+      "sha256": "896d1cb050ac4ec9c4f4887bf48528cc04ce550b3299ae290f9724abcb8f9e38",
+      "size": 1307
+    },
+    {
+      "path": "src/promise/index.ts",
+      "sha256": "4c4ef04929f16caca67ce060362062033af3699cef9549fe0d2689e1ff034175",
+      "size": 204
+    },
+    {
+      "path": "src/string/index.ts",
+      "sha256": "77d537cf5194edca7e6ea23b4e5c156dfcf0be98a027e9adea6f59d394bab71c",
+      "size": 904
+    },
+    {
+      "path": "src/util/index.ts",
+      "sha256": "c74cc6eb2ef55b72bdae6d8f20a2dafcec0a4e712c4ae9c135cd7d38bf8d9a34",
+      "size": 188
+    }
+  ]
+}
