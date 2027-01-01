@@ -50,6 +50,7 @@ HISTORICAL_GATES = {
 # reviewed and explicitly authorized for the same external-source scope.
 LIVE_REVIEWED_GATES = {
     **HISTORICAL_GATES,
+    "data_ir.py": "fda3f5da03b3a0c97476defc67451181d6f6abea4c4688a244fc7aec30ee2a5c",
     "cli.py": "54e385b359977d1fbb32528287abe5c3f0e05d5a263004127c70f3547798c4c7",
     "process_capture.py": "3cc0a2d8b8bcafe9fe058d2bc57726545204e825a2b91a7f45f6e3afaa9ccdc4",
     "__init__.py": "c3aa46d2279f0a746d94a8b0e296d07a93baf55257b5ab26b39d36a21135582f",

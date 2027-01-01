@@ -127,8 +127,8 @@ jobs:
         run: |
           set -euo pipefail
           report="$(mktemp)"
-          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs | tee "$report"
-          if ! grep -Fxq '# tests 17' "$report" || ! grep -Fxq '# pass 17' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
+          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs tests/test_typescript_array_project_frontend.mjs | tee "$report"
+          if ! grep -Fxq '# tests 24' "$report" || ! grep -Fxq '# pass 24' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
             echo "Both TypeScript frontend suites must pass all 17 tests without skips or cancellations." >&2
             exit 1
           fi
@@ -151,6 +151,38 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              "test_blood_ts_array_project_native.BloodArrayProjectHarnessTests.test_compiler_diagnostic_reports_fixed_markers_without_channel_text",
+              "test_blood_ts_array_project_native.BloodArrayProjectHarnessTests.test_probe_composition_preserves_helpers_and_requires_canonical_entry",
+              # Bounded TypeScript array-project static and pure proof gates.
+              "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_concat_checks_sum_before_reserving_and_keeps_alias_inputs_untouched",
+              "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_dependency_calls_materialized_once_left_to_right_no_input_clones",
+              "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_distinct_and_filters_keep_iteration_order_and_use_fresh_vectors",
+              "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_exact_prefix_token_cap_and_wire_and_trailing_refusal",
+              "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_proof_is_recomputed_before_any_rendering",
+              "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_unproved_or_malformed_program_and_domain_refused",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_domain_and_transport_refuse_wrong_exact_types_or_length",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_exact_prefix_transport_including_empty_and_leading_zeroes",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_five_compositions_exhaustive_independent_order_and_duplicate_oracle",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_freshness_all_helpers_and_immutable_aliases",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_legacy_public_proofs_and_emitters_refuse_new_forged_ir",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_private_admitted_validator_captures_proved_primitive_domain",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_shape_whitelist_even_unused_bindings_and_forged_nodes",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_work_output_and_aggregate_materialization_bounds",
+              "test_typescript_array_project_binding.Adverse.test_artifact_is_stable_and_qualified",
+              "test_typescript_array_project_binding.Adverse.test_each_outside_domain_or_forged_source_is_visible",
+              "test_typescript_array_project_binding.Adverse.test_equal_local_names_have_separate_identities",
+              "test_typescript_array_project_binding.Adverse.test_exact_protocol_and_correspondence",
+              "test_typescript_array_project_binding.Adverse.test_immutable_receipt_and_syntax",
+              "test_typescript_array_project_binding.Adverse.test_lexical_and_effect_negatives",
+              "test_typescript_array_project_binding.Adverse.test_module_graph_and_identity_negatives",
+              "test_typescript_array_project_binding.Limits.test_depth_counts_entire_neutral_tree",
+              "test_typescript_array_project_binding.Limits.test_typescript_keywords_cannot_be_generic_binders",
+              "test_typescript_array_project_binding.SidecarAlignment.test_contextual_type_parameter_rejections",
+              "test_typescript_array_project_binding.SidecarAlignment.test_exact_v1_has_no_trailing_comma",
+              "test_typescript_array_project_integration.ArrayProjectStaticIntegrationTests.test_exact_es_toolkit_parser_binder_ir_and_static_blood_emission",
+              "test_typescript_array_project_integration.ArrayProjectStaticIntegrationTests.test_renamed_authored_modules_produce_identical_static_program",
+              "test_typescript_array_project_integration.FixtureIdentityTests.test_exact_upstream_snapshot_has_unchanged_license_and_modules",
+              "test_typescript_array_project_integration.FixtureIdentityTests.test_modified_manifest_and_each_file_cannot_redefine_the_snapshot",
               "test_oracle_rows.OracleRowsTests.test_baseexception_propagates_and_running_workers_are_joined",
               "test_oracle_rows.OracleRowsTests.test_middle_error_and_later_mismatch_are_separate_subtests",
               # Non-executing Python project inventory and regular-tree guards.
@@ -410,8 +442,8 @@ jobs:
         run: |
           set -euo pipefail
           report="$(mktemp)"
-          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs | tee "$report"
-          if ! grep -Fxq '# tests 17' "$report" || ! grep -Fxq '# pass 17' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
+          node --test --test-reporter=tap tests/test_typescript_frontend.mjs tests/test_typescript_data_frontend.mjs tests/test_typescript_array_project_frontend.mjs | tee "$report"
+          if ! grep -Fxq '# tests 24' "$report" || ! grep -Fxq '# pass 24' "$report" || ! grep -Fxq '# fail 0' "$report" || ! grep -Fxq '# skipped 0' "$report" || ! grep -Fxq '# cancelled 0' "$report"; then
             echo "Both TypeScript frontend suites must pass all 17 tests without skips or cancellations." >&2
             exit 1
           fi
@@ -497,6 +529,39 @@ jobs:
 
           suite = unittest.defaultTestLoader.discover("tests")
           required = {
+              "test_blood_ts_array_project_native.BloodArrayProjectHarnessTests.test_compiler_diagnostic_reports_fixed_markers_without_channel_text",
+              "test_blood_ts_array_project_native.BloodArrayProjectHarnessTests.test_probe_composition_preserves_helpers_and_requires_canonical_entry",
+              # Bounded TypeScript array-project static, pure and authored native gates.
+              "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_concat_checks_sum_before_reserving_and_keeps_alias_inputs_untouched",
+              "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_dependency_calls_materialized_once_left_to_right_no_input_clones",
+              "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_distinct_and_filters_keep_iteration_order_and_use_fresh_vectors",
+              "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_exact_prefix_token_cap_and_wire_and_trailing_refusal",
+              "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_proof_is_recomputed_before_any_rendering",
+              "test_blood_ts_array_project_emit.ArrayProjectEmitterTests.test_unproved_or_malformed_program_and_domain_refused",
+              "test_blood_ts_array_project_native.BloodArrayProjectNativeTests.test_native_exact_xor_and_all_operation_observable_ownership",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_domain_and_transport_refuse_wrong_exact_types_or_length",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_exact_prefix_transport_including_empty_and_leading_zeroes",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_five_compositions_exhaustive_independent_order_and_duplicate_oracle",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_freshness_all_helpers_and_immutable_aliases",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_legacy_public_proofs_and_emitters_refuse_new_forged_ir",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_private_admitted_validator_captures_proved_primitive_domain",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_shape_whitelist_even_unused_bindings_and_forged_nodes",
+              "test_ts_array_ir.TsArrayProjectProofTests.test_work_output_and_aggregate_materialization_bounds",
+              "test_typescript_array_project_binding.Adverse.test_artifact_is_stable_and_qualified",
+              "test_typescript_array_project_binding.Adverse.test_each_outside_domain_or_forged_source_is_visible",
+              "test_typescript_array_project_binding.Adverse.test_equal_local_names_have_separate_identities",
+              "test_typescript_array_project_binding.Adverse.test_exact_protocol_and_correspondence",
+              "test_typescript_array_project_binding.Adverse.test_immutable_receipt_and_syntax",
+              "test_typescript_array_project_binding.Adverse.test_lexical_and_effect_negatives",
+              "test_typescript_array_project_binding.Adverse.test_module_graph_and_identity_negatives",
+              "test_typescript_array_project_binding.Limits.test_depth_counts_entire_neutral_tree",
+              "test_typescript_array_project_binding.Limits.test_typescript_keywords_cannot_be_generic_binders",
+              "test_typescript_array_project_binding.SidecarAlignment.test_contextual_type_parameter_rejections",
+              "test_typescript_array_project_binding.SidecarAlignment.test_exact_v1_has_no_trailing_comma",
+              "test_typescript_array_project_integration.ArrayProjectStaticIntegrationTests.test_exact_es_toolkit_parser_binder_ir_and_static_blood_emission",
+              "test_typescript_array_project_integration.ArrayProjectStaticIntegrationTests.test_renamed_authored_modules_produce_identical_static_program",
+              "test_typescript_array_project_integration.FixtureIdentityTests.test_exact_upstream_snapshot_has_unchanged_license_and_modules",
+              "test_typescript_array_project_integration.FixtureIdentityTests.test_modified_manifest_and_each_file_cannot_redefine_the_snapshot",
               "test_oracle_rows.OracleRowsTests.test_baseexception_propagates_and_running_workers_are_joined",
               "test_oracle_rows.OracleRowsTests.test_middle_error_and_later_mismatch_are_separate_subtests",
               # Non-executing Python project inventory and regular-tree guards.
