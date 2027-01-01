@@ -1,0 +1,53 @@
+priv const M1_BIT_DOMAIN: u64 = 10000u64
+
+priv fn m1_bit_index(x: i32) -> u64 fails { std.NotFound } {
+    if x < 0i32 || x > 9999i32 { fail std.NotFound {} }
+    x.to_u64()
+}
+
+priv fn m1_distinct(values: Vec<i32>) -> Vec<i32> fails { std.NotFound } {
+    if values.len() > ARRAY_MAX_VECTOR { fail std.NotFound {} }
+    let out = Vec.with_capacity<i32>(values.len())
+    if values.len() == 0u64 { return out }
+    let seen = std.BitSet.with_capacity(M1_BIT_DOMAIN)
+    for x in values {
+        let i = m1_bit_index(x)?
+        if !seen.get(i) {
+            if !seen.set(i) { fail std.NotFound {} }
+            out.push(x)
+        }
+    }
+    out
+}
+
+priv fn m1_filter_present(values: Vec<i32>, keys: Vec<i32>) -> Vec<i32> fails { std.NotFound } {
+    if values.len() > ARRAY_MAX_VECTOR || keys.len() > ARRAY_MAX_VECTOR { fail std.NotFound {} }
+    let out = Vec.with_capacity<i32>(values.len())
+    if values.len() == 0u64 || keys.len() == 0u64 { return out }
+    let seen = std.BitSet.with_capacity(M1_BIT_DOMAIN)
+    for k in keys {
+        if !seen.set(m1_bit_index(k)?) { fail std.NotFound {} }
+    }
+    for x in values {
+        if seen.get(m1_bit_index(x)?) { out.push(x) }
+    }
+    out
+}
+
+priv fn m1_filter_absent(values: Vec<i32>, keys: Vec<i32>) -> Vec<i32> fails { std.NotFound } {
+    if values.len() > ARRAY_MAX_VECTOR || keys.len() > ARRAY_MAX_VECTOR { fail std.NotFound {} }
+    let out = Vec.with_capacity<i32>(values.len())
+    if values.len() == 0u64 { return out }
+    if keys.len() == 0u64 {
+        for x in values { out.push(x) }
+        return out
+    }
+    let seen = std.BitSet.with_capacity(M1_BIT_DOMAIN)
+    for k in keys {
+        if !seen.set(m1_bit_index(k)?) { fail std.NotFound {} }
+    }
+    for x in values {
+        if !seen.get(m1_bit_index(x)?) { out.push(x) }
+    }
+    out
+}
