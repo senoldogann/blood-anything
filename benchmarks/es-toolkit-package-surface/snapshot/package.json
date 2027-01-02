@@ -195,19 +195,19 @@
     "eslint-plugin-vue": "^9.28.0",
     "execa": "^9.3.0",
     "globals": "^15.9.0",
-    "happy-dom": "^16.7.3",
+    "happy-dom": "^21.0.4",
     "jscodeshift": "^17.0.0",
     "prettier": "^3.2.5",
     "prettier-plugin-sort-re-exports": "^0.1.0",
     "rollup": "^4.19.0",
     "rollup-plugin-dts": "^6.1.1",
-    "tar": "^6",
+    "tar": "^8",
     "tslib": "^2.6.3",
     "tsx": "^4.19.0",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.6.0",
     "vercel": "^41.4.1",
-    "vitest": "^2.1.2"
+    "vitest": "^5.1.2"
   },
   "dependenciesMeta": {
     "@trivago/prettier-plugin-sort-imports@4.3.0": {
